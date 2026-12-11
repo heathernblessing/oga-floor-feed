@@ -155,41 +155,83 @@ function render(text,q){
 /* ---- floor-action tracker ---- */
 const NAMES={sb:'S.B.',hb:'H.B.',sjr:'S.J.R.',hjr:'H.J.R.',scr:'S.C.R.',hcr:'H.C.R.',sr:'S.R.',hr:'H.R.'};
 const niceBill=code=>{const m=code.match(/^([a-z]+)(\d+)$/);return (NAMES[m[1]]||m[1].toUpperCase())+' '+m[2]};
-const VOTE=/yeas?\s*(?:are\s*|of\s*)?(\d{1,2})[,;]?\s*(?:and\s*)?(?:the\s*)?nays?\s*(?:are\s*|of\s*)?(\d{1,2})|(\d{1,2})\s*yeas?[,;]?\s*(?:and\s*)?(\d{1,2})\s*nays?/i;
-const AMD_NO=/amendment\s+(?:number\s+|no\.?\s*)?([a-z]{0,3}[\s-]?\d[\d-]*)/i;
-function analyze(list){
-  const bills=new Map();let cur=null;const order=[];
-  const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null});order.push(code)}return bills.get(code)};
+const NUMW={zero:0,none:0,no:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30};
+const toNum=s=>{s=s.toLowerCase();if(/^\d+$/.test(s))return +s;return s.split(/[- ]/).reduce((a,w)=>a+(NUMW[w]??0),0)};
+const N="(\\d{1,2}|zero|none|no|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:twenty|thirty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)";
+const VOTES=[new RegExp("\\bwith\\s+"+N+"\\s+(?:[a-z']+\\s+)?(?:and|,)\\s+"+N+"\\s+(?:nays?|days?|nos?|neighs?|noes)\\b","i"),
+  new RegExp("yeas?\\s*(?:are\\s*)?"+N+"[,;]?\\s*(?:and\\s*)?(?:the\\s*)?nays?\\s*(?:are\\s*)?"+N,"i"),
+  new RegExp(N+"\\s*yeas?[,;]?\\s*(?:and\\s*)?"+N+"\\s*nays?","i")];
+const findVote=s=>{for(const re of VOTES){const m=s.match(re);if(m)return{y:toNum(m[1]),n:toNum(m[2])}}return null};
+const AMD_NO=/amendment\s+(?:is\s+|number\s+|no\.?\s*)?(\d{3,}|[a-z]{1,3}[\s-]?\d{2,})\b/i;
+const CTX=/(third consideration|second consideration|first consideration|clerk will read|amendments to|concur(?:rence)? in|brought up|immediate consideration|following bill|motion to (?:re)?consider|informal(?:ly)? pass)[^.?!]{0,90}$/i;
+const QUESTION=/(question is|shall the|how the (?:bill|senate|amendment|title)|i urge|urge a|would encourage|move that)/i;
+function sentences(list){
+  const out=[];let buf='',at=0;
   for(const e of list){
     if(e.sys)continue;
-    for(const s of e.text.split(/(?<=[.?!])\s+/)){
-      const ms=[...s.matchAll(BILL)];
-      if(ms.length){const code=billCode(ms[ms.length-1]);cur=get(code,e.at);cur.last=e.at}
-      if(!cur)continue;
-      const L=s.toLowerCase(),v=s.match(VOTE);
-      const vote=v?{y:+(v[1]||v[3]),n:+(v[2]||v[4])}:null;
-      if(/amendment/.test(L)&&!/house amendments?/.test(L)){
-        const no=(s.match(AMD_NO)||[])[1];
-        let r=null;
-        if(/(not adopted|rejected|is tabled|be tabled|laid on the table|fails|failed|withdrawn|withdraws)/.test(L))r='rejected';
-        else if(/(is adopted|are adopted|was adopted|been adopted|accepted|agreed to|is approved)/.test(L))r='adopted';
-        else if(/(offer|move|moves|propose)/.test(L))r='offered';
-        if(r){
-          const prev=cur.amds.findLast(a=>(no?a.no===no:true)&&a.result==='offered');
-          if(prev&&r!=='offered'){prev.result=r;prev.at=e.at;if(vote)prev.vote=vote}
-          else if(r==='offered'||!cur.amds.some(a=>a.no&&a.no===no&&a.result===r))cur.amds.push({no:no?no.toUpperCase():null,result:r,at:e.at,vote});
-        }
+    if(!buf)at=e.at;buf+=(buf?' ':'')+e.text;
+    const parts=buf.split(/(?<=[.?!])\s+/);
+    buf=/[.?!]["')]?$/.test(parts[parts.length-1])?'':parts.pop();
+    for(const s of parts)out.push({s,at});
+    at=e.at;
+  }
+  if(buf)out.push({s:buf,at});
+  return out;
+}
+function analyze(list){
+  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0;
+  const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null,mentions:0,ctx:false});order.push(code)}return bills.get(code)};
+  const live=b=>b.status==='taken up';
+  const takeVote=s=>{const v=findVote(s);if(v)return v;if(pv&&pvAge<=1){const x=pv;pv=null;return x}return null};
+  for(const {s,at} of sentences(list)){
+    const L=s.toLowerCase();
+    const sv=findVote(s);if(sv){pv=sv;pvAge=0}else pvAge++;
+    const ms=[...s.matchAll(BILL)];
+    if(ms.length){
+      const m=ms[ms.length-1],code=billCode(m),before=s.slice(0,m.index);
+      const isCtx=CTX.test(before)||/^\s*(bills? for|substitute|amended|sub\.)/i.test(before)||before.trim()==='';
+      if(/(introduction|first consideration)[^.?!]{0,60}$/i.test(before)){const b=get(code,at);if(b.status==='taken up'&&!b.ctx)b.status='introduced';continue}
+      const b=get(code,at);b.mentions++;
+      if(isCtx&&!b.ctx){b.ctx=true;b.first=at;if(b.status==='introduced')b.status='taken up'}
+      if(!cur||isCtx||!live(cur)){cur=b;cur.last=at}
+    }
+    if(!cur)continue;
+    if(/(recommends|reports back|reported back|committee on|in committee|during committee)/.test(L))continue;
+    if(/amendment/.test(L)&&!/house amendments?|senate amendments?/.test(L)){
+      const no=((s.match(AMD_NO)||[])[1]||'').toUpperCase()||null;
+      const pend=()=>cur.amds.findLast(a=>(no?a.no===no:true)&&a.result==='pending');
+      let r=null;
+      if(/not in order/.test(L))r='out of order';
+      else if(/(lay|laid|table)/.test(L)){
+        if(/(motion[^.]*?(fails|failed|does not (carry|prevail)|is not agreed))/.test(L))r=null;
+        else if(/((is|was|be|been) laid (up)?on the table|is tabled|motion[^.]*?(carries|prevails|is agreed|is adopted))/.test(L)&&!QUESTION.test(L))r='tabled';
+      }
+      else if(/does not become part|is not adopted|amendment fails|amendment is rejected/.test(L))r='rejected';
+      else if(/(does become part|becomes part|amendment is adopted|amendment (is|was) agreed to|amendment is accepted)/.test(L)&&!QUESTION.test(L))r='adopted';
+      else if(/withdraw/.test(L))r='withdrawn';
+      if(!r&&/(purpose of an amendment|move to amend|move to a man|offer(s|ing|ed)? (an |the )?amendment|amendment is \d|with amendment|amendment number)/.test(L)){
+        const blank=cur.amds.findLast(a=>a.result==='pending'&&!a.no);
+        if(no&&cur.amds.some(a=>a.no===no)){}else if(no&&blank)blank.no=no;else if(!(blank&&!no))cur.amds.push({no,result:'pending',at,vote:null});
         continue;
       }
-      if(/concur/.test(L)&&/house amendments?/.test(L)){
-        if(/(not concur|refuse|refuses|declined|non-?concur)/.test(L))cur.concur='refused';
-        else if(/(concurs|concurred|does concur|has concurred|agreed)/.test(L))cur.concur='concurred';
-        if(vote)cur.vote=vote;continue;
+      if(r){
+        const p=pend()||cur.amds.findLast(a=>a.result==='pending');
+        const v=(r==='adopted'||r==='rejected'||r==='tabled')?takeVote(s):null;
+        if(p){p.result=r;p.at=at;if(v)p.vote=v;if(no&&!p.no)p.no=no}
+        else cur.amds.push({no,result:r,at,vote:v});
       }
-      if(/(fails to pass|does not pass|did not pass|is not passed|failed to pass|is defeated|bill fails|resolution fails)/.test(L)){cur.status='failed';cur.at=e.at;if(vote)cur.vote=vote}
-      else if(/(passes|is passed|has passed|been passed|is hereby passed|constitutional majority|(resolution|resolutions) (is|are) adopted)/.test(L)&&!/(shall the bill pass|shall the resolution|question is)/.test(L)){cur.status='passed';cur.at=e.at;if(vote)cur.vote=vote}
-      else if(vote&&!cur.vote)cur.vote=vote;
+      continue;
     }
+    if(/concur/.test(L)&&/(house amendments?|in the house amendment)/.test(L)){
+      if(QUESTION.test(L)&&!/does (not )?concur/.test(L))continue;
+      if(/(does not concur|not concur|refuses? to concur|non-?concur)/.test(L))cur.concur='refused';
+      else if(/(does concur|concurs|has concurred|concurred in)/.test(L))cur.concur='concurred';
+      if(cur.concur){const v=takeVote(s);if(v)cur.vote=v;cur.at=at;cur.status=cur.concur}
+      continue;
+    }
+    if(QUESTION.test(L))continue;
+    if(/(the (bill|resolution) (fails|is not passed|does not pass|is defeated)|fails to pass|failed to pass)/.test(L)){cur.status='failed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
+    else if(/(the (bill|resolution) is (hereby )?passed|is passed and entitled|the bill passes|constitutional majority|the resolution is adopted)/.test(L)){cur.status='passed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
   }
   return {cur,bills:order.map(c=>bills.get(c))};
 }
@@ -199,20 +241,23 @@ function reportHTML(){
   const vt=v=>v?` (${v.y}–${v.n})`:'';
   const link=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
   const sec=(title,rows)=>`<h3>${title}</h3>`+(rows.length?`<ul>${rows.join('')}</ul>`:'<p class="none">None yet.</p>');
-  const live=cur&&cur.status==='taken up';
-  let h=`<h3>Now on the floor</h3><p class="big">${cur?(live?link(cur.code)+` <span class="hint">since ${esc(fmt(cur.first))}</span>`:'Nothing pending. Last item: '+link(cur.code)+' ('+cur.status+')'):'Nothing yet.'}</p>`;
+  const real=b=>b.ctx||b.mentions>=2;
+  const live=cur&&cur.status==='taken up'&&real(cur);
+  let h=`<h3>Now on the floor</h3><p class="big">${cur?(live?link(cur.code)+` <span class="hint">since ${esc(fmt(cur.first))}</span>`:'Nothing pending right now.'):'Nothing yet.'}</p>`;
   h+=sec('Passed',bills.filter(b=>b.status==='passed').map(b=>`<li>${link(b.code)}${vt(b.vote)} · ${t(b)}</li>`));
   h+=sec('Failed',bills.filter(b=>b.status==='failed').map(b=>`<li>${link(b.code)}${vt(b.vote)} · ${t(b)}</li>`));
   const amds=bills.flatMap(b=>b.amds.map(a=>({b,a})));
   h+=sec('Amendments adopted',amds.filter(x=>x.a.result==='adopted').map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''}${vt(x.a.vote)} · ${esc(fmt(x.a.at))}</li>`));
-  h+=sec('Amendments rejected or tabled',amds.filter(x=>x.a.result==='rejected').map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''}${vt(x.a.vote)} · ${esc(fmt(x.a.at))}</li>`));
+  h+=sec('Amendments rejected, tabled or ruled out',amds.filter(x=>['rejected','tabled','out of order','withdrawn'].includes(x.a.result)).map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''} ${esc(x.a.result)}${vt(x.a.vote)} · ${esc(fmt(x.a.at))}</li>`));
+  h+=sec('Amendments pending',amds.filter(x=>x.a.result==='pending').map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''} · offered ${esc(fmt(x.a.at))}</li>`));
   h+=sec('House amendments',bills.filter(b=>b.concur).map(b=>`<li>${link(b.code)}: Senate ${b.concur==='concurred'?'concurred':'refused to concur'}${vt(b.vote)}</li>`));
-  h+=sec('Also taken up',bills.filter(b=>b.status==='taken up'&&!b.concur&&b!==cur).map(b=>`<li>${link(b.code)} · ${esc(fmt(b.first))}</li>`));
+  h+=sec('Also taken up',bills.filter(b=>b.status==='taken up'&&real(b)&&b!==cur).map(b=>`<li>${link(b.code)} · ${esc(fmt(b.first))}</li>`));
+  h+=sec('Introduced',bills.filter(b=>b.status==='introduced').map(b=>`<li>${link(b.code)} · ${esc(fmt(b.first))}</li>`));
   return h;
 }
 function updateNow(){
   const {cur}=analyze(entries);const n=$('now');
-  if(cur&&cur.status==='taken up'){n.hidden=false;n.textContent='On the floor: '+niceBill(cur.code)}else n.hidden=true;
+  if(cur&&cur.status==='taken up'&&(cur.ctx||cur.mentions>=2)){n.hidden=false;n.textContent='On the floor: '+niceBill(cur.code)}else n.hidden=true;
 }
 const fmt=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function nearBottom(){return innerHeight+scrollY>=document.body.scrollHeight-160}
