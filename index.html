@@ -180,7 +180,7 @@ function sentences(list){
   return out;
 }
 function analyze(list){
-  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false;
+  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false,msg=0;
   const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null,mentions:0,ctx:false});order.push(code)}return bills.get(code)};
   const live=b=>b.status==='taken up';
   const takeVote=s=>{const v=findVote(s);if(v)return v;if(pv&&pvAge<=1){const x=pv;pv=null;return x}return null};
@@ -189,12 +189,14 @@ function analyze(list){
     const wasCtx=prevCtx;prevCtx=/(consideration( of bills)?|clerk will read|following bills?|motion)\s*[.?!:]?\s*$/i.test(s);
     if(/(introduction and first consideration|first consideration of bills|introduction of bills)/.test(L))intro=true;
     else if(/(second consideration|third consideration|reports of|message from|offering of resolutions|announcements|motion)/.test(L))intro=false;
+    if(/(signed the following|directed to inform|message from the house)/.test(L))msg=2;else if(msg)msg--;
     const sv=findVote(s);if(sv){pv=sv;pvAge=0}else pvAge++;
     const ms=[...s.matchAll(BILL)];
     if(ms.length){
       const m=ms[ms.length-1],code=billCode(m),before=s.slice(0,m.index);
       const isCtx=CTX.test(before)||/^\s*(bills? for|substitute|amended|sub\.)/i.test(before)||(before.trim()===''&&(wasCtx||s.split(/\s+/).length<=6));
       if(intro||/(introduction|first consideration)[^.?!]{0,60}$/i.test(before)){const b=get(code,at);if(b.status==='taken up'&&!b.ctx)b.status='introduced';continue}
+      if(msg&&!/(amendments to|concur)/i.test(s))continue;
       const b=get(code,at);b.mentions++;
       if(isCtx&&!b.ctx){b.ctx=true;b.first=at;if(b.status==='introduced')b.status='taken up'}
       if(!cur||isCtx||!live(cur)){cur=b;cur.last=at}
