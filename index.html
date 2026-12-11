@@ -52,6 +52,15 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 .hint{font-weight:400;color:var(--mute);font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .primary{background:var(--red);color:#fff}
+#now{margin-top:6px;font-size:14px;font-weight:600;background:#00000033;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rbody h3{font-size:15px;margin:14px 0 6px;color:var(--red)}
+:root[data-theme=dark] #rbody h3{color:#ff8a9e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #rbody h3{color:#ff8a9e}}
+#rbody ul{margin:0;padding-left:18px}#rbody li{margin:4px 0}
+#rbody .none{color:var(--mute);font-size:14px}
+#rbody .big{font:600 18px/1.35 "Source Serif 4",Georgia,serif}
+.bar #q{flex:1}
+@media(max-width:420px){.bar button{padding:0 10px}}
 </style>
 </head>
 <body>
@@ -63,9 +72,11 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
     <button id="go">Start</button>
   </div>
   <div id="status">Not listening</div>
+  <div id="now" hidden></div>
 </header>
 <div class="bar">
   <input id="q" type="search" placeholder="Search the transcript" aria-label="Search transcript">
+  <button class="ghost" id="rep">Report</button>
   <button class="ghost" id="copy">Copy</button>
   <button class="ghost" id="dl">Save</button>
 </div>
@@ -96,6 +107,18 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
       <button class="primary" value="ok" id="save">Save</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="rdlg">
+  <div class="dlg">
+    <h2>Session report</h2>
+    <div id="rbody"></div>
+    <p class="hint">Built automatically from the transcript by spotting the Senate's standard phrases. Check votes against the Journal before relying on them.</p>
+    <div class="row">
+      <button class="ghost" id="rcopy">Copy report</button>
+      <button class="primary" id="rclose">Close</button>
+    </div>
+  </div>
 </dialog>
 
 <script>
@@ -129,6 +152,68 @@ function render(text,q){
   if(terms.length){const re=new RegExp('('+terms.map(reEsc).join('|')+')(?![^<]*>)','gi');h=h.replace(re,'<mark>$1</mark>')}
   return h;
 }
+/* ---- floor-action tracker ---- */
+const NAMES={sb:'S.B.',hb:'H.B.',sjr:'S.J.R.',hjr:'H.J.R.',scr:'S.C.R.',hcr:'H.C.R.',sr:'S.R.',hr:'H.R.'};
+const niceBill=code=>{const m=code.match(/^([a-z]+)(\d+)$/);return (NAMES[m[1]]||m[1].toUpperCase())+' '+m[2]};
+const VOTE=/yeas?\s*(?:are\s*|of\s*)?(\d{1,2})[,;]?\s*(?:and\s*)?(?:the\s*)?nays?\s*(?:are\s*|of\s*)?(\d{1,2})|(\d{1,2})\s*yeas?[,;]?\s*(?:and\s*)?(\d{1,2})\s*nays?/i;
+const AMD_NO=/amendment\s+(?:number\s+|no\.?\s*)?([a-z]{0,3}[\s-]?\d[\d-]*)/i;
+function analyze(list){
+  const bills=new Map();let cur=null;const order=[];
+  const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null});order.push(code)}return bills.get(code)};
+  for(const e of list){
+    if(e.sys)continue;
+    for(const s of e.text.split(/(?<=[.?!])\s+/)){
+      const ms=[...s.matchAll(BILL)];
+      if(ms.length){const code=billCode(ms[ms.length-1]);cur=get(code,e.at);cur.last=e.at}
+      if(!cur)continue;
+      const L=s.toLowerCase(),v=s.match(VOTE);
+      const vote=v?{y:+(v[1]||v[3]),n:+(v[2]||v[4])}:null;
+      if(/amendment/.test(L)&&!/house amendments?/.test(L)){
+        const no=(s.match(AMD_NO)||[])[1];
+        let r=null;
+        if(/(not adopted|rejected|is tabled|be tabled|laid on the table|fails|failed|withdrawn|withdraws)/.test(L))r='rejected';
+        else if(/(is adopted|are adopted|was adopted|been adopted|accepted|agreed to|is approved)/.test(L))r='adopted';
+        else if(/(offer|move|moves|propose)/.test(L))r='offered';
+        if(r){
+          const prev=cur.amds.findLast(a=>(no?a.no===no:true)&&a.result==='offered');
+          if(prev&&r!=='offered'){prev.result=r;prev.at=e.at;if(vote)prev.vote=vote}
+          else if(r==='offered'||!cur.amds.some(a=>a.no&&a.no===no&&a.result===r))cur.amds.push({no:no?no.toUpperCase():null,result:r,at:e.at,vote});
+        }
+        continue;
+      }
+      if(/concur/.test(L)&&/house amendments?/.test(L)){
+        if(/(not concur|refuse|refuses|declined|non-?concur)/.test(L))cur.concur='refused';
+        else if(/(concurs|concurred|does concur|has concurred|agreed)/.test(L))cur.concur='concurred';
+        if(vote)cur.vote=vote;continue;
+      }
+      if(/(fails to pass|does not pass|did not pass|is not passed|failed to pass|is defeated|bill fails|resolution fails)/.test(L)){cur.status='failed';cur.at=e.at;if(vote)cur.vote=vote}
+      else if(/(passes|is passed|has passed|been passed|is hereby passed|constitutional majority|(resolution|resolutions) (is|are) adopted)/.test(L)&&!/(shall the bill pass|shall the resolution|question is)/.test(L)){cur.status='passed';cur.at=e.at;if(vote)cur.vote=vote}
+      else if(vote&&!cur.vote)cur.vote=vote;
+    }
+  }
+  return {cur,bills:order.map(c=>bills.get(c))};
+}
+function reportHTML(){
+  const {cur,bills}=analyze(entries);
+  const t=b=>esc(fmt(b.at||b.last||b.first));
+  const vt=v=>v?` (${v.y}–${v.n})`:'';
+  const link=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
+  const sec=(title,rows)=>`<h3>${title}</h3>`+(rows.length?`<ul>${rows.join('')}</ul>`:'<p class="none">None yet.</p>');
+  const live=cur&&cur.status==='taken up';
+  let h=`<h3>Now on the floor</h3><p class="big">${cur?(live?link(cur.code)+` <span class="hint">since ${esc(fmt(cur.first))}</span>`:'Nothing pending. Last item: '+link(cur.code)+' ('+cur.status+')'):'Nothing yet.'}</p>`;
+  h+=sec('Passed',bills.filter(b=>b.status==='passed').map(b=>`<li>${link(b.code)}${vt(b.vote)} · ${t(b)}</li>`));
+  h+=sec('Failed',bills.filter(b=>b.status==='failed').map(b=>`<li>${link(b.code)}${vt(b.vote)} · ${t(b)}</li>`));
+  const amds=bills.flatMap(b=>b.amds.map(a=>({b,a})));
+  h+=sec('Amendments adopted',amds.filter(x=>x.a.result==='adopted').map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''}${vt(x.a.vote)} · ${esc(fmt(x.a.at))}</li>`));
+  h+=sec('Amendments rejected or tabled',amds.filter(x=>x.a.result==='rejected').map(x=>`<li>${link(x.b.code)}: amendment${x.a.no?' '+esc(x.a.no):''}${vt(x.a.vote)} · ${esc(fmt(x.a.at))}</li>`));
+  h+=sec('House amendments',bills.filter(b=>b.concur).map(b=>`<li>${link(b.code)}: Senate ${b.concur==='concurred'?'concurred':'refused to concur'}${vt(b.vote)}</li>`));
+  h+=sec('Also taken up',bills.filter(b=>b.status==='taken up'&&!b.concur&&b!==cur).map(b=>`<li>${link(b.code)} · ${esc(fmt(b.first))}</li>`));
+  return h;
+}
+function updateNow(){
+  const {cur}=analyze(entries);const n=$('now');
+  if(cur&&cur.status==='taken up'){n.hidden=false;n.textContent='On the floor: '+niceBill(cur.code)}else n.hidden=true;
+}
 const fmt=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function nearBottom(){return innerHeight+scrollY>=document.body.scrollHeight-160}
 function draw(stick){
@@ -142,6 +227,7 @@ function add(text,at,sys){
   entries.push({text,at:at||Date.now(),sys:!!sys});
   store.set('log_'+today(),entries);
   draw(stick);
+  if(!sys)updateNow();
   if(!stick&&!sys)$('live').style.display='block';
   if(!sys){const hits=watchList().filter(w=>text.toLowerCase().includes(w.toLowerCase()));if(hits.length)alertHit(hits,text)}
 }
@@ -284,7 +370,10 @@ addEventListener('scroll',()=>{if(nearBottom())$('live').style.display='none'},{
 $('toast').onclick=()=>$('toast').style.display='none';
 const setH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
 const ro=new ResizeObserver(setH);ro.observe($('hdr'));
-draw(true);
+$('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
+$('rclose').onclick=()=>$('rdlg').close();
+$('rcopy').onclick=async()=>{const txt='Ohio Senate session report, '+today()+' as of '+fmt(Date.now())+' (unofficial)\n'+$('rbody').innerText;try{await navigator.clipboard.writeText(txt);$('rcopy').textContent='Copied'}catch{$('rcopy').textContent='Blocked'}setTimeout(()=>$('rcopy').textContent='Copy report',1500)};
+draw(true);updateNow();
 if(!cfg.key)setTimeout(openSettings,300);
 }
 </script>
