@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Senate Feed">
+<meta name="theme-color" content="#7a0019">
+<title>Senate Floor Feed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clerk-like, built for reading fast on a phone
+   IDEA: the Senate clerk's running record, a strip of paper scrolling up
+   PICTURE: the live transcript itself, top of the screen
+   COLOUR and TYPE: Statehouse carpet red bar, paper white, ink; Public Sans UI, Source Serif transcript
+   LAYOUT: sticky red status bar, search row, feed, settings drawer */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121214);--paper:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#17171a,#ecebe6);--mute:light-dark(#66656b,#a2a1a8);--line:light-dark(#e6e3dc,#2c2c33);--red:#7a0019;--hit:light-dark(#ffe9a8,#5a4500);--link:light-dark(#0b4f8a,#8cc4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 10px}
+.top{display:flex;align-items:center;gap:10px}
+h1{font-size:19px;font-weight:800;margin:0;flex:1;line-height:1.1}
+.dot{width:10px;height:10px;border-radius:50%;background:#ffffff55;flex:none}
+.dot.on{background:#5cff8f;box-shadow:0 0 0 4px #5cff8f33;animation:p 1.6s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px #5cff8f00}}
+@media(prefers-reduced-motion:reduce){.dot.on{animation:none}}
+#status{font-size:13px;opacity:.9;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button{font:600 15px "Public Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+#go{background:#fff;color:var(--red)}#go.stop{background:#00000033;color:#fff;border:1px solid #ffffff88}
+.icon{background:#00000026;color:#fff;padding:0 12px}
+.bar{display:flex;gap:8px;padding:10px max(4vw,14px);background:var(--bg);position:sticky;top:var(--hh,84px);z-index:4;border-bottom:1px solid var(--line)}
+input,textarea{font:16px "Public Sans",system-ui,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
+#feed{max-width:760px;margin:0 auto;padding:8px max(4vw,14px) 120px}
+.e{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.t{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:3px;font-variant-numeric:tabular-nums}
+.x{font:17px/1.6 "Source Serif 4",Georgia,serif}
+.x a{color:var(--link);font-weight:600}
+mark{background:var(--hit);color:inherit;border-radius:3px;padding:0 2px}
+.sys .x{font:italic 14px "Public Sans",system-ui,sans-serif;color:var(--mute)}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+#live{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:var(--red);color:#fff;box-shadow:0 6px 20px #0004;display:none}
+#toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 92px);background:#1d1d22;color:#fff;border-left:5px solid #ffd23f;padding:12px 14px;border-radius:10px;z-index:9;display:none;box-shadow:0 8px 24px #0005}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,94vw);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dlg{padding:20px;display:grid;gap:14px}
+.dlg h2{margin:0;font-size:20px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.primary{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="top">
+    <span class="dot" id="dot"></span>
+    <h1>Ohio Senate floor</h1>
+    <button class="icon" id="gear" aria-label="Settings">Settings</button>
+    <button id="go">Start</button>
+  </div>
+  <div id="status">Not listening</div>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Search the transcript" aria-label="Search transcript">
+  <button class="ghost" id="copy">Copy</button>
+  <button class="ghost" id="dl">Save</button>
+</div>
+<main id="feed"><p class="empty">Tap Start when the Senate is in session. New text appears every 15 seconds or so.</p></main>
+<button id="live">Jump to live ↓</button>
+<div id="toast" role="status"></div>
+
+<dialog id="dlg">
+  <form class="dlg" method="dialog" id="sform">
+    <h2>Settings</h2>
+    <label>Deepgram API key
+      <input id="k" type="password" autocomplete="off" spellcheck="false">
+      <span class="hint">Stays on this phone. Get one free at deepgram.com (Console → API Keys).</span></label>
+    <label>Alert me when I hear
+      <textarea id="w" rows="2" placeholder="Senate Bill 1, House Bill 96, ethics"></textarea>
+      <span class="hint">Comma separated. Matches are highlighted and pop a banner.</span></label>
+    <label>Names and terms to listen for
+      <textarea id="v" rows="2" placeholder="Senator names, bill nicknames"></textarea>
+      <span class="hint">Helps the transcriber spell these right.</span></label>
+    <label>General Assembly
+      <input id="ga" inputmode="numeric" placeholder="136">
+      <span class="hint">Used for bill links. 137 starts in January.</span></label>
+    <label>Stream address
+      <input id="src" placeholder="(automatic)" spellcheck="false">
+      <span class="hint">Leave blank. Only for if the Ohio Channel moves the stream.</span></label>
+    <div class="row">
+      <button class="ghost" value="cancel" formnovalidate>Cancel</button>
+      <button class="primary" value="ok" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+{
+const CHANNEL_API='https://ohiochannel.org/api/public/streaming/channels/handle/ohio-senate';
+const DEFAULT_SRC='https://0888934ec1a5.us-east-1.playback.live-video.net/api/video/v1/us-east-1.289485033693.channel.ZxmJcj1yWzwd.m3u8';
+const BASE_TERMS=['Senate Bill','House Bill','Substitute','Senate Joint Resolution','Concurrent Resolution','amendment','Mr. President','Madam President','yeas','nays','roll call','journal','sine die','Ohio Revised Code'];
+const CHUNK_SECS=15;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('sf_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('sf_'+k,JSON.stringify(v))}catch{}}};
+let cfg=store.get('cfg',{key:'',watch:'',vocab:'',ga:'136',src:''});
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let entries=store.get('log_'+today(),[]);
+let running=false,lastSeq=-1,queue=[],busy=false,variantUrl='',pollTimer=null,stopFlag=0;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const watchList=()=>cfg.watch.split(',').map(s=>s.trim()).filter(Boolean);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const BILL=/\b(?:(?:Substitute|Sub\.?)\s+)?(?:(Senate|House)\s+(Bill|Joint Resolution|Concurrent Resolution|Resolution)|([SH])\.\s?([BR])\.|([SH])\.\s?([JC])\.\s?R\.)\s*(?:No\.?\s*|Number\s+)?(\d{1,4})\b/gi;
+function billCode(m){
+  const [,ch,kind,a1,a2,b1,b2,num]=m;
+  let c;
+  if(ch){c=(ch[0]+({'bill':'b','joint resolution':'jr','concurrent resolution':'cr','resolution':'r'})[kind.toLowerCase()]);}
+  else if(a1){c=a1+a2}else{c=b1+b2+'r'}
+  return c.toLowerCase()+num;
+}
+function render(text,q){
+  let h=esc(text);
+  h=h.replace(BILL,(...m)=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${billCode(m)}" target="_blank" rel="noopener">${m[0]}</a>`);
+  const terms=[...watchList(),...(q?[q]:[])].map(t=>esc(t)).filter(Boolean);
+  if(terms.length){const re=new RegExp('('+terms.map(reEsc).join('|')+')(?![^<]*>)','gi');h=h.replace(re,'<mark>$1</mark>')}
+  return h;
+}
+const fmt=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+function nearBottom(){return innerHeight+scrollY>=document.body.scrollHeight-160}
+function draw(stick){
+  const q=$('q').value.trim();
+  const list=q?entries.filter(e=>e.text.toLowerCase().includes(q.toLowerCase())):entries;
+  $('feed').innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${esc(fmt(e.at))}</div><div class="x">${e.sys?esc(e.text):render(e.text,q)}</div></div>`).join(''):`<p class="empty">${q?'No matches.':'Tap Start when the Senate is in session. New text appears every 15 seconds or so.'}</p>`;
+  if(stick&&!q)scrollTo(0,document.body.scrollHeight);
+}
+function add(text,at,sys){
+  const stick=nearBottom();
+  entries.push({text,at:at||Date.now(),sys:!!sys});
+  store.set('log_'+today(),entries);
+  draw(stick);
+  if(!stick&&!sys)$('live').style.display='block';
+  if(!sys){const hits=watchList().filter(w=>text.toLowerCase().includes(w.toLowerCase()));if(hits.length)alertHit(hits,text)}
+}
+let toastT;
+function alertHit(hits,text){
+  const t=$('toast');t.innerHTML='<b>Heard: '+esc(hits.join(', '))+'</b><br>'+esc(text.slice(0,160))+(text.length>160?'…':'');
+  t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',9000);
+  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
+}
+const status=s=>$('status').textContent=s;
+
+/* ---- HLS ---- */
+async function resolveMaster(){
+  if(cfg.src)return cfg.src;
+  try{const r=await fetch(CHANNEL_API,{cache:'no-store'});if(r.ok){const j=await r.json();if(j.sourceUrl)return j.sourceUrl}}catch{}
+  return DEFAULT_SRC;
+}
+function pickVariant(master,base){
+  const L=master.split(/\r?\n/);let best=null;
+  for(let i=0;i<L.length;i++){
+    if(!L[i].startsWith('#EXT-X-STREAM-INF'))continue;
+    const url=new URL(L[i+1].trim(),base).href,bw=+(L[i].match(/BANDWIDTH=(\d+)/)||[0,1e12])[1];
+    const audio=/audio_only/i.test(L[i])||(/CODECS="mp4a[^"]*"$/.test(L[i].trim())||/CODECS="mp4a[^",]*"/.test(L[i]));
+    const score=audio?-1:bw;
+    if(!best||score<best.score)best={url,score,audio};
+  }
+  return best;
+}
+function parseMedia(txt,base){
+  const L=txt.split(/\r?\n/);let seq=+(txt.match(/#EXT-X-MEDIA-SEQUENCE:(\d+)/)||[0,0])[1];
+  const segs=[];let dur=0,pdt=null;
+  for(const l of L){
+    if(l.startsWith('#EXTINF:'))dur=parseFloat(l.slice(8));
+    else if(l.startsWith('#EXT-X-PROGRAM-DATE-TIME:'))pdt=Date.parse(l.slice(25));
+    else if(l&&!l.startsWith('#')){segs.push({seq:seq++,url:new URL(l.trim(),base).href,dur,at:pdt});if(pdt)pdt+=dur*1000;}
+  }
+  return segs;
+}
+async function openStream(){
+  const m=await resolveMaster();
+  const r=await fetch(m,{cache:'no-store'});
+  if(!r.ok)throw new Error(r.status===404?'offline':'HTTP '+r.status);
+  const v=pickVariant(await r.text(),m);
+  if(!v)throw new Error('no playable stream');
+  variantUrl=v.url;
+  return v;
+}
+async function poll(my){
+  if(my!==stopFlag)return;
+  try{
+    let r=await fetch(variantUrl,{cache:'no-store'});
+    if(!r.ok){await openStream();r=await fetch(variantUrl,{cache:'no-store'})}
+    const segs=parseMedia(await r.text(),variantUrl);
+    let fresh=segs.filter(s=>s.seq>lastSeq);
+    if(lastSeq<0)fresh=fresh.slice(-2);
+    if(fresh.length){lastSeq=fresh[fresh.length-1].seq;queue.push(...fresh)}
+    pump(my);
+    status(busy?'Transcribing…':'Listening · next update in a few seconds');
+  }catch(e){
+    status(e.message==='offline'?'Stream is off the air. Checking again…':'Connection hiccup, retrying…');
+    try{await openStream()}catch{}
+  }
+  if(my===stopFlag)pollTimer=setTimeout(()=>poll(my),3000);
+}
+async function pump(my){
+  if(busy||my!==stopFlag)return;
+  const total=queue.reduce((a,s)=>a+s.dur,0);
+  if(total<CHUNK_SECS)return;
+  busy=true;
+  const batch=queue.splice(0,queue.length);
+  try{
+    const bufs=await Promise.all(batch.map(s=>fetch(s.url).then(r=>{if(!r.ok)throw new Error('segment '+r.status);return r.arrayBuffer()})));
+    const aac=concat(bufs.map(b=>tsToAdts(new Uint8Array(b))));
+    if(aac.length<500)throw new Error('no audio in stream segments');
+    const text=await transcribe(aac);
+    if(my===stopFlag&&text)add(text,batch[0].at||Date.now());
+  }catch(e){
+    if(my===stopFlag){add('Missed about '+Math.round(batch.reduce((a,s)=>a+s.dur,0))+' seconds: '+e.message,Date.now(),true);if(/401|403/.test(e.message)){stop();status('Deepgram key was rejected. Check Settings.')}}
+  }
+  busy=false;
+  if(my===stopFlag)pump(my);
+}
+const concat=arrs=>{const n=arrs.reduce((a,b)=>a+b.length,0),o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o};
+
+/* ---- MPEG-TS -> ADTS AAC ---- */
+function tsToAdts(b){
+  let pmt=-1,apid=-1;const out=[];
+  for(let i=0;i+188<=b.length;i+=188){
+    if(b[i]!==0x47){const n=b.indexOf(0x47,i+1);if(n<0)break;i=n-188;continue}
+    const pusi=b[i+1]&0x40,pid=((b[i+1]&0x1f)<<8)|b[i+2],afc=(b[i+3]>>4)&3;
+    if(!(afc&1))continue;
+    let p=i+4;if(afc&2)p+=1+b[p];if(p>=i+188)continue;
+    if(pid===0&&pmt<0){if(pusi)p+=1+b[p];pmt=((b[p+10]&0x1f)<<8)|b[p+11];continue}
+    if(pid===pmt&&apid<0){if(pusi)p+=1+b[p];const secLen=((b[p+1]&0x0f)<<8)|b[p+2],end=p+3+secLen-4;let q=p+12+(((b[p+10]&0x0f)<<8)|b[p+11]);
+      while(q<end){const st=b[q],ep=((b[q+1]&0x1f)<<8)|b[q+2],il=((b[q+3]&0x0f)<<8)|b[q+4];if(st===0x0f){apid=ep;break}q+=5+il}continue}
+    if(pid===apid){
+      if(pusi){if(b[p]===0&&b[p+1]===0&&b[p+2]===1)p+=9+b[p+8]}
+      if(p<i+188)out.push(b.subarray(p,i+188));
+    }
+  }
+  return concat(out);
+}
+
+/* ---- Deepgram ---- */
+async function transcribe(aac){
+  const u=new URL('https://api.deepgram.com/v1/listen');
+  u.searchParams.set('model','nova-3');u.searchParams.set('smart_format','true');u.searchParams.set('punctuate','true');
+  for(const t of [...BASE_TERMS,...cfg.vocab.split(',').map(s=>s.trim()).filter(Boolean),...watchList()].slice(0,90))u.searchParams.append('keyterm',t);
+  const r=await fetch(u,{method:'POST',headers:{'Authorization':'Token '+cfg.key,'Content-Type':'audio/aac'},body:aac});
+  if(!r.ok)throw new Error('transcriber said '+r.status);
+  const j=await r.json();
+  return (j.results?.channels?.[0]?.alternatives?.[0]?.transcript||'').trim();
+}
+
+/* ---- controls ---- */
+async function start(){
+  if(!cfg.key){openSettings();return}
+  running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
+  $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
+  status('Finding the stream…');
+  try{const v=await openStream();add('Started listening'+(v.audio?' (audio only)':' (video stream, uses more data)'),Date.now(),true)}
+  catch(e){status(e.message==='offline'?'Senate stream is off the air right now. Waiting for it…':'Could not reach the stream: '+e.message)}
+  poll(stopFlag);
+}
+function stop(){
+  running=false;stopFlag++;clearTimeout(pollTimer);
+  $('go').textContent='Start';$('go').classList.remove('stop');$('dot').classList.remove('on');
+  status('Not listening');
+}
+$('go').onclick=()=>running?(add('Stopped listening',Date.now(),true),stop()):start();
+function openSettings(){$('k').value=cfg.key;$('w').value=cfg.watch;$('v').value=cfg.vocab;$('ga').value=cfg.ga;$('src').value=cfg.src;$('dlg').showModal()}
+$('gear').onclick=openSettings;
+$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg={key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim()};store.set('cfg',cfg);draw(false)});
+$('q').addEventListener('input',()=>draw(false));
+const plain=()=>entries.map(e=>fmt(e.at)+'  '+(e.sys?'['+e.text+']':e.text)).join('\n\n');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('copy').textContent='Copied'}catch{$('copy').textContent='Blocked'}setTimeout(()=>$('copy').textContent='Copy',1500)};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Ohio Senate floor, unofficial transcript, '+today()+'\n\n'+plain()],{type:'text/plain'}));a.download='ohio-senate-'+today()+'.txt';a.click()};
+$('live').onclick=()=>{scrollTo(0,document.body.scrollHeight);$('live').style.display='none'};
+addEventListener('scroll',()=>{if(nearBottom())$('live').style.display='none'},{passive:true});
+$('toast').onclick=()=>$('toast').style.display='none';
+const setH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
+const ro=new ResizeObserver(setH);ro.observe($('hdr'));
+draw(true);
+if(!cfg.key)setTimeout(openSettings,300);
+}
+</script>
+</body>
+</html>
