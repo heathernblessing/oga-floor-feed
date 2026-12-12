@@ -135,7 +135,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
     <h2>Settings</h2>
     <label>Deepgram API key
       <input id="k" type="password" autocomplete="off" spellcheck="false">
-      <span class="hint">Stays on this phone. Get one free at deepgram.com (Console → API Keys).</span></label>
+      <span class="hint" id="khint">Only needed to listen live. Stays on this device. Get one free at deepgram.com (Console → API Keys).</span></label>
     <label>Alert me when I hear
       <textarea id="w" rows="2" placeholder="Senate Bill 1, House Bill 96, ethics"></textarea>
       <span class="hint">Comma separated. Matches are highlighted and pop a banner.</span></label>
@@ -455,7 +455,7 @@ async function transcribe(aac){
 
 /* ---- controls ---- */
 async function start(){
-  if(!cfg.key){openSettings();return}
+  if(!cfg.key){openSettings();$('k').focus();$('khint').textContent='To listen live, add a Deepgram API key here. Replays and official roll calls work without one.';return}
   if(replay)$('replayExit').onclick();
   running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
   $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
@@ -563,9 +563,9 @@ $('rgo').onclick=async()=>{
   cfg.relay=cfg.relay||$('relay').value.trim();
   const ds=(+m[1])+'-'+(+m[2])+'-'+m[3];msg.textContent='Loading '+ds+'…';
   try{
-    const p=await relayJSON('/oc/programming/programs/handle/ohio-senate-'+ds);
+    let p;try{p=await relayJSON('/oc/programming/programs/handle/ohio-senate-'+ds)}catch{msg.textContent='No Senate session found on '+ds+'.';return}
     const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+p.id);
-    if(!c.records||!c.records.length){msg.textContent='No archived captions for '+ds+'.';return}
+    if(!c.records||!c.records.length){msg.textContent='The Ohio Channel has the '+ds+' session, but hasn\'t published its captions yet, so there\'s nothing to replay. Try another date, such as 11-18-2026.';return}
     if(running)stop();
     const d=new Date(+m[3],+m[1]-1,+m[2],13,30);
     replay={d,label:ds};entries=[];
@@ -580,7 +580,7 @@ $('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
 $('rclose').onclick=()=>$('rdlg').close();
 $('rcopy').onclick=async()=>{const txt='Ohio Senate session report, '+today()+' as of '+fmt(Date.now())+' (unofficial)\n'+$('rbody').innerText;try{await navigator.clipboard.writeText(txt);$('rcopy').textContent='Copied'}catch{$('rcopy').textContent='Blocked'}setTimeout(()=>$('rcopy').textContent='Copy report',1500)};
 draw(true);updateNow();tab('dash');
-if(!cfg.key)setTimeout(openSettings,300);
+
 }
 </script>
 </body>
