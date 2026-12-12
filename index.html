@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Floor Feed">
+<meta name="apple-mobile-web-app-title" content="OGA Floor Feed">
+<meta name="application-name" content="OGA Floor Feed">
 <meta name="theme-color" content="#7a0019">
-<title>Statehouse Floor Feed</title>
+<title>Ohio General Assembly Floor Feed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -56,9 +57,12 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 nav.tabs{display:flex;gap:4px;padding:8px max(4vw,14px) 0;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs button{background:none;color:var(--mute);border-radius:10px 10px 0 0;border-bottom:3px solid transparent}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
-.chsw{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;align-self:center;margin-bottom:6px}
-nav.tabs .chsw button{border-radius:0;border:0;min-height:36px;padding:0 12px;color:var(--mute)}
-nav.tabs .chsw button[aria-pressed=true]{background:var(--red);color:#fff}
+h1 .brand{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-bottom:2px}
+.hrow{display:flex;align-items:center;gap:12px;margin-top:8px}
+.hrow #status{margin-top:0;flex:1}
+.chsw{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden;flex:none}
+.chsw button{border-radius:0;border:0;min-height:36px;padding:0 14px;background:transparent;color:#fff;font-size:14px}
+.chsw button[aria-pressed=true]{background:#fff;color:var(--red)}
 #replayBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(4vw,14px);background:var(--hit);font-size:14px;font-weight:600}
 #dash{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 90px}
 .banner{border-radius:14px;padding:16px 18px;background:var(--paper);border:1px solid var(--line)}
@@ -116,17 +120,16 @@ nav.tabs .chsw button[aria-pressed=true]{background:var(--red);color:#fff}
 <header id="hdr">
   <div class="top">
     <span class="dot" id="dot"></span>
-    <h1 id="ttl">Ohio Senate floor</h1>
+    <h1><span class="brand">Ohio General Assembly Floor Feed</span><span id="ttl">Ohio Senate floor</span></h1>
     <button class="icon" id="gear" aria-label="Settings">Settings</button>
     <button id="go">Start</button>
   </div>
-  <div id="status">Not listening</div>
+  <div class="hrow"><span class="chsw" role="group" aria-label="Chamber"><button id="cSen" aria-pressed="true">Senate</button><button id="cHou" aria-pressed="false">House</button></span><div id="status">Not listening</div></div>
   <div id="now" hidden></div>
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" id="tDash" aria-selected="true">Dashboard</button>
   <button role="tab" id="tFeed" aria-selected="false">Transcript</button>
-  <span class="chsw" role="group" aria-label="Chamber"><button id="cSen" aria-pressed="true">Senate</button><button id="cHou" aria-pressed="false">House</button></span>
 </nav>
 <div id="replayBar" hidden><span id="replayTxt"></span> <button class="ghost" id="replayExit">Exit replay</button></div>
 <section id="dash">
@@ -687,7 +690,7 @@ $('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
 $('rclose').onclick=()=>$('rdlg').close();
 $('rcopy').onclick=async()=>{const txt=CH().title+' session report, '+today()+' as of '+fmt(Date.now())+' (unofficial)\n'+$('rbody').innerText;try{await navigator.clipboard.writeText(txt);$('rcopy').textContent='Copied'}catch{$('rcopy').textContent='Blocked'}setTimeout(()=>$('rcopy').textContent='Copy report',1500)};
 function applyChamber(){
-  $('ttl').textContent=CH().title;document.title=CH().name+' Floor Feed';
+  $('ttl').textContent=CH().title;document.title='Ohio General Assembly Floor Feed · '+CH().name;
   $('cSen').setAttribute('aria-pressed',cfg.chamber!=='house');$('cHou').setAttribute('aria-pressed',cfg.chamber==='house');
 }
 function setChamber(c){
