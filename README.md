@@ -2,7 +2,7 @@
 
 A phone-friendly web page that follows Ohio Senate and House floor sessions, as streamed by The Ohio Channel: a live transcript, a vote dashboard, and official roll calls showing how each member voted.
 
-**Open it:** https://heathernblessing.github.io/senate-feed/
+**Open it:** https://heathernblessing.github.io/oga-floor-feed/
 On iPhone or Android, open the link in your browser and choose **Add to Home Screen** to use it like an app.
 
 ## How it works
