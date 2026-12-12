@@ -2,7 +2,7 @@
  "date": "12-2-2026",
  "ga": "136",
  "programId": 213033,
- "updated": "2026-12-12T00:36:07.915Z",
+ "updated": "2026-12-12T01:38:05.175Z",
  "bills": {
   "hb125": [
    {
@@ -1776,6 +1776,272 @@
    }
   ],
   "sb306": [
+   {
+    "date": "12-2-2026",
+    "chamber": "Senate",
+    "result": "Passed",
+    "yeas": 29,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Nickie J. Antonio",
+       "party": "D"
+      },
+      {
+       "name": "Willis E. Blackshear, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Louis W. Blessing, III",
+       "party": "R"
+      },
+      {
+       "name": "Andrew O. Brenner",
+       "party": "R"
+      },
+      {
+       "name": "Brian M. Chavez",
+       "party": "R"
+      },
+      {
+       "name": "Jerry C. Cirino",
+       "party": "R"
+      },
+      {
+       "name": "Hearcel F. Craig",
+       "party": "D"
+      },
+      {
+       "name": "Al Cutrona",
+       "party": "R"
+      },
+      {
+       "name": "William P. DeMora",
+       "party": "D"
+      },
+      {
+       "name": "Theresa Gavarone",
+       "party": "R"
+      },
+      {
+       "name": "Paula Hicks-Hudson",
+       "party": "D"
+      },
+      {
+       "name": "Catherine D. Ingram",
+       "party": "D"
+      },
+      {
+       "name": "Terry Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Kyle Koehler",
+       "party": "R"
+      },
+      {
+       "name": "Al Landis",
+       "party": "R"
+      },
+      {
+       "name": "George F. Lang",
+       "party": "R"
+      },
+      {
+       "name": "Beth Liston",
+       "party": "D"
+      },
+      {
+       "name": "Susan Manchester",
+       "party": "R"
+      },
+      {
+       "name": "Rob McColley",
+       "party": "R"
+      },
+      {
+       "name": "Sandra O'Brien",
+       "party": "R"
+      },
+      {
+       "name": "Thomas F. Patton",
+       "party": "R"
+      },
+      {
+       "name": "Bill Reineke",
+       "party": "R"
+      },
+      {
+       "name": "Kristina D. Roegner",
+       "party": "R"
+      },
+      {
+       "name": "Mark Romanchuk",
+       "party": "R"
+      },
+      {
+       "name": "Tim Schaffer",
+       "party": "R"
+      },
+      {
+       "name": "Kent Smith",
+       "party": "D"
+      },
+      {
+       "name": "Jane M. Timken",
+       "party": "R"
+      },
+      {
+       "name": "Shane Wilkin",
+       "party": "R"
+      },
+      {
+       "name": "Steve Wilson",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb852": [
+   {
+    "date": "12-2-2026",
+    "chamber": "Senate",
+    "result": "Passed",
+    "yeas": 31,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Nickie J. Antonio",
+       "party": "D"
+      },
+      {
+       "name": "Willis E. Blackshear, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Louis W. Blessing, III",
+       "party": "R"
+      },
+      {
+       "name": "Andrew O. Brenner",
+       "party": "R"
+      },
+      {
+       "name": "Brian M. Chavez",
+       "party": "R"
+      },
+      {
+       "name": "Jerry C. Cirino",
+       "party": "R"
+      },
+      {
+       "name": "Hearcel F. Craig",
+       "party": "D"
+      },
+      {
+       "name": "Al Cutrona",
+       "party": "R"
+      },
+      {
+       "name": "William P. DeMora",
+       "party": "D"
+      },
+      {
+       "name": "Theresa Gavarone",
+       "party": "R"
+      },
+      {
+       "name": "Paula Hicks-Hudson",
+       "party": "D"
+      },
+      {
+       "name": "Stephen A. Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Catherine D. Ingram",
+       "party": "D"
+      },
+      {
+       "name": "Terry Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Kyle Koehler",
+       "party": "R"
+      },
+      {
+       "name": "Al Landis",
+       "party": "R"
+      },
+      {
+       "name": "George F. Lang",
+       "party": "R"
+      },
+      {
+       "name": "Beth Liston",
+       "party": "D"
+      },
+      {
+       "name": "Susan Manchester",
+       "party": "R"
+      },
+      {
+       "name": "Rob McColley",
+       "party": "R"
+      },
+      {
+       "name": "Sandra O'Brien",
+       "party": "R"
+      },
+      {
+       "name": "Thomas F. Patton",
+       "party": "R"
+      },
+      {
+       "name": "Bill Reineke",
+       "party": "R"
+      },
+      {
+       "name": "Michele Reynolds",
+       "party": "R"
+      },
+      {
+       "name": "Kristina D. Roegner",
+       "party": "R"
+      },
+      {
+       "name": "Mark Romanchuk",
+       "party": "R"
+      },
+      {
+       "name": "Tim Schaffer",
+       "party": "R"
+      },
+      {
+       "name": "Kent Smith",
+       "party": "D"
+      },
+      {
+       "name": "Jane M. Timken",
+       "party": "R"
+      },
+      {
+       "name": "Shane Wilkin",
+       "party": "R"
+      },
+      {
+       "name": "Steve Wilson",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "sb328": [
    {
     "date": "12-2-2026",
     "chamber": "Senate",
