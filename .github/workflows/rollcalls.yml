@@ -1,15 +1,57 @@
 name: Roll calls
+# Saves official Ohio Senate floor roll calls to data/ for the Senate Floor Feed page.
 on:
+  schedule:
+    # Every 5 minutes during likely session hours, Tue-Thu (times are UTC)
+    - cron: '*/5 17-23 * * 2-4'
+    - cron: '*/5 0-3 * * 3-5'
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Session date (M-D-YYYY). Leave blank for today.'
+        required: false
 permissions:
   contents: write
+concurrency:
+  group: rollcalls
+  cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Test access to legislature site
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Add the certificate the legislature's site leaves out
         run: |
-          for u in https://www.legislature.ohio.gov/legislation/136/sb113/votes https://www.legislature.ohio.gov/members/senate-directory https://www.ohiosenate.gov/session; do
-            code=$(curl -s -o page.html -w '%{http_code}' -A 'Mozilla/5.0 SenateFloorFeed' "$u")
-            echo "$u -> $code, $(wc -c < page.html) bytes, breakdown tables: $(grep -c 'vote-breakdown-table' page.html)"
+          host=www.legislature.ohio.gov
+          echo | openssl s_client -connect $host:443 -servername $host 2>/dev/null | openssl x509 > leaf.pem
+          : > extra.pem
+          cert=leaf.pem
+          for i in 1 2 3; do
+            url=$(openssl x509 -in $cert -noout -text | grep -A1 'CA Issuers' | grep -o 'http[^ ]*' | head -1)
+            [ -z "$url" ] && break
+            curl -fsSL "$url" -o next.der || break
+            openssl x509 -inform DER -in next.der -out next$i.pem 2>/dev/null || openssl x509 -in next.der -out next$i.pem || break
+            cat next$i.pem >> extra.pem
+            cert=next$i.pem
           done
+          echo "Added $(grep -c 'BEGIN CERT' extra.pem) certificate(s)"
+          echo "NODE_EXTRA_CA_CERTS=$PWD/extra.pem" >> "$GITHUB_ENV"
+      - name: Collect roll calls
+        env:
+          SESSION_DATE: ${{ github.event.inputs.date }}
+        run: node scripts/rollcalls.mjs
+      - name: Save changes
+        run: |
+          git config user.name "senate-feed-bot"
+          git config user.email "senate-feed-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git commit -m "Roll calls ${SESSION_DATE:-$(TZ=America/New_York date +%-m-%-d-%Y)}"
+          git pull --rebase
+          git push
+        env:
+          SESSION_DATE: ${{ github.event.inputs.date }}
