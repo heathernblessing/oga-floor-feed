@@ -175,7 +175,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
     <h2>Settings</h2>
     <label>Deepgram API key
       <input id="k" type="password" autocomplete="off" spellcheck="false">
-      <span class="hint" id="khint">Only needed to listen live. Stays on this device. Get one free at deepgram.com (Console → API Keys).</span></label>
+      <span class="hint" id="khint">Optional. Without a key, the app reads the Ohio Channel's captions. With one, it transcribes the audio itself. Stays on this device. Get one free at deepgram.com (Console → API Keys).</span></label>
     <label>Alert me when I hear
       <textarea id="w" rows="2" placeholder="Senate Bill 1, House Bill 96, ethics"></textarea>
       <span class="hint">Comma separated. Matches are highlighted and pop a banner.</span></label>
@@ -540,10 +540,41 @@ async function transcribe(aac){
 }
 
 /* ---- controls ---- */
+/* ---- caption mode: read the Ohio Channel's own captions (no key needed) ---- */
+let capProg=null,capLast=-1,capSince=0;
+const ocDate=()=>{const d=new Date();return (d.getMonth()+1)+'-'+d.getDate()+'-'+d.getFullYear()};
+async function capPoll(my){
+  if(my!==stopFlag)return;
+  try{
+    if(!capProg){
+      try{capProg=await relayJSON('/oc/programming/programs/handle/'+CH().prog+ocDate()+'?t='+Date.now())}catch{capProg=null}
+      if(!capProg){streamState='offline';status('No '+CH().name+' session posted for today yet. Checking every 30 seconds…')}
+      else{capSince=Date.now();add('Found today\'s session on the Ohio Channel. Waiting for captions…',Date.now(),true)}
+    }
+    if(capProg){
+      const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+capProg.id+'&t='+Date.now());
+      const recs=(c.records||[]).filter(r=>r.id>capLast).sort((a,b)=>a.id-b.id);
+      if(recs.length){
+        capLast=recs[recs.length-1].id;streamState='live';
+        const chunk=8;for(let i=0;i<recs.length;i+=chunk)add(recs.slice(i,i+chunk).map(r=>r.text).join(' '),Date.now());
+        status('Reading the Ohio Channel\'s live captions');
+      }else if(streamState!=='live'){
+        streamState='offline';
+        status(Date.now()-capSince>5*60000?'No captions are coming through yet. A Deepgram key in Settings lets the app transcribe the audio instead.':'Session found. Waiting for captions…');
+      }
+    }
+  }catch(e){streamState='trouble';status('Connection hiccup, retrying…')}
+  if(my===stopFlag)pollTimer=setTimeout(()=>capPoll(my),capProg?10000:30000);
+}
 async function start(){
   streamState='';
-  if(!cfg.key){openSettings();$('k').focus();$('khint').textContent='To listen live, add a Deepgram API key here. Replays and official roll calls work without one.';return}
   if(replay)$('replayExit').onclick();
+  if(!cfg.key){
+    running=true;stopFlag++;capProg=null;capLast=-1;
+    $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
+    add('Started listening (Ohio Channel captions)',Date.now(),true);status('Looking for today\'s session…');
+    capPoll(stopFlag);return;
+  }
   running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
   $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
   status('Finding the stream…');
