@@ -484,22 +484,23 @@ const setH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offset
 const ro=new ResizeObserver(setH);ro.observe($('hdr'));
 /* ---- dashboard ---- */
 const sessionDate=()=>{const d=replay?replay.d:new Date();return (d.getMonth()+1)+'-'+d.getDate()+'-'+d.getFullYear()};
-const off={};let roster=null;
+const off={};let roster=null,day={date:null,t:0,data:null,busy:false};
 const nkey=n=>{const p=n.replace(/,?\s+(jr|sr|ii|iii|iv)\.?$/i,'').replace(/[^A-Za-z\s'-]/g,' ').trim().split(/\s+/);return (p[0][0]+' '+p[p.length-1]).toLowerCase()};
 async function relayJSON(path){if(!cfg.relay)throw new Error('no relay');const r=await fetch(cfg.relay+path,{cache:'no-store'});if(!r.ok)throw new Error('relay '+r.status);return r.json()}
-async function loadOfficial(code){
-  const o=off[code]||(off[code]={t:0});
-  if(o.busy||Date.now()-o.t<60000||!cfg.relay)return;
-  o.busy=true;o.t=Date.now();
-  try{const j=await relayJSON('/votes?ga='+encodeURIComponent(cfg.ga||'136')+'&bill='+code);o.votes=j.votes;o.err=null}catch(e){o.err=e.message}
-  if(!roster){try{roster=(await relayJSON('/senators')).senators}catch{}}
-  o.busy=false;renderDash();
+// Official roll calls are saved into this site's data/ folder by a GitHub workflow.
+async function loadOfficial(){
+  const d=sessionDate();
+  if(day.busy||(day.date===d&&Date.now()-day.t<60000))return;
+  day.busy=true;day.t=Date.now();
+  try{const r=await fetch('data/rollcalls/'+d+'.json?'+Math.floor(Date.now()/60000),{cache:'no-store'});day.data=r.ok?await r.json():null;day.err=r.ok||r.status===404?null:'HTTP '+r.status}catch(e){day.err=e.message}
+  day.date=d;
+  if(!roster){try{const r=await fetch('data/senators.json',{cache:'no-store'});if(r.ok)roster=(await r.json()).senators}catch{}}
+  day.busy=false;renderDash();
 }
 function officialFor(code,vote){
-  const o=off[code];if(!o||!o.votes)return null;
-  const day=o.votes.filter(v=>v.chamber==='Senate'&&!/favorable|committee/i.test(v.result)&&v.date===sessionDate());
-  if(!day.length)return null;
-  return (vote&&vote.n!=null&&day.find(v=>v.yeas===vote.y&&v.nays===vote.n))||day[0];
+  if(!day.data||day.date!==sessionDate())return null;
+  const list=(day.data.bills||{})[code];if(!list||!list.length)return null;
+  return (vote&&vote.n!=null&&list.find(v=>v.yeas===vote.y&&v.nays===vote.n))||list[list.length===1?0:list.length-1];
 }
 function rollHTML(ov){
   const L=(t,arr)=>`<div><h4>${t} (${arr.length})</h4><ul>${arr.map(p=>`<li>${esc(p.name)}${p.party?' ('+esc(p.party)+')':''}</li>`).join('')||'<li class="hint">None</li>'}</ul></div>`;
@@ -539,13 +540,13 @@ function renderDash(){
   if(!ev.length){$('votes').innerHTML='<p class="empty">Votes will appear here as they happen.</p>';return}
   $('votes').innerHTML=ev.map((e,i)=>{
     const id=e.b.code+'|'+e.action;
-    let ov=null;if(e.roll){loadOfficial(e.b.code);ov=officialFor(e.b.code,e.vote)}
+    let ov=null;if(e.roll){loadOfficial();ov=officialFor(e.b.code,e.vote)}
     const v=ov?{y:ov.yeas,n:ov.nays}:e.vote;
     const tally=v?(v.n==null?v.y+' yeas':v.y+'–'+v.n):'—';
     const badge=ov?'<span class="badge off">Official</span>':'<span class="badge">From floor audio</span>';
     const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
       :ov?`<div class="roll">${rollHTML(ov)}</div>`
-      :`<div class="roll"><p class="pending">${cfg.relay?(off[e.b.code]&&off[e.b.code].err?'Official roll call unavailable right now. Retrying every minute.':'Names appear when the legislature posts the official roll call. Checking every minute.'):'Add a relay address in Settings to see who voted how.'}</p></div>`;
+      :`<div class="roll"><p class="pending">Names appear once the legislature posts the official roll call. This site checks for it every few minutes during session.</p></div>`;
     return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${esc(fmt(e.at))}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
   }).join('');
 }
