@@ -58,7 +58,9 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 nav.tabs{display:flex;gap:4px;padding:8px max(4vw,14px) 0;background:var(--bg);border-bottom:1px solid var(--line)}
 nav.tabs button{background:none;color:var(--mute);border-radius:10px 10px 0 0;border-bottom:3px solid transparent}
 nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
-h1 .brand{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-bottom:2px}
+h1 .brand{display:block}
+h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
+@media(max-width:420px){h1{font-size:17px}}
 .hrow{display:flex;align-items:center;gap:12px;margin-top:8px}
 .hrow #status{margin-top:0;flex:1}
 .chsw{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden;flex:none}
@@ -121,7 +123,7 @@ h1 .brand{display:block;font-size:12px;font-weight:600;letter-spacing:.02em;opac
 <header id="hdr">
   <div class="top">
     <span class="dot" id="dot"></span>
-    <h1><span class="brand">Ohio General Assembly Floor Feed</span><span id="ttl">Ohio Senate floor</span></h1>
+    <h1><span class="brand">Ohio General Assembly Floor Feed</span><span id="ttl" class="sub">Senate floor</span></h1>
     <button class="icon" id="gear" aria-label="Settings">Settings</button>
     <button id="go">Start</button>
   </div>
@@ -695,7 +697,7 @@ function applyChamber(){
   document.documentElement.classList.toggle('house',cfg.chamber==='house');
   try{document.querySelector('meta[name=theme-color]').setAttribute('content',cfg.chamber==='house'?'#123f73':'#7a0019')}catch{}
   try{const u=new URL(location.href);u.searchParams.set('chamber',cfg.chamber);history.replaceState(null,'',u)}catch{}
-  $('ttl').textContent=CH().title;document.title='Ohio General Assembly Floor Feed · '+CH().name;
+  $('ttl').textContent=CH().name+' floor';document.title='Ohio General Assembly Floor Feed · '+CH().name;
   $('cSen').setAttribute('aria-pressed',cfg.chamber!=='house');$('cHou').setAttribute('aria-pressed',cfg.chamber==='house');
 }
 function setChamber(c){
