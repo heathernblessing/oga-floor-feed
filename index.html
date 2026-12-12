@@ -581,7 +581,7 @@ $('rgo').onclick=async()=>{
       const mk=await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id);
       const flat=[];const walk=a=>{for(const x of a||[]){flat.push(x);walk(x.children)}};walk(mk.records||mk);
       const seen=new Set(),markers=[];
-      for(const x of flat){const t=MTYPE[x.legislationType];if(!t||!x.legislationNumber)continue;const code=t+x.legislationNumber;if(seen.has(code))continue;seen.add(code);markers.push({code,at:d.getTime()+Math.round((x.time||0)*1000),action:String(x.name||'').split(' - ')[0].trim()||'Floor action'})}
+      for(const x of flat){const t=MTYPE[x.legislationType];if(!t||!x.legislationNumber)continue;const code=t+x.legislationNumber;if(seen.has(code))continue;seen.add(code);markers.push({code,at:d.getTime()+Math.round((x.time||0)*1000),action:(x.markerType&&x.markerType.name)||String(x.name||'').split(' - ')[0].trim()||'Floor action'})}
       if(!markers.length){msg.textContent='The Ohio Channel has the '+ds+' session but no captions or bill markers for it yet.';return}
       replay={d,label:ds,markers};entries=[];
       $('replayTxt').textContent='Showing the '+ds+' session from the official record (no captions were published)';$('replayBar').hidden=false;
