@@ -87,6 +87,10 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
 .roll .pending{grid-column:1/-1;color:var(--mute);font-size:14px;padding-top:10px}
 @media(max-width:560px){.roll{grid-template-columns:minmax(0,1fr)}.vc summary{grid-template-columns:52px 1fr auto}.banner .bb{font-size:22px}}
 .foot{margin-top:18px}
+#moreVotes{width:100%;margin-top:2px}
+.dfeed{max-height:55vh;min-height:140px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px;overscroll-behavior:contain}
+.dfeed .e{grid-template-columns:56px minmax(0,1fr)}
+.dfeed .empty{padding:24px 0}
 #sq{margin:4px 0 6px}
 #sqsum{font-size:15px;padding:10px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);margin:6px 0}
 #sqsum b{font-weight:800}
@@ -126,6 +130,9 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
   <input id="sq" type="search" placeholder="Look up a senator, e.g. Blessing" aria-label="Look up a senator" autocomplete="off">
   <div id="sqsum" hidden></div>
   <div id="votes"><p class="empty">Votes will appear here as they happen.</p></div>
+  <button class="ghost" id="moreVotes" hidden></button>
+  <div class="dhead"><h2>Live transcript</h2><button class="ghost" id="toFeed">Full transcript</button></div>
+  <div id="dfeed" class="dfeed" aria-live="polite"><p class="empty">The transcript will scroll here once listening starts.</p></div>
   <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Senators' names fill in once the legislature posts the official roll call, marked <b>Official</b>. Unofficial; check the Senate Journal before relying on it.</p>
 </section>
 <div class="bar" id="fbar" hidden>
@@ -540,7 +547,16 @@ function markerEvents(){
 }
 const billLink=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
 const openCards=new Set();
+let showAllVotes=false;
+function renderDFeed(){
+  const box=$('dfeed');
+  const stick=box.scrollTop+box.clientHeight>=box.scrollHeight-60;
+  const list=entries.slice(-80);
+  box.innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${esc(fmt(e.at))}</div><div class="x">${e.sys?esc(e.text):render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
+  if(stick||!renderDFeed.done){box.scrollTop=box.scrollHeight;renderDFeed.done=true}
+}
 function renderDash(){
+  renderDFeed();
   const {cur,bills,voting}=analyze(entries);
   const B=$('banner'),bk=$('bk'),bb=$('bb'),bs=$('bs');
   const lastAt=entries.length?entries[entries.length-1].at:0;
@@ -562,7 +578,10 @@ function renderDash(){
     B.className='banner idle';bk.textContent=running?'IN SESSION':'REPLAY';bb.textContent='No bill on the floor';bs.textContent=lastAt?'Last update '+fmt(lastAt):'Waiting for the session to start';
   }else{B.className='banner idle';bk.textContent='NOT LISTENING';bb.textContent='Not in session';bs.textContent='Tap Start when the Senate convenes, or replay a past session in Settings.'}
   if(replay&&replay.markers){B.className='banner idle';bk.textContent='OFFICIAL RECORD';bb.textContent='Session of '+replay.label;bs.textContent='Bills from the Ohio Channel agenda; results and names from the legislature. Times approximate.'}
-  const ev=replay&&replay.markers?markerEvents():events(bills);
+  let ev=replay&&replay.markers?markerEvents():events(bills);
+  const total=ev.length,MB=$('moreVotes');
+  if(total>3&&!showAllVotes&&!$('sq').value.trim()){ev=ev.slice(0,3);MB.hidden=false;MB.textContent='Show all '+total+' votes'}
+  else{MB.hidden=total<=3;MB.textContent='Show latest 3 only'}
   if(!ev.length){$('votes').innerHTML='<p class="empty">Votes will appear here as they happen.</p>';return}
   const q=$('sq').value.trim().toLowerCase();const tallyQ={Yes:0,No:0,nv:0};let whoQ='';
   $('votes').innerHTML=ev.map((e,i)=>{
@@ -589,6 +608,8 @@ function renderDash(){
   if(q)document.querySelectorAll('.roll li').forEach(li=>{if(li.textContent.toLowerCase().includes(q))li.classList.add('hl')});
 }
 $('sq').addEventListener('input',()=>renderDash());
+$('moreVotes').onclick=()=>{showAllVotes=!showAllVotes;renderDash()};
+$('toFeed').onclick=()=>tab('feed');
 $('votes').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;const id=d.dataset.id;d.open?openCards.add(id):openCards.delete(id)},true);
 setInterval(()=>{if(!$('dash').hidden)renderDash()},60000);
 /* tabs */
@@ -621,6 +642,7 @@ $('rgo').onclick=async()=>{
     }
     replay={d,label:ds};entries=[];
     const R=c.records;for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
+    renderDFeed.done=false;
     $('replayTxt').textContent='Replaying the '+ds+' session (times approximate)';$('replayBar').hidden=false;
     $('dlg').close();updateNow();tab('dash');
   }catch(e){msg.textContent='Could not load '+ds+': '+e.message}
