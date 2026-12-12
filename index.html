@@ -87,6 +87,12 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
 .roll .pending{grid-column:1/-1;color:var(--mute);font-size:14px;padding-top:10px}
 @media(max-width:560px){.roll{grid-template-columns:minmax(0,1fr)}.vc summary{grid-template-columns:52px 1fr auto}.banner .bb{font-size:22px}}
 .foot{margin-top:18px}
+#sq{margin:4px 0 6px}
+#sqsum{font-size:15px;padding:10px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);margin:6px 0}
+#sqsum b{font-weight:800}
+.mine{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-top:4px}
+.mine.Yes{background:#d9f2e2;color:#0d5c2c}.mine.No{background:#fde2e2;color:#8a1010}.mine.nv{background:var(--line);color:var(--ink)}
+.roll li.hl{font-weight:800;background:var(--hit);border-radius:4px}
 #now{margin-top:6px;font-size:14px;font-weight:600;background:#00000033;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rbody h3{font-size:15px;margin:14px 0 6px;color:var(--red)}
 :root[data-theme=dark] #rbody h3{color:#ff8a9e}
@@ -117,6 +123,8 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
 <section id="dash">
   <div id="banner" class="banner idle"><div class="bk" id="bk">Not in session</div><div class="bb" id="bb">Tap Start when the Senate convenes.</div><div class="bs" id="bs"></div></div>
   <div class="dhead"><h2>Votes</h2><button class="ghost" id="rep2">Report</button></div>
+  <input id="sq" type="search" placeholder="Look up a senator, e.g. Blessing" aria-label="Look up a senator" autocomplete="off">
+  <div id="sqsum" hidden></div>
   <div id="votes"><p class="empty">Votes will appear here as they happen.</p></div>
   <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Senators' names fill in once the legislature posts the official roll call, marked <b>Official</b>. Unofficial; check the Senate Journal before relying on it.</p>
 </section>
@@ -149,7 +157,7 @@ nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--r
       <input id="relay" placeholder="https://…workers.dev" spellcheck="false" inputmode="url">
       <span class="hint">Needed for official roll calls and past-session replays.</span></label>
     <label>Replay a past session
-      <span style="display:flex;gap:8px"><input id="rdate" placeholder="11-18-2026" inputmode="numeric"><button class="ghost" type="button" id="rgo">Load</button></span>
+      <span style="display:flex;gap:8px"><input id="rdate" placeholder="11/18/2026"><button class="ghost" type="button" id="rgo">Load</button></span>
       <span class="hint" id="rmsg">Uses the Ohio Channel's archived captions, so you can try the dashboard any time.</span></label>
     <label>Stream address
       <input id="src" placeholder="(automatic)" spellcheck="false">
@@ -348,7 +356,8 @@ function alertHit(hits,text){
   t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',9000);
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch{}
 }
-const status=s=>$('status').textContent=s;
+let streamState='';
+const status=s=>{$('status').textContent=s;if(typeof renderDash==='function'&&!$('dash').hidden)renderDash()};
 
 /* ---- HLS ---- */
 async function resolveMaster(){
@@ -396,9 +405,9 @@ async function poll(my){
     if(lastSeq<0)fresh=fresh.slice(-2);
     if(fresh.length){lastSeq=fresh[fresh.length-1].seq;queue.push(...fresh)}
     pump(my);
-    status(busy?'Transcribing…':'Listening · next update in a few seconds');
+    streamState='live';status(busy?'Transcribing…':'Listening · next update in a few seconds');
   }catch(e){
-    status(e.message==='offline'?'Stream is off the air. Checking again…':'Connection hiccup, retrying…');
+    streamState=e.message==='offline'?'offline':'trouble';status(e.message==='offline'?'Stream is off the air. Checking again…':'Connection hiccup, retrying…');
     try{await openStream()}catch{}
   }
   if(my===stopFlag)pollTimer=setTimeout(()=>poll(my),3000);
@@ -455,13 +464,14 @@ async function transcribe(aac){
 
 /* ---- controls ---- */
 async function start(){
+  streamState='';
   if(!cfg.key){openSettings();$('k').focus();$('khint').textContent='To listen live, add a Deepgram API key here. Replays and official roll calls work without one.';return}
   if(replay)$('replayExit').onclick();
   running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
   $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
   status('Finding the stream…');
   try{const v=await openStream();add('Started listening'+(v.audio?' (audio only)':' (video stream, uses more data)'),Date.now(),true)}
-  catch(e){status(e.message==='offline'?'Senate stream is off the air right now. Waiting for it…':'Could not reach the stream: '+e.message)}
+  catch(e){streamState=e.message==='offline'?'offline':'trouble';status(e.message==='offline'?'Senate stream is off the air right now. Waiting for it…':'Could not reach the stream: '+e.message)}
   poll(stopFlag);
 }
 function stop(){
@@ -542,24 +552,43 @@ function renderDash(){
     bs.textContent=(voting.bill?what+' · ':'')+'roll call started '+fmt(voting.at);
   }else if(cur&&cur.status==='taken up'&&real(cur)){
     B.className='banner floor';bk.textContent='ON THE FLOOR';bb.innerHTML=billLink(cur.code);bs.textContent='Taken up '+fmt(cur.first);
+  }else if(running&&streamState==='offline'){
+    B.className='banner idle';bk.textContent='WAITING FOR SESSION';bb.textContent='The Senate is not on the air right now';bs.textContent='Leave this open. Listening starts on its own when the Ohio Channel stream goes live.';
+  }else if(running&&(streamState==='trouble'||streamState==='')){
+    B.className='banner idle';bk.textContent='CONNECTING';bb.textContent='Trying to reach the stream';bs.textContent=$('status').textContent;
+  }else if(running&&streamState==='live'&&!entries.some(e=>!e.sys&&e.at>Date.now()-120000)){
+    B.className='banner floor';bk.textContent='LISTENING';bb.textContent='Session is live';bs.textContent='First text arrives in about 20 seconds.';
   }else if(running||replay){
     B.className='banner idle';bk.textContent=running?'IN SESSION':'REPLAY';bb.textContent='No bill on the floor';bs.textContent=lastAt?'Last update '+fmt(lastAt):'Waiting for the session to start';
   }else{B.className='banner idle';bk.textContent='NOT LISTENING';bb.textContent='Not in session';bs.textContent='Tap Start when the Senate convenes, or replay a past session in Settings.'}
   if(replay&&replay.markers){B.className='banner idle';bk.textContent='OFFICIAL RECORD';bb.textContent='Session of '+replay.label;bs.textContent='Bills from the Ohio Channel agenda; results and names from the legislature. Times approximate.'}
   const ev=replay&&replay.markers?markerEvents():events(bills);
   if(!ev.length){$('votes').innerHTML='<p class="empty">Votes will appear here as they happen.</p>';return}
+  const q=$('sq').value.trim().toLowerCase();const tallyQ={Yes:0,No:0,nv:0};let whoQ='';
   $('votes').innerHTML=ev.map((e,i)=>{
     const id=e.b.code+'|'+e.action;
     let ov=null;if(e.roll){loadOfficial();ov=officialFor(e.b.code,e.vote)}
     const v=ov?{y:ov.yeas,n:ov.nays}:e.vote;
     const tally=v?(v.n==null?v.y+' yeas':v.y+'–'+v.n):'—';
+    let mine='';
+    if(q&&ov){const all=[...(ov.lists.Yeas||[]).map(p=>({...p,v:'Yes'})),...(ov.lists.Nays||[]).map(p=>({...p,v:'No'}))];
+      const hit=all.find(p=>p.name.toLowerCase().includes(q));
+      const r=!hit&&roster&&roster.find(s=>s.name.toLowerCase().includes(q));
+      if(hit){mine=`<br><span class="mine ${hit.v}">${esc(hit.name.split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w.replace(',',''))).pop().replace(/,$/,''))}: ${hit.v}</span>`;tallyQ[hit.v]++;whoQ=whoQ||hit.name}
+      else if(r){mine=`<br><span class="mine nv">${esc(r.name.split(/\s+/).pop())}: Did not vote</span>`;tallyQ.nv++;whoQ=whoQ||r.name}}
     const badge=ov?'<span class="badge off">Official</span>':(replay&&replay.markers?'':'<span class="badge">From floor audio</span>');
     const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
       :ov?`<div class="roll">${rollHTML(ov)}</div>`
       :`<div class="roll"><p class="pending">Names appear once the legislature posts the official roll call. This site checks for it every few minutes during session.</p></div>`;
-    return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${esc(fmt(e.at))}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
+    return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${esc(fmt(e.at))}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}${mine}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
   }).join('');
+  const S=$('sqsum');
+  if(!q){S.hidden=true}
+  else if(whoQ){S.hidden=false;S.innerHTML=`<b>${esc(whoQ)}</b>: ${tallyQ.Yes} yes, ${tallyQ.No} no, ${tallyQ.nv} did not vote on the official roll calls shown below.`}
+  else{S.hidden=false;S.textContent=day.data||roster?'No senator matching "'+$('sq').value.trim()+'" on the official roll calls yet.':'Official roll calls are not available yet for this session.'}
+  if(q)document.querySelectorAll('.roll li').forEach(li=>{if(li.textContent.toLowerCase().includes(q))li.classList.add('hl')});
 }
+$('sq').addEventListener('input',()=>renderDash());
 $('votes').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;const id=d.dataset.id;d.open?openCards.add(id):openCards.delete(id)},true);
 setInterval(()=>{if(!$('dash').hidden)renderDash()},60000);
 /* tabs */
@@ -567,8 +596,11 @@ function tab(which){const dash=which==='dash';$('dash').hidden=!dash;$('feed').h
 $('tDash').onclick=()=>tab('dash');$('tFeed').onclick=()=>tab('feed');
 /* replay */
 $('rgo').onclick=async()=>{
-  const m=$('rdate').value.trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
-  const msg=$('rmsg');if(!m){msg.textContent='Enter a date like 11-18-2026.';return}
+  const raw=$('rdate').value.trim().match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})(?:\s*[-\/.]\s*(\d{2}|\d{4}))?$/);
+  const msg=$('rmsg');if(!raw){msg.textContent='Enter a date like 11/18 or 11-18-2026.';return}
+  let yr=raw[3]?(raw[3].length===2?2000+ +raw[3]:+raw[3]):new Date().getFullYear();
+  if(!raw[3]&&new Date(yr,+raw[1]-1,+raw[2])>new Date())yr--;
+  const m=[null,raw[1],raw[2],String(yr)];
   if(!cfg.relay&&!$('relay').value.trim()){msg.textContent='Needs the relay address above.';return}
   cfg.relay=cfg.relay||$('relay').value.trim();
   const ds=(+m[1])+'-'+(+m[2])+'-'+m[3];msg.textContent='Loading '+ds+'…';
