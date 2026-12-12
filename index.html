@@ -233,7 +233,7 @@ function render(text,q){
 }
 /* ---- floor-action tracker ---- */
 const NAMES={sb:'S.B.',hb:'H.B.',sjr:'S.J.R.',hjr:'H.J.R.',scr:'S.C.R.',hcr:'H.C.R.',sr:'S.R.',hr:'H.R.'};
-const niceBill=code=>{const m=code.match(/^([a-z]+)(\d+)$/);return (NAMES[m[1]]||m[1].toUpperCase())+' '+m[2]};
+const niceBill=code=>{if(/^x\d+$/.test(code))return 'Unidentified bill';const m=code.match(/^([a-z]+)(\d+)$/);return (NAMES[m[1]]||m[1].toUpperCase())+' '+m[2]};
 const NUMW={zero:0,none:0,no:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
 const toNum=s=>{s=s.toLowerCase();if(/^\d+$/.test(s))return +s;return s.split(/[- ]/).reduce((a,w)=>a+(NUMW[w]??0),0)};
 const N="(\\d{1,2}|zero|none|no|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)";
@@ -259,7 +259,8 @@ function sentences(list){
   return out;
 }
 function analyze(list){
-  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false,msg=0,qType=null,voting=null;
+  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false,msg=0,qType=null,voting=null,unk=0;
+  const fresh=()=>{cur=get('x'+(++unk),cur?cur.last||cur.first:0);cur.ctx=true};
   const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null,mentions:0,ctx:false});order.push(code)}return bills.get(code)};
   const live=b=>b.status==='taken up';
   const takeVote=s=>{const v=findVote(s);if(v)return v;if(pv&&pvAge<=1){const x=pv;pv=null;return x}return null};
@@ -318,13 +319,17 @@ function analyze(list){
     if(/(concur|agreed)/.test(L)&&/((house|senate) amendments?|in the house amendment)/.test(L)){
       const out=/(does (not )?concur|are (not )?agreed to|is (not )?agreed to|concurs|has concurred|refuses? to concur)/.test(L);
       if(!out)continue;
+      if(cur.concur||cur.status==='passed'||cur.status==='failed')fresh();
       if(/(does not concur|not concur|refuses? to concur|non-?concur|not agreed)/.test(L))cur.concur='refused';
       else cur.concur='concurred';
       if(cur.concur){const v=takeVote(s);if(v)cur.vote=v;cur.at=at;cur.status=cur.concur}
       continue;
     }
     if(QUESTION.test(L))continue;
-    if(/(the (bill|resolution) (fails|is not passed|does not pass|is defeated)|fails to pass|failed to pass)/.test(L)){cur.status='failed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
+    const isFail=/(the (bill|resolution) (fails|is not passed|does not pass|is defeated)|fails to pass|failed to pass)/.test(L);
+    const isPass=!isFail&&/(the (bill|resolution) is (hereby )?passed|is passed and entitled|hereby passing|bill'?s? passage entitled|the bill passes|constitutional majority|the resolution is adopted)/.test(L);
+    if((isFail||isPass)&&(cur.status==='passed'||cur.status==='failed'||cur.concur)&&at-(cur.at||0)>60000)fresh();
+    if(isFail){cur.status='failed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
     else if(/(the (bill|resolution) is (hereby )?passed|is passed and entitled|hereby passing|bill'?s? passage entitled|the bill passes|constitutional majority|the resolution is adopted)/.test(L)){cur.status='passed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
   }
   return {cur,bills:order.map(c=>bills.get(c)),voting};
@@ -551,6 +556,21 @@ function events(bills){
   return ev.sort((x,y)=>y.at-x.at);
 }
 const MTYPE={SENATE_BILL:'sb',HOUSE_BILL:'hb',SENATE_JOINT_RESOLUTION:'sjr',HOUSE_JOINT_RESOLUTION:'hjr',SENATE_CONCURRENT_RESOLUTION:'scr',HOUSE_CONCURRENT_RESOLUTION:'hcr',SENATE_RESOLUTION:'sr',HOUSE_RESOLUTION:'hr'};
+// Line up floor-audio votes with the official roll calls, fixing misheard bill numbers.
+function digitsIn(a,b){const x=a.replace(/\D/g,''),y=b.replace(/\D/g,'');let i=0;for(const ch of y){if(ch===x[i])i++}return x.length>0&&i===x.length}
+function reconcile(ev){
+  loadOfficial();
+  if(!day.data||day.date!==sessionDate())return ev;
+  const offs=Object.entries(day.data.bills||{}).flatMap(([code,list])=>list.map(v=>({code,v,used:false})));
+  const dist=(e,o)=>e.vote&&e.vote.n!=null?Math.abs(o.v.yeas-e.vote.y)+Math.abs(o.v.nays-e.vote.n):(e.vote?Math.abs(o.v.yeas-e.vote.y):0);
+  const rolls=ev.filter(e=>e.roll);
+  for(const e of rolls){const o=offs.find(o=>!o.used&&o.code===e.b.code&&dist(e,o)<=20);if(o){o.used=true;e.off=o.v}}
+  for(const e of rolls){if(e.off||!e.vote)continue;let best=null,bs=1e9;
+    for(const o of offs){if(o.used)continue;const d=dist(e,o),sub=e.b.code.slice(0,1)===o.code.slice(0,1)&&digitsIn(e.b.code,o.code);const s=d+(sub?0:20);if((d<=12||(sub&&d<=60))&&s<bs){bs=s;best=o}}
+    if(best){best.used=true;e.off=best.v;e.b={...e.b,code:best.code}}}
+  for(const o of offs)if(!o.used)ev.push({b:{code:o.code},at:0,action:'Official record',result:o.v.result,cls:/fail|not/i.test(o.v.result)?'fail':'pass',vote:null,roll:true,off:o.v});
+  return ev;
+}
 function markerEvents(){
   loadOfficial();
   return replay.markers.map(m=>{
@@ -559,7 +579,7 @@ function markerEvents(){
     return {b:{code:m.code},at:m.at,action:m.action,result:ov?ov.result:(day.data?'No roll call posted':'Checking…'),cls:ov?(fail?'fail':'pass'):'other',vote:ov?{y:ov.yeas,n:ov.nays}:null,roll:true};
   }).sort((a,b)=>b.at-a.at);
 }
-const billLink=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
+const billLink=c=>/^x\d+$/.test(c)?'Unidentified bill':`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
 const openCards=new Set();
 let showAllVotes=false;
 function renderDFeed(){
@@ -592,7 +612,7 @@ function renderDash(){
     B.className='banner idle';bk.textContent=running?'IN SESSION':'REPLAY';bb.textContent='No bill on the floor';bs.textContent=lastAt?'Last update '+fmt(lastAt):'Waiting for the session to start';
   }else{B.className='banner idle';bk.textContent='NOT LISTENING';bb.textContent='Not in session';bs.textContent='Tap Start when the '+CH().name+' convenes, or replay a past session in Settings.'}
   if(replay&&replay.markers){B.className='banner idle';bk.textContent='OFFICIAL RECORD';bb.textContent='Session of '+replay.label;bs.textContent='Bills from the Ohio Channel agenda; results and names from the legislature. Times approximate.'}
-  let ev=replay&&replay.markers?markerEvents():events(bills);
+  let ev=replay&&replay.markers?markerEvents():reconcile(events(bills));
   const total=ev.length,MB=$('moreVotes');
   if(total>3&&!showAllVotes&&!$('sq').value.trim()){ev=ev.slice(0,3);MB.hidden=false;MB.textContent='Show all '+total+' votes'}
   else{MB.hidden=total<=3;MB.textContent='Show latest 3 only'}
@@ -600,7 +620,7 @@ function renderDash(){
   const q=$('sq').value.trim().toLowerCase();const tallyQ={Yes:0,No:0,nv:0};let whoQ='';
   $('votes').innerHTML=ev.map((e,i)=>{
     const id=e.b.code+'|'+e.action;
-    let ov=null;if(e.roll){loadOfficial();ov=officialFor(e.b.code,e.vote)}
+    let ov=null;if(e.roll){loadOfficial();ov=e.off||(replay&&replay.markers?officialFor(e.b.code,e.vote):null)}
     const v=ov?{y:ov.yeas,n:ov.nays}:e.vote;
     const tally=v?(v.n==null?v.y+' yeas':v.y+'–'+v.n):'—';
     let mine='';
@@ -613,7 +633,7 @@ function renderDash(){
     const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
       :ov?`<div class="roll">${rollHTML(ov)}</div>`
       :`<div class="roll"><p class="pending">Names appear once the legislature posts the official roll call. This site checks for it every few minutes during session.</p></div>`;
-    return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${esc(fmt(e.at))}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}${mine}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
+    return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${e.at?esc(fmt(e.at)):'—'}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}${mine}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
   }).join('');
   const S=$('sqsum');
   if(!q){S.hidden=true}
