@@ -1,0 +1,5719 @@
+{
+ "date": "11-18-2026",
+ "ga": "136",
+ "programId": 212751,
+ "updated": "2026-12-12T01:33:48.458Z",
+ "bills": {
+  "sb278": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 61,
+    "nays": 33,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Tim Barhorst",
+       "party": "R"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Jamie Callender",
+       "party": "R"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Steve Demetriou",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      }
+     ]
+    }
+   }
+  ],
+  "hb391": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 93,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Jamie Callender",
+       "party": "R"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb405": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 56,
+    "nays": 36,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Jamie Callender",
+       "party": "R"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      }
+     ]
+    }
+   }
+  ],
+  "hb417": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 84,
+    "nays": 7,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Jamie Callender",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb463": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 54,
+    "nays": 39,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Jamie Callender",
+       "party": "R"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb632": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 93,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb701": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 92,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb750": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 89,
+    "nays": 2,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb792": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 93,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb865": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 93,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "sb218": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 93,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Jennifer Gross",
+       "party": "R"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "sb364": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 92,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "sb365": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 92,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Levi Dean",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Kevin D. Miller",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Scott Oelslager",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ],
+  "hb324": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 55,
+    "nays": 33,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Matthew Kishman",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Andrea White",
+       "party": "R"
+      },
+      {
+       "name": "Josh Williams",
+       "party": "R"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ],
+     "Nays": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      }
+     ]
+    }
+   }
+  ],
+  "hb58": [
+   {
+    "date": "11-18-2026",
+    "chamber": "House",
+    "result": "Passed",
+    "yeas": 86,
+    "nays": 0,
+    "lists": {
+     "Yeas": [
+      {
+       "name": "Munira Abdullahi",
+       "party": "D"
+      },
+      {
+       "name": "Cindy Abrams",
+       "party": "R"
+      },
+      {
+       "name": "Rachel B. Baker",
+       "party": "D"
+      },
+      {
+       "name": "Adam C. Bird",
+       "party": "R"
+      },
+      {
+       "name": "Sean P. Brennan",
+       "party": "D"
+      },
+      {
+       "name": "Juanita O. Brent",
+       "party": "D"
+      },
+      {
+       "name": "Darnell T. Brewer",
+       "party": "D"
+      },
+      {
+       "name": "Karen Brownlee",
+       "party": "D"
+      },
+      {
+       "name": "Ashley Bryant Bailey",
+       "party": "D"
+      },
+      {
+       "name": "Thaddeus J. Claggett",
+       "party": "R"
+      },
+      {
+       "name": "Gary Click",
+       "party": "R"
+      },
+      {
+       "name": "Christine Cockley",
+       "party": "D"
+      },
+      {
+       "name": "Meredith Craig",
+       "party": "R"
+      },
+      {
+       "name": "Rodney Creech",
+       "party": "R"
+      },
+      {
+       "name": "Jack K. Daniels",
+       "party": "R"
+      },
+      {
+       "name": "Kellie Deeter",
+       "party": "R"
+      },
+      {
+       "name": "Michael D. Dovilla",
+       "party": "R"
+      },
+      {
+       "name": "Ron Ferguson",
+       "party": "R"
+      },
+      {
+       "name": "Tex Fischer",
+       "party": "R"
+      },
+      {
+       "name": "Sarah Fowler Arthur",
+       "party": "R"
+      },
+      {
+       "name": "Chris Glassburn",
+       "party": "D"
+      },
+      {
+       "name": "Michele Grim",
+       "party": "D"
+      },
+      {
+       "name": "Derrick Hall",
+       "party": "D"
+      },
+      {
+       "name": "Thomas Hall",
+       "party": "R"
+      },
+      {
+       "name": "Mark Hiner",
+       "party": "R"
+      },
+      {
+       "name": "Adam Holmes",
+       "party": "R"
+      },
+      {
+       "name": "James M. Hoops",
+       "party": "R"
+      },
+      {
+       "name": "Matt Huffman",
+       "party": "R"
+      },
+      {
+       "name": "Latyna M. Humphrey",
+       "party": "D"
+      },
+      {
+       "name": "Sean M. Hutson",
+       "party": "R"
+      },
+      {
+       "name": "Dani Isaacsohn",
+       "party": "D"
+      },
+      {
+       "name": "Marilyn John",
+       "party": "R"
+      },
+      {
+       "name": "Mark Johnson",
+       "party": "R"
+      },
+      {
+       "name": "Angela N. King",
+       "party": "R"
+      },
+      {
+       "name": "Roy Klopfenstein",
+       "party": "R"
+      },
+      {
+       "name": "Jeff LaRe",
+       "party": "R"
+      },
+      {
+       "name": "Brian Lampton",
+       "party": "R"
+      },
+      {
+       "name": "Meredith R. Lawson-Rowe",
+       "party": "D"
+      },
+      {
+       "name": "Beth Lear",
+       "party": "R"
+      },
+      {
+       "name": "Crystal Lett",
+       "party": "D"
+      },
+      {
+       "name": "Brian Lorenz",
+       "party": "R"
+      },
+      {
+       "name": "Gayle Manning",
+       "party": "R"
+      },
+      {
+       "name": "Adam Mathews",
+       "party": "R"
+      },
+      {
+       "name": "Riordan T. McClain",
+       "party": "R"
+      },
+      {
+       "name": "Lauren McNally",
+       "party": "D"
+      },
+      {
+       "name": "Joseph A. Miller, III",
+       "party": "D"
+      },
+      {
+       "name": "Melanie Miller",
+       "party": "R"
+      },
+      {
+       "name": "Ismail Mohamed",
+       "party": "D"
+      },
+      {
+       "name": "Ty Moore",
+       "party": "R"
+      },
+      {
+       "name": "Diane Mullins",
+       "party": "R"
+      },
+      {
+       "name": "Johnathan Newman",
+       "party": "R"
+      },
+      {
+       "name": "Mike Odioso",
+       "party": "R"
+      },
+      {
+       "name": "Bob Peterson",
+       "party": "R"
+      },
+      {
+       "name": "Beryl Brown Piccolantonio",
+       "party": "D"
+      },
+      {
+       "name": "Justin Pizzulli",
+       "party": "R"
+      },
+      {
+       "name": "Phil Plummer",
+       "party": "R"
+      },
+      {
+       "name": "Tristan Rader",
+       "party": "D"
+      },
+      {
+       "name": "Tracy M. Richardson",
+       "party": "R"
+      },
+      {
+       "name": "Kevin Ritter",
+       "party": "R"
+      },
+      {
+       "name": "Monica Robb Blasdel",
+       "party": "R"
+      },
+      {
+       "name": "Phillip M. Robinson, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "Bill Roemer",
+       "party": "R"
+      },
+      {
+       "name": "Elgin Rogers, Jr.",
+       "party": "D"
+      },
+      {
+       "name": "C. Allison Russo",
+       "party": "D"
+      },
+      {
+       "name": "Jodi Salvo",
+       "party": "R"
+      },
+      {
+       "name": "Nick Santucci",
+       "party": "R"
+      },
+      {
+       "name": "Jean Schmidt",
+       "party": "R"
+      },
+      {
+       "name": "Mark Sigrist",
+       "party": "D"
+      },
+      {
+       "name": "Veronica R. Sims",
+       "party": "D"
+      },
+      {
+       "name": "Anita Somani",
+       "party": "D"
+      },
+      {
+       "name": "Jason Stephens",
+       "party": "R"
+      },
+      {
+       "name": "Brian Stewart",
+       "party": "R"
+      },
+      {
+       "name": "Caleb Stidham",
+       "party": "R"
+      },
+      {
+       "name": "Bride Rose Sweeney",
+       "party": "D"
+      },
+      {
+       "name": "Eric Synenberg",
+       "party": "D"
+      },
+      {
+       "name": "Michelle Teska",
+       "party": "R"
+      },
+      {
+       "name": "Cecil Thomas",
+       "party": "D"
+      },
+      {
+       "name": "David Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Jim Thomas",
+       "party": "R"
+      },
+      {
+       "name": "Desiree Tims",
+       "party": "D"
+      },
+      {
+       "name": "Daniel P. Troy",
+       "party": "D"
+      },
+      {
+       "name": "Terrence Upchurch",
+       "party": "D"
+      },
+      {
+       "name": "Erika White",
+       "party": "D"
+      },
+      {
+       "name": "Bernard Willis",
+       "party": "R"
+      },
+      {
+       "name": "Heidi Workman",
+       "party": "R"
+      },
+      {
+       "name": "Tom Young",
+       "party": "R"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
