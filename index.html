@@ -519,6 +519,15 @@ function events(bills){
   }
   return ev.sort((x,y)=>y.at-x.at);
 }
+const MTYPE={SENATE_BILL:'sb',HOUSE_BILL:'hb',SENATE_JOINT_RESOLUTION:'sjr',HOUSE_JOINT_RESOLUTION:'hjr',SENATE_CONCURRENT_RESOLUTION:'scr',HOUSE_CONCURRENT_RESOLUTION:'hcr',SENATE_RESOLUTION:'sr',HOUSE_RESOLUTION:'hr'};
+function markerEvents(){
+  loadOfficial();
+  return replay.markers.map(m=>{
+    const ov=officialFor(m.code,null);
+    const fail=ov&&/fail|not|defeat/i.test(ov.result);
+    return {b:{code:m.code},at:m.at,action:m.action,result:ov?ov.result:(day.data?'No roll call posted':'Checking…'),cls:ov?(fail?'fail':'pass'):'other',vote:ov?{y:ov.yeas,n:ov.nays}:null,roll:true};
+  }).sort((a,b)=>b.at-a.at);
+}
 const billLink=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
 const openCards=new Set();
 function renderDash(){
@@ -536,14 +545,15 @@ function renderDash(){
   }else if(running||replay){
     B.className='banner idle';bk.textContent=running?'IN SESSION':'REPLAY';bb.textContent='No bill on the floor';bs.textContent=lastAt?'Last update '+fmt(lastAt):'Waiting for the session to start';
   }else{B.className='banner idle';bk.textContent='NOT LISTENING';bb.textContent='Not in session';bs.textContent='Tap Start when the Senate convenes, or replay a past session in Settings.'}
-  const ev=events(bills);
+  if(replay&&replay.markers){B.className='banner idle';bk.textContent='OFFICIAL RECORD';bb.textContent='Session of '+replay.label;bs.textContent='Bills from the Ohio Channel agenda; results and names from the legislature. Times approximate.'}
+  const ev=replay&&replay.markers?markerEvents():events(bills);
   if(!ev.length){$('votes').innerHTML='<p class="empty">Votes will appear here as they happen.</p>';return}
   $('votes').innerHTML=ev.map((e,i)=>{
     const id=e.b.code+'|'+e.action;
     let ov=null;if(e.roll){loadOfficial();ov=officialFor(e.b.code,e.vote)}
     const v=ov?{y:ov.yeas,n:ov.nays}:e.vote;
     const tally=v?(v.n==null?v.y+' yeas':v.y+'–'+v.n):'—';
-    const badge=ov?'<span class="badge off">Official</span>':'<span class="badge">From floor audio</span>';
+    const badge=ov?'<span class="badge off">Official</span>':(replay&&replay.markers?'':'<span class="badge">From floor audio</span>');
     const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
       :ov?`<div class="roll">${rollHTML(ov)}</div>`
       :`<div class="roll"><p class="pending">Names appear once the legislature posts the official roll call. This site checks for it every few minutes during session.</p></div>`;
@@ -565,9 +575,18 @@ $('rgo').onclick=async()=>{
   try{
     let p;try{p=await relayJSON('/oc/programming/programs/handle/ohio-senate-'+ds)}catch{msg.textContent='No Senate session found on '+ds+'.';return}
     const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+p.id);
-    if(!c.records||!c.records.length){msg.textContent='The Ohio Channel has the '+ds+' session, but hasn\'t published its captions yet, so there\'s nothing to replay. Try another date, such as 11-18-2026.';return}
-    if(running)stop();
+        if(running)stop();
     const d=new Date(+m[3],+m[1]-1,+m[2],13,30);
+    if(!c.records||!c.records.length){
+      const mk=await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id);
+      const flat=[];const walk=a=>{for(const x of a||[]){flat.push(x);walk(x.children)}};walk(mk.records||mk);
+      const seen=new Set(),markers=[];
+      for(const x of flat){const t=MTYPE[x.legislationType];if(!t||!x.legislationNumber)continue;const code=t+x.legislationNumber;if(seen.has(code))continue;seen.add(code);markers.push({code,at:d.getTime()+Math.round((x.time||0)*1000),action:String(x.name||'').split(' - ')[0].trim()||'Floor action'})}
+      if(!markers.length){msg.textContent='The Ohio Channel has the '+ds+' session but no captions or bill markers for it yet.';return}
+      replay={d,label:ds,markers};entries=[];
+      $('replayTxt').textContent='Showing the '+ds+' session from the official record (no captions were published)';$('replayBar').hidden=false;
+      $('dlg').close();updateNow();tab('dash');return;
+    }
     replay={d,label:ds};entries=[];
     const R=c.records;for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
     $('replayTxt').textContent='Replaying the '+ds+' session (times approximate)';$('replayBar').hidden=false;
