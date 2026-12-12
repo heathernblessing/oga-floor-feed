@@ -494,7 +494,7 @@ async function loadOfficial(){
   day.busy=true;day.t=Date.now();
   try{const r=await fetch('data/rollcalls/'+d+'.json?'+Math.floor(Date.now()/60000),{cache:'no-store'});day.data=r.ok?await r.json():null;day.err=r.ok||r.status===404?null:'HTTP '+r.status}catch(e){day.err=e.message}
   day.date=d;
-  if(!roster){try{const r=await fetch('data/senators.json',{cache:'no-store'});if(r.ok)roster=(await r.json()).senators}catch{}}
+  if(!roster){try{const r=await fetch('data/senators.json',{cache:'no-store'});if(r.ok)roster=(await r.json()).senators.filter(s=>!/vacant/i.test(s.name))}catch{}}
   day.busy=false;renderDash();
 }
 function officialFor(code,vote){
