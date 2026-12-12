@@ -129,7 +129,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
   <form id="gform" class="gbox">
     <h2 id="gt">Ohio General Assembly Floor Feed</h2>
     <label for="gpw">Password</label>
-    <input id="gpw" type="password" autocomplete="current-password" autofocus>
+    <input id="gpw" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" autofocus>
     <p id="gmsg" class="hint" role="alert"></p>
     <button class="primary" type="submit">Enter</button>
   </form>
@@ -215,15 +215,29 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 
 <script>
 // Simple shared-password screen. Keeps casual visitors out; not real security.
+function sha256(s){ // fallback for browsers without crypto.subtle
+  const K=[],H=[];let n=2,c=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i===0)return false;return true};
+  while(c<64){if(isP(n)){if(c<8)H[c]=(Math.pow(n,1/2)*4294967296)|0;K[c]=(Math.pow(n,1/3)*4294967296)|0;c++}n++}
+  const b=unescape(encodeURIComponent(s)),l=b.length,w=[];for(let i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);
+  w[l>>2]|=0x80<<(24-(l%4)*8);w[((l+8>>6)+1)*16-1]=l*8;for(let i=0;i<w.length;i++)w[i]|=0;
+  const r=(x,y)=>(x>>>y)|(x<<(32-y));const h=H.slice();
+  for(let j=0;j<w.length;j+=16){const W=w.slice(j,j+16);let [a,b2,c2,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){if(i>15){const x=W[i-15],y=W[i-2];W[i]=(((r(x,7)^r(x,18)^(x>>>3))+W[i-7]|0)+((r(y,17)^r(y,19)^(y>>>10))+W[i-16]|0))|0}
+      const t1=(hh+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+(W[i]|0))|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c2)^(b2&c2)))|0;
+      hh=g;g=f;f=e;e=(d+t1)|0;d=c2;c2=b2;b2=a;a=(t1+t2)|0}
+    h[0]=h[0]+a|0;h[1]=h[1]+b2|0;h[2]=h[2]+c2|0;h[3]=h[3]+d|0;h[4]=h[4]+e|0;h[5]=h[5]+f|0;h[6]=h[6]+g|0;h[7]=h[7]+hh|0}
+  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
 (()=>{const HASH='644038d39687d6331b5b37d3fd8846ad7b1f0516862ff250eb1bfbd00b95af17',KEY='sf_gate';
   let ok=false;try{ok=localStorage.getItem(KEY)===HASH}catch{}
   const g=document.getElementById('gate');
   if(ok){g.remove();return}
   document.documentElement.classList.add('locked');
   document.getElementById('gform').addEventListener('submit',async e=>{
-    e.preventDefault();const v=document.getElementById('gpw').value;
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
-    const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    e.preventDefault();const v=document.getElementById('gpw').value.trim().toLowerCase();
+    let hex;
+    try{const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+    catch{hex=sha256(v)}
     if(hex===HASH){try{localStorage.setItem(KEY,HASH)}catch{}document.documentElement.classList.remove('locked');g.remove()}
     else{document.getElementById('gmsg').textContent='That password isn\'t right.';document.getElementById('gpw').select()}
   });
