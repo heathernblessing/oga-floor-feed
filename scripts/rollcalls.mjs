@@ -1,13 +1,20 @@
-// Collects official Ohio Senate floor roll calls for one session day and saves
-// them as JSON for the Senate Floor Feed page. Run by .github/workflows/rollcalls.yml.
+// Collects official Ohio Senate or House floor roll calls for one session day and
+// saves them as JSON for the Floor Feed page. Run by .github/workflows/rollcalls.yml.
 //
-//   node scripts/rollcalls.mjs [M-D-YYYY]   (defaults to today in Ohio)
+//   node scripts/rollcalls.mjs [M-D-YYYY]               (Senate; defaults to today in Ohio)
+//   CHAMBER=house node scripts/rollcalls.mjs [M-D-YYYY] (House)
 //
 // Bills come from The Ohio Channel's session markers and captions for that day;
 // votes come from each bill's page on legislature.ohio.gov.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const GA = process.env.GA || '136';
+const CHAMBERS = {
+  senate: { name: 'Senate', program: 'ohio-senate-', dir: 'data/rollcalls', directory: 'senate-directory', roster: 'data/senators.json', rosterKey: 'senators', min: 30 },
+  house: { name: 'House', program: 'ohio-house-of-representatives-', dir: 'data/house/rollcalls', directory: 'house-directory', roster: 'data/representatives.json', rosterKey: 'representatives', min: 90 },
+};
+const CH = CHAMBERS[(process.env.CHAMBER || 'senate').toLowerCase()];
+if (!CH) { console.error('Unknown CHAMBER', process.env.CHAMBER); process.exit(1); }
 const LEG = 'https://www.legislature.ohio.gov';
 const OC = 'https://ohiochannel.org/api/public/';
 const UA = { 'User-Agent': 'SenateFloorFeed/1.0 (+https://github.com/heathernblessing/senate-feed)' };
@@ -48,14 +55,14 @@ function parseVotes(html) {
   }).filter(v => v.date);
 }
 
-function parseSenators(html) {
+function parseMembers(html) {
   const t = text(html), out = [], seen = new Set();
   const re = /([A-Z][A-Za-z.'\-, ]+?)\s+District\s+(\d{1,2})\s*\|\s*([A-Z])\b/g;
   let m;
   while ((m = re.exec(t))) {
     if (seen.has(+m[2])) continue;
     seen.add(+m[2]);
-    out.push({ name: m[1].replace(/^.*\b(?:DIRECTORY|Directory|SENATE|Senate)\s+/, '').trim(), district: +m[2], party: m[3] });
+    out.push({ name: m[1].replace(/^.*\b(?:DIRECTORY|Directory|SENATE|Senate|HOUSE|House|REPRESENTATIVES|Representatives)\s+/, '').trim(), district: +m[2], party: m[3] });
   }
   return out;
 }
@@ -65,7 +72,7 @@ const BILL = /\b(Senate|House)\s+(Bill|Joint Resolution|Concurrent Resolution)\s
 
 async function billsForDay() {
   let program;
-  try { program = await get(`${OC}programming/programs/handle/ohio-senate-${date}`, 'json'); }
+  try { program = await get(`${OC}programming/programs/handle/${CH.program}${date}`, 'json'); }
   catch { return { program: null, bills: [] }; }
   const bills = new Set();
   try {
@@ -87,33 +94,33 @@ async function billsForDay() {
   return { program, bills: [...bills] };
 }
 
-const file = `data/rollcalls/${date}.json`;
+const file = `${CH.dir}/${date}.json`;
 let prev = { bills: {} };
 try { prev = JSON.parse(await readFile(file, 'utf8')); } catch {}
 
 const { program, bills } = await billsForDay();
-if (!program) { console.log(`No Ohio Channel Senate program for ${date}; nothing to do.`); process.exit(0); }
+if (!program) { console.log(`No Ohio Channel ${CH.name} program for ${date}; nothing to do.`); process.exit(0); }
 console.log(`Program ${program.id}; bills to check: ${bills.join(', ') || '(none yet)'}`);
 
 const out = { date, ga: GA, programId: program.id, updated: new Date().toISOString(), bills: { ...prev.bills } };
 for (const bill of bills) {
   try {
     const votes = parseVotes(await get(`${LEG}/legislation/${GA}/${bill}/votes`))
-      .filter(v => v.date === date && v.chamber === 'Senate' && !/favorable|committee/i.test(v.result));
+      .filter(v => v.date === date && v.chamber === CH.name && !/favorable|committee/i.test(v.result));
     if (votes.length) { out.bills[bill] = votes; console.log(`${bill}: ${votes.map(v => `${v.result} ${v.yeas}-${v.nays}`).join('; ')}`); }
   } catch (e) { console.warn(bill, e.message); }
 }
 
-await mkdir('data/rollcalls', { recursive: true });
+await mkdir(CH.dir, { recursive: true });
 const changed = JSON.stringify(prev.bills) !== JSON.stringify(out.bills);
 if (changed || !prev.programId) await writeFile(file, JSON.stringify(out, null, 1) + '\n');
 console.log(changed ? `Saved ${Object.keys(out.bills).length} bills to ${file}` : 'No new roll calls.');
 
 try {
-  const senators = parseSenators(await get(`${LEG}/members/senate-directory`));
-  if (senators.length >= 30) {
-    const s = JSON.stringify({ updated: date, senators }, null, 1) + '\n';
-    let old = ''; try { old = await readFile('data/senators.json', 'utf8'); } catch {}
-    if (old.replace(/"updated":[^,]*,/, '') !== s.replace(/"updated":[^,]*,/, '')) await writeFile('data/senators.json', s);
-  }
-} catch (e) { console.warn('senators:', e.message); }
+  const members = parseMembers(await get(`${LEG}/members/${CH.directory}`));
+  if (members.length >= CH.min) {
+    const s = JSON.stringify({ updated: date, [CH.rosterKey]: members }, null, 1) + '\n';
+    let old = ''; try { old = await readFile(CH.roster, 'utf8'); } catch {}
+    if (old.replace(/"updated":[^,]*,/, '') !== s.replace(/"updated":[^,]*,/, '')) await writeFile(CH.roster, s);
+  } else console.warn(`${CH.rosterKey}: found only ${members.length} on the directory page; not saved.`);
+} catch (e) { console.warn(`${CH.rosterKey}:`, e.message); }
