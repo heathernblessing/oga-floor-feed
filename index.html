@@ -52,6 +52,41 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
 .hint{font-weight:400;color:var(--mute);font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .primary{background:var(--red);color:#fff}
+nav.tabs{display:flex;gap:4px;padding:8px max(4vw,14px) 0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;color:var(--mute);border-radius:10px 10px 0 0;border-bottom:3px solid transparent}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--red)}
+#replayBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(4vw,14px);background:var(--hit);font-size:14px;font-weight:600}
+#dash{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 90px}
+.banner{border-radius:14px;padding:16px 18px;background:var(--paper);border:1px solid var(--line)}
+.banner .bk{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--mute)}
+.banner .bb{font:600 26px/1.15 "Source Serif 4",Georgia,serif;margin-top:4px}
+.banner .bb a{color:inherit}
+.banner .bs{font-size:14px;color:var(--mute);margin-top:4px}
+.banner.floor{border-color:var(--red)}.banner.floor .bk{color:var(--red)}
+.banner.voting{background:var(--red);border-color:var(--red);color:#fff}.banner.voting .bk,.banner.voting .bs{color:#ffd9df}
+.banner.voting .bk::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:7px;vertical-align:1px;animation:p 1.4s infinite}
+.dhead{display:flex;align-items:center;justify-content:space-between;margin:22px 0 6px}
+.dhead h2{font-size:18px;margin:0}
+.vc{border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:10px 0;overflow:hidden}
+.vc summary{list-style:none;display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer;min-height:44px}
+.vc summary::-webkit-details-marker{display:none}
+.vt{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.vb{font-weight:800;font-size:17px}.vb a{color:inherit;text-decoration:none}
+.va{font-size:14px;color:var(--mute)}
+.vr{text-align:right}
+.tally{font:600 22px "Source Serif 4",Georgia,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;margin-top:2px}
+.res.pass{background:#d9f2e2;color:#0d5c2c}.res.fail{background:#fde2e2;color:#8a1010}.res.other{background:var(--line);color:var(--ink)}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute);margin-left:6px;vertical-align:2px}
+.badge.off{border-color:#0d5c2c;color:#0d5c2c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .res.pass{background:#123d24;color:#9de3b5}:root:not([data-theme=light]) .res.fail{background:#4a1414;color:#ffb3b3}:root:not([data-theme=light]) .badge.off{border-color:#9de3b5;color:#9de3b5}}
+:root[data-theme=dark] .res.pass{background:#123d24;color:#9de3b5}:root[data-theme=dark] .res.fail{background:#4a1414;color:#ffb3b3}:root[data-theme=dark] .badge.off{border-color:#9de3b5;color:#9de3b5}
+.roll{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:4px 14px 14px;border-top:1px solid var(--line)}
+.roll h4{margin:10px 0 4px;font-size:13px}
+.roll ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.45}
+.roll .pending{grid-column:1/-1;color:var(--mute);font-size:14px;padding-top:10px}
+@media(max-width:560px){.roll{grid-template-columns:minmax(0,1fr)}.vc summary{grid-template-columns:52px 1fr auto}.banner .bb{font-size:22px}}
+.foot{margin-top:18px}
 #now{margin-top:6px;font-size:14px;font-weight:600;background:#00000033;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rbody h3{font-size:15px;margin:14px 0 6px;color:var(--red)}
 :root[data-theme=dark] #rbody h3{color:#ff8a9e}
@@ -74,13 +109,24 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
   <div id="status">Not listening</div>
   <div id="now" hidden></div>
 </header>
-<div class="bar">
+<nav class="tabs" role="tablist">
+  <button role="tab" id="tDash" aria-selected="true">Dashboard</button>
+  <button role="tab" id="tFeed" aria-selected="false">Transcript</button>
+</nav>
+<div id="replayBar" hidden><span id="replayTxt"></span> <button class="ghost" id="replayExit">Exit replay</button></div>
+<section id="dash">
+  <div id="banner" class="banner idle"><div class="bk" id="bk">Not in session</div><div class="bb" id="bb">Tap Start when the Senate convenes.</div><div class="bs" id="bs"></div></div>
+  <div class="dhead"><h2>Votes</h2><button class="ghost" id="rep2">Report</button></div>
+  <div id="votes"><p class="empty">Votes will appear here as they happen.</p></div>
+  <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Senators' names fill in once the legislature posts the official roll call, marked <b>Official</b>. Unofficial; check the Senate Journal before relying on it.</p>
+</section>
+<div class="bar" id="fbar" hidden>
   <input id="q" type="search" placeholder="Search the transcript" aria-label="Search transcript">
   <button class="ghost" id="rep">Report</button>
   <button class="ghost" id="copy">Copy</button>
   <button class="ghost" id="dl">Save</button>
 </div>
-<main id="feed"><p class="empty">Tap Start when the Senate is in session. New text appears every 15 seconds or so.</p></main>
+<main id="feed" hidden><p class="empty">Tap Start when the Senate is in session. New text appears every 15 seconds or so.</p></main>
 <button id="live">Jump to live ↓</button>
 <div id="toast" role="status"></div>
 
@@ -99,6 +145,12 @@ label{font-weight:600;font-size:14px;display:grid;gap:6px}
     <label>General Assembly
       <input id="ga" inputmode="numeric" placeholder="136">
       <span class="hint">Used for bill links. 137 starts in January.</span></label>
+    <label>Relay address
+      <input id="relay" placeholder="https://…workers.dev" spellcheck="false" inputmode="url">
+      <span class="hint">Needed for official roll calls and past-session replays.</span></label>
+    <label>Replay a past session
+      <span style="display:flex;gap:8px"><input id="rdate" placeholder="11-18-2026" inputmode="numeric"><button class="ghost" type="button" id="rgo">Load</button></span>
+      <span class="hint" id="rmsg">Uses the Ohio Channel's archived captions, so you can try the dashboard any time.</span></label>
     <label>Stream address
       <input id="src" placeholder="(automatic)" spellcheck="false">
       <span class="hint">Leave blank. Only for if the Ohio Channel moves the stream.</span></label>
@@ -129,7 +181,9 @@ const BASE_TERMS=['Senate Bill','House Bill','Substitute','Senate Joint Resoluti
 const CHUNK_SECS=15;
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('sf_'+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem('sf_'+k,JSON.stringify(v))}catch{}}};
-let cfg=store.get('cfg',{key:'',watch:'',vocab:'',ga:'136',src:''});
+const DEFAULT_RELAY='https://senate-feed-relay.heathernblessing.workers.dev';
+let cfg=Object.assign({key:'',watch:'',vocab:'',ga:'136',src:'',relay:DEFAULT_RELAY},store.get('cfg',{}));
+let replay=null;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let entries=store.get('log_'+today(),[]);
 let running=false,lastSeq=-1,queue=[],busy=false,variantUrl='',pollTimer=null,stopFlag=0;
@@ -180,7 +234,7 @@ function sentences(list){
   return out;
 }
 function analyze(list){
-  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false,msg=0;
+  const bills=new Map();let cur=null;const order=[];let pv=null,pvAge=0,prevCtx=false,intro=false,msg=0,qType=null,voting=null;
   const get=(code,at)=>{if(!bills.has(code)){bills.set(code,{code,first:at,status:'taken up',vote:null,amds:[],concur:null,mentions:0,ctx:false});order.push(code)}return bills.get(code)};
   const live=b=>b.status==='taken up';
   const takeVote=s=>{const v=findVote(s);if(v)return v;if(pv&&pvAge<=1){const x=pv;pv=null;return x}return null};
@@ -201,6 +255,12 @@ function analyze(list){
       if(isCtx&&!b.ctx){b.ctx=true;b.first=at;if(b.status==='introduced')b.status='taken up'}
       if(!cur||isCtx||!live(cur)){cur=b;cur.last=at}
     }
+    if(/advise and consent/.test(L))qType='appointments';
+    else if(/(shall the (amendment|motion)|laid upon the table|lay the amendment|amendment be (agreed|adopted)|amendment become part)/.test(L)&&QUESTION.test(L))qType='amendment';
+    else if(/concur/.test(L)&&QUESTION.test(L))qType='concurrence';
+    else if(/(shall|how) the bill pass/.test(L))qType='bill';
+    if(/call the roll/.test(L))voting={type:qType||'bill',bill:qType==='appointments'?null:(cur&&cur.code),at};
+    else if(voting&&/(nays|is passed|passage entitled|become part|laid upon the table|does (not )?concur|fails|is defeated)/.test(L)&&!QUESTION.test(L))voting=null;
     if(!cur)continue;
     if(/(recommends|reports back|reported back|committee on|in committee|during committee)/.test(L))continue;
     if(/amendment/.test(L)&&!/house amendments?|senate amendments?/.test(L)){
@@ -239,7 +299,7 @@ function analyze(list){
     if(/(the (bill|resolution) (fails|is not passed|does not pass|is defeated)|fails to pass|failed to pass)/.test(L)){cur.status='failed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
     else if(/(the (bill|resolution) is (hereby )?passed|is passed and entitled|bill'?s? passage entitled|the bill passes|constitutional majority|the resolution is adopted)/.test(L)){cur.status='passed';cur.at=at;const v=takeVote(s);if(v)cur.vote=v}
   }
-  return {cur,bills:order.map(c=>bills.get(c))};
+  return {cur,bills:order.map(c=>bills.get(c)),voting};
 }
 function reportHTML(){
   const {cur,bills}=analyze(entries);
@@ -276,9 +336,9 @@ function draw(stick){
 function add(text,at,sys){
   const stick=nearBottom();
   entries.push({text,at:at||Date.now(),sys:!!sys});
-  store.set('log_'+today(),entries);
+  if(!replay)store.set('log_'+today(),entries);
   draw(stick);
-  if(!sys)updateNow();
+  if(!sys){updateNow();renderDash()}
   if(!stick&&!sys)$('live').style.display='block';
   if(!sys){const hits=watchList().filter(w=>text.toLowerCase().includes(w.toLowerCase()));if(hits.length)alertHit(hits,text)}
 }
@@ -396,6 +456,7 @@ async function transcribe(aac){
 /* ---- controls ---- */
 async function start(){
   if(!cfg.key){openSettings();return}
+  if(replay)$('replayExit').onclick();
   running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
   $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
   status('Finding the stream…');
@@ -409,9 +470,9 @@ function stop(){
   status('Not listening');
 }
 $('go').onclick=()=>running?(add('Stopped listening',Date.now(),true),stop()):start();
-function openSettings(){$('k').value=cfg.key;$('w').value=cfg.watch;$('v').value=cfg.vocab;$('ga').value=cfg.ga;$('src').value=cfg.src;$('dlg').showModal()}
+function openSettings(){$('relay').value=cfg.relay||'';$('k').value=cfg.key;$('w').value=cfg.watch;$('v').value=cfg.vocab;$('ga').value=cfg.ga;$('src').value=cfg.src;$('dlg').showModal()}
 $('gear').onclick=openSettings;
-$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg={key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim()};store.set('cfg',cfg);draw(false)});
+$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg={key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim(),relay:$('relay').value.trim().replace(/\/$/,'')};store.set('cfg',cfg);draw(false);renderDash()});
 $('q').addEventListener('input',()=>draw(false));
 const plain=()=>entries.map(e=>fmt(e.at)+'  '+(e.sys?'['+e.text+']':e.text)).join('\n\n');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('copy').textContent='Copied'}catch{$('copy').textContent='Blocked'}setTimeout(()=>$('copy').textContent='Copy',1500)};
@@ -421,10 +482,103 @@ addEventListener('scroll',()=>{if(nearBottom())$('live').style.display='none'},{
 $('toast').onclick=()=>$('toast').style.display='none';
 const setH=()=>document.documentElement.style.setProperty('--hh',$('hdr').offsetHeight+'px');
 const ro=new ResizeObserver(setH);ro.observe($('hdr'));
+/* ---- dashboard ---- */
+const sessionDate=()=>{const d=replay?replay.d:new Date();return (d.getMonth()+1)+'-'+d.getDate()+'-'+d.getFullYear()};
+const off={};let roster=null;
+const nkey=n=>{const p=n.replace(/,?\s+(jr|sr|ii|iii|iv)\.?$/i,'').replace(/[^A-Za-z\s'-]/g,' ').trim().split(/\s+/);return (p[0][0]+' '+p[p.length-1]).toLowerCase()};
+async function relayJSON(path){if(!cfg.relay)throw new Error('no relay');const r=await fetch(cfg.relay+path,{cache:'no-store'});if(!r.ok)throw new Error('relay '+r.status);return r.json()}
+async function loadOfficial(code){
+  const o=off[code]||(off[code]={t:0});
+  if(o.busy||Date.now()-o.t<60000||!cfg.relay)return;
+  o.busy=true;o.t=Date.now();
+  try{const j=await relayJSON('/votes?ga='+encodeURIComponent(cfg.ga||'136')+'&bill='+code);o.votes=j.votes;o.err=null}catch(e){o.err=e.message}
+  if(!roster){try{roster=(await relayJSON('/senators')).senators}catch{}}
+  o.busy=false;renderDash();
+}
+function officialFor(code,vote){
+  const o=off[code];if(!o||!o.votes)return null;
+  const day=o.votes.filter(v=>v.chamber==='Senate'&&!/favorable|committee/i.test(v.result)&&v.date===sessionDate());
+  if(!day.length)return null;
+  return (vote&&vote.n!=null&&day.find(v=>v.yeas===vote.y&&v.nays===vote.n))||day[0];
+}
+function rollHTML(ov){
+  const L=(t,arr)=>`<div><h4>${t} (${arr.length})</h4><ul>${arr.map(p=>`<li>${esc(p.name)}${p.party?' ('+esc(p.party)+')':''}</li>`).join('')||'<li class="hint">None</li>'}</ul></div>`;
+  const y=ov.lists.Yeas||[],n=ov.lists.Nays||[];
+  let nv=[];
+  if(roster){const voted=new Set([...y,...n].map(p=>nkey(p.name)));nv=roster.filter(s=>!voted.has(nkey(s.name))).map(s=>({name:s.name,party:s.party}))}
+  const extra=Object.keys(ov.lists).filter(k=>!/^(yeas|nays)$/i.test(k)).map(k=>L(k,ov.lists[k])).join('');
+  return L('Yes',y)+L('No',n)+(roster?L('Did not vote',nv):'')+extra;
+}
+function events(bills){
+  const ev=[];
+  for(const b of bills){
+    if(b.status==='passed'||b.status==='failed')ev.push({b,at:b.at,action:'Passage',result:b.status==='passed'?'Passed':'Failed',cls:b.status==='passed'?'pass':'fail',vote:b.vote,roll:true});
+    if(b.concur)ev.push({b,at:b.at,action:'Concur in House amendments',result:b.concur==='concurred'?'Concurred':'Did not concur',cls:b.concur==='concurred'?'pass':'fail',vote:b.vote,roll:true});
+    for(const a of b.amds)if(['adopted','rejected','tabled'].includes(a.result))ev.push({b,at:a.at,action:'Amendment'+(a.no?' '+a.no:''),result:a.result==='adopted'?'Adopted':a.result==='tabled'?'Tabled':'Rejected',cls:a.result==='adopted'?'pass':'fail',vote:a.vote,roll:false});
+  }
+  return ev.sort((x,y)=>y.at-x.at);
+}
+const billLink=c=>`<a href="https://www.legislature.ohio.gov/legislation/${encodeURIComponent(cfg.ga||'136')}/${c}" target="_blank" rel="noopener">${esc(niceBill(c))}</a>`;
+const openCards=new Set();
+function renderDash(){
+  const {cur,bills,voting}=analyze(entries);
+  const B=$('banner'),bk=$('bk'),bb=$('bb'),bs=$('bs');
+  const lastAt=entries.length?entries[entries.length-1].at:0;
+  const real=b=>b&&(b.ctx||b.mentions>=2);
+  if(voting&&(replay||Date.now()-voting.at<15*60000)){
+    B.className='banner voting';bk.textContent='VOTING NOW';
+    const what={amendment:'Amendment',concurrence:'Concurrence',appointments:"Governor's appointments",bill:'Passage'}[voting.type]||'Vote';
+    bb.innerHTML=voting.bill?billLink(voting.bill):esc(what);
+    bs.textContent=(voting.bill?what+' · ':'')+'roll call started '+fmt(voting.at);
+  }else if(cur&&cur.status==='taken up'&&real(cur)){
+    B.className='banner floor';bk.textContent='ON THE FLOOR';bb.innerHTML=billLink(cur.code);bs.textContent='Taken up '+fmt(cur.first);
+  }else if(running||replay){
+    B.className='banner idle';bk.textContent=running?'IN SESSION':'REPLAY';bb.textContent='No bill on the floor';bs.textContent=lastAt?'Last update '+fmt(lastAt):'Waiting for the session to start';
+  }else{B.className='banner idle';bk.textContent='NOT LISTENING';bb.textContent='Not in session';bs.textContent='Tap Start when the Senate convenes, or replay a past session in Settings.'}
+  const ev=events(bills);
+  if(!ev.length){$('votes').innerHTML='<p class="empty">Votes will appear here as they happen.</p>';return}
+  $('votes').innerHTML=ev.map((e,i)=>{
+    const id=e.b.code+'|'+e.action;
+    let ov=null;if(e.roll){loadOfficial(e.b.code);ov=officialFor(e.b.code,e.vote)}
+    const v=ov?{y:ov.yeas,n:ov.nays}:e.vote;
+    const tally=v?(v.n==null?v.y+' yeas':v.y+'–'+v.n):'—';
+    const badge=ov?'<span class="badge off">Official</span>':'<span class="badge">From floor audio</span>';
+    const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
+      :ov?`<div class="roll">${rollHTML(ov)}</div>`
+      :`<div class="roll"><p class="pending">${cfg.relay?(off[e.b.code]&&off[e.b.code].err?'Official roll call unavailable right now. Retrying every minute.':'Names appear when the legislature posts the official roll call. Checking every minute.'):'Add a relay address in Settings to see who voted how.'}</p></div>`;
+    return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${esc(fmt(e.at))}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
+  }).join('');
+}
+$('votes').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;const id=d.dataset.id;d.open?openCards.add(id):openCards.delete(id)},true);
+setInterval(()=>{if(!$('dash').hidden)renderDash()},60000);
+/* tabs */
+function tab(which){const dash=which==='dash';$('dash').hidden=!dash;$('feed').hidden=dash;$('fbar').hidden=dash;$('tDash').setAttribute('aria-selected',dash);$('tFeed').setAttribute('aria-selected',!dash);if(dash)renderDash();else draw(true)}
+$('tDash').onclick=()=>tab('dash');$('tFeed').onclick=()=>tab('feed');
+/* replay */
+$('rgo').onclick=async()=>{
+  const m=$('rdate').value.trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  const msg=$('rmsg');if(!m){msg.textContent='Enter a date like 11-18-2026.';return}
+  if(!cfg.relay&&!$('relay').value.trim()){msg.textContent='Needs the relay address above.';return}
+  cfg.relay=cfg.relay||$('relay').value.trim();
+  const ds=(+m[1])+'-'+(+m[2])+'-'+m[3];msg.textContent='Loading '+ds+'…';
+  try{
+    const p=await relayJSON('/oc/programming/programs/handle/ohio-senate-'+ds);
+    const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+p.id);
+    if(!c.records||!c.records.length){msg.textContent='No archived captions for '+ds+'.';return}
+    if(running)stop();
+    const d=new Date(+m[3],+m[1]-1,+m[2],13,30);
+    replay={d,label:ds};entries=[];
+    const R=c.records;for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
+    $('replayTxt').textContent='Replaying the '+ds+' session (times approximate)';$('replayBar').hidden=false;
+    $('dlg').close();updateNow();tab('dash');
+  }catch(e){msg.textContent='Could not load '+ds+': '+e.message}
+};
+$('replayExit').onclick=()=>{replay=null;entries=store.get('log_'+today(),[]);$('replayBar').hidden=true;updateNow();renderDash();draw(true)};
+$('rep2').onclick=()=>$('rep').onclick();
 $('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
 $('rclose').onclick=()=>$('rdlg').close();
 $('rcopy').onclick=async()=>{const txt='Ohio Senate session report, '+today()+' as of '+fmt(Date.now())+' (unofficial)\n'+$('rbody').innerText;try{await navigator.clipboard.writeText(txt);$('rcopy').textContent='Copied'}catch{$('rcopy').textContent='Blocked'}setTimeout(()=>$('rcopy').textContent='Copy report',1500)};
-draw(true);updateNow();
+draw(true);updateNow();tab('dash');
 if(!cfg.key)setTimeout(openSettings,300);
 }
 </script>
