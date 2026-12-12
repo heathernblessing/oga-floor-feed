@@ -1,5 +1,5 @@
 name: Roll calls
-# Saves official Ohio Senate floor roll calls to data/ for the Senate Floor Feed page.
+# Saves official Ohio Senate and House floor roll calls to data/ for the Floor Feed page.
 on:
   schedule:
     # Every 5 minutes during likely session hours, Tue-Thu (times are UTC)
@@ -40,9 +40,15 @@ jobs:
           done
           echo "Added $(grep -c 'BEGIN CERT' extra.pem) certificate(s)"
           echo "NODE_EXTRA_CA_CERTS=$PWD/extra.pem" >> "$GITHUB_ENV"
-      - name: Collect roll calls
+      - name: Collect Senate roll calls
         env:
           SESSION_DATE: ${{ github.event.inputs.date }}
+          CHAMBER: senate
+        run: node scripts/rollcalls.mjs
+      - name: Collect House roll calls
+        env:
+          SESSION_DATE: ${{ github.event.inputs.date }}
+          CHAMBER: house
         run: node scripts/rollcalls.mjs
       - name: Save changes
         run: |
