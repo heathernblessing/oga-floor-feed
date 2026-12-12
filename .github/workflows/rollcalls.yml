@@ -1,0 +1,15 @@
+name: Roll calls
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test access to legislature site
+        run: |
+          for u in https://www.legislature.ohio.gov/legislation/136/sb113/votes https://www.legislature.ohio.gov/members/senate-directory https://www.ohiosenate.gov/session; do
+            code=$(curl -s -o page.html -w '%{http_code}' -A 'Mozilla/5.0 SenateFloorFeed' "$u")
+            echo "$u -> $code, $(wc -c < page.html) bytes, breakdown tables: $(grep -c 'vote-breakdown-table' page.html)"
+          done
