@@ -20,6 +20,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+:root.house{--red:#123f73}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
 header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 10px}
 .top{display:flex;align-items:center;gap:10px}
@@ -212,6 +213,7 @@ const store={get(k,d){try{const v=localStorage.getItem('sf_'+k);return v==null?d
 const DEFAULT_RELAY='https://senate-feed-relay.heathernblessing.workers.dev';
 let cfg=Object.assign({key:'',watch:'',vocab:'',ga:'136',src:'',relay:DEFAULT_RELAY,chamber:'senate'},store.get('cfg',{}));
 let replay=null;
+try{const qc=new URLSearchParams(location.search).get('chamber');if(qc==='house'||qc==='senate'){cfg.chamber=qc;store.set('cfg',cfg)}}catch{}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let entries=store.get(logKey(),[]);
 let running=false,lastSeq=-1,queue=[],busy=false,variantUrl='',pollTimer=null,stopFlag=0;
@@ -690,6 +692,9 @@ $('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
 $('rclose').onclick=()=>$('rdlg').close();
 $('rcopy').onclick=async()=>{const txt=CH().title+' session report, '+today()+' as of '+fmt(Date.now())+' (unofficial)\n'+$('rbody').innerText;try{await navigator.clipboard.writeText(txt);$('rcopy').textContent='Copied'}catch{$('rcopy').textContent='Blocked'}setTimeout(()=>$('rcopy').textContent='Copy report',1500)};
 function applyChamber(){
+  document.documentElement.classList.toggle('house',cfg.chamber==='house');
+  try{document.querySelector('meta[name=theme-color]').setAttribute('content',cfg.chamber==='house'?'#123f73':'#7a0019')}catch{}
+  try{const u=new URL(location.href);u.searchParams.set('chamber',cfg.chamber);history.replaceState(null,'',u)}catch{}
   $('ttl').textContent=CH().title;document.title='Ohio General Assembly Floor Feed · '+CH().name;
   $('cSen').setAttribute('aria-pressed',cfg.chamber!=='house');$('cHou').setAttribute('aria-pressed',cfg.chamber==='house');
 }
