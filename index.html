@@ -67,6 +67,7 @@ h1 .brand{display:block}
 h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 @media(max-width:420px){h1{font-size:17px}}
 #clist h3{font-size:13px;margin:14px 0 6px;color:var(--mute);font-weight:800}
+#clist h4.pday{font-size:13px;margin:12px 0 4px;font-weight:700}
 .crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;margin:6px 0;background:var(--bg)}
 .crow .pick{text-align:left;background:none;color:var(--ink);padding:10px 12px;min-height:52px}
 .crow .pick b{display:block;font-size:15px}.crow .pick span{font-size:13px;color:var(--mute);font-weight:400}
@@ -909,28 +910,34 @@ $('rgo').onclick=async()=>{
   if(!cfg.relay&&!$('relay').value.trim()){msg.textContent='Needs the relay address above.';return}
   cfg.relay=cfg.relay||$('relay').value.trim();
   const ds=(+m[1])+'-'+(+m[2])+'-'+m[3];msg.textContent='Loading '+ds+'…';
+  const r=await replayProgram(CH().prog+ds,ds,t=>msg.textContent=t);if(r)$('dlg').close();
+};
+/* load an archived Ohio Channel program (floor session or committee hearing) as a replay */
+async function replayProgram(handle,ds,say){
+  const m=ds.split('-');
   try{
-    let p;try{p=await relayJSON('/oc/programming/programs/handle/'+CH().prog+ds)}catch{msg.textContent='No '+CH().name+' session found on '+ds+'.';return}
+    let p;try{p=await relayJSON('/oc/programming/programs/handle/'+handle)}catch{say('No '+CH().name+' session found on '+ds+'.');return false}
     const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+p.id);
-        if(running)stop();
-    const d=new Date(+m[3],+m[1]-1,+m[2],13,30);
+    if(running)stop();
+    const d=new Date(+m[2],+m[0]-1,+m[1],isCom()?9:13,30);
     if(!c.records||!c.records.length){
       const mk=await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id);
       const flat=[];const walk=a=>{for(const x of a||[]){flat.push(x);walk(x.children)}};walk(mk.records||mk);
       const seen=new Set(),markers=[];
       for(const x of flat){const t=MTYPE[x.legislationType];if(!t||!x.legislationNumber)continue;const code=t+x.legislationNumber;if(seen.has(code))continue;seen.add(code);markers.push({code,at:d.getTime()+Math.round((x.time||0)*1000),action:(x.markerType&&x.markerType.name)||String(x.name||'').split(' - ')[0].trim()||'Floor action'})}
-      if(!markers.length){msg.textContent='The Ohio Channel has the '+ds+' session but no captions or bill markers for it yet.';return}
+      if(!markers.length){say('The Ohio Channel has the '+ds+' '+(isCom()?'hearing':'session')+' but no captions or bill markers for it yet.');return false}
       replay={d,label:ds,markers};entries=[];
-      $('replayTxt').textContent='Showing the '+ds+' session from the official record (no captions were published)';$('replayBar').hidden=false;
-      $('dlg').close();updateNow();tab('dash');return;
+      $('replayTxt').textContent='Showing the '+ds+' '+(isCom()?'hearing':'session')+' from the official record (no captions were published)';$('replayBar').hidden=false;
+      updateNow();tab('dash');return true;
     }
     replay={d,label:ds};entries=[];
     const R=c.records;for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
     renderDFeed.done=false;
-    $('replayTxt').textContent='Replaying the '+ds+' session (times approximate)';$('replayBar').hidden=false;
-    $('dlg').close();updateNow();tab('dash');
-  }catch(e){msg.textContent='Could not load '+ds+': '+e.message}
-};
+    const part=(handle.match(/-part-(\d+)$/)||[])[1];
+    $('replayTxt').textContent='Replaying the '+ds+' '+(isCom()?shortCom(CH().name)+' hearing'+(part?' (part '+part+')':''):'session')+' (times approximate)';$('replayBar').hidden=false;
+    updateNow();tab('dash');return true;
+  }catch(e){say('Could not load '+ds+': '+e.message);return false}
+}
 $('replayExit').onclick=()=>{replay=null;entries=store.get(logKey(),[]);$('replayBar').hidden=true;updateNow();renderDash();draw(true)};
 $('rep2').onclick=()=>$('rep').onclick();
 $('rep').onclick=()=>{$('rbody').innerHTML=reportHTML();$('rdlg').showModal()};
@@ -968,6 +975,19 @@ async function loadSchedule(){
   const list=[...seen.values()].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   schedCache={t:Date.now(),list};return list;
 }
+let pastCache=null;
+async function loadPast(){
+  if(pastCache&&Date.now()-pastCache.t<10*60000)return pastCache.list;
+  let list=[];
+  try{const j=await relayJSON('/oc/programming/programs/lastTwoWeeksRecentPrograms');
+    for(const p of (Array.isArray(j)?j:j.records||[])){const ser=p.series||{},f=p.fullNameHandle||'';
+      if(!/^ohio-(house|senate)-/.test(ser.handle||'')||!/committee/.test(ser.handle))continue;
+      const dm=f.match(/-(\d{1,2}-\d{1,2}-\d{4})(?:-part-(\d+))?$/);if(!dm)continue;
+      list.push({handle:ser.handle,name:ser.name||p.fullName,chamber:/^ohio-house-/.test(ser.handle)?'House':'Senate',prog:f,ds:dm[1],part:dm[2]?+dm[2]:0})}}catch(e){}
+  const key=x=>{const [m,d,y]=x.ds.split('-');return y+String(m).padStart(2,'0')+String(d).padStart(2,'0')};
+  list.sort((a,b)=>key(b).localeCompare(key(a))||shortCom(a.name).localeCompare(shortCom(b.name))||a.part-b.part);
+  pastCache={t:Date.now(),list};return list;
+}
 const parseStart=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null};
 function whenLabel(s){const d=parseStart(s);if(!d)return '';const t=new Date();const same=d.toDateString()===t.toDateString();return (same?'Today':d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 async function openCommittees(){
@@ -991,6 +1011,15 @@ async function openCommittees(){
   if(today.length)html+='<h3>Later today</h3>'+today.map(row).join('');
   if(later.length)html+='<h3>Coming up</h3>'+later.map(row).join('');
   if(!list.length)html+='<p class="hint">No '+side+' committee hearings are on the Ohio Channel schedule right now.</p>';
+  const past=(await loadPast()).filter(s=>s.chamber===side);
+  if(past.length){
+    html+='<h3>Past hearings</h3><p class="hint">Last two weeks from the Ohio Channel archive. Tap one to replay its transcript.</p>';
+    let lastDs='';
+    for(const s of past){
+      if(s.ds!==lastDs){lastDs=s.ds;const [mm,dd,yy]=s.ds.split('-');html+=`<h4 class="pday">${esc(new Date(+yy,+mm-1,+dd).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}))}</h4>`}
+      html+=`<div class="crow ${esc(s.chamber)}"><button class="pick" data-past="${esc(s.prog)}"><b>${esc(shortCom(s.name))}${s.part?' (part '+s.part+')':''}</b><span>Replay transcript</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`;
+    }
+  }
   $('clist').innerHTML=html+'<p class="hint">Tap ★ to pin a committee to the top.</p>';
 }
 /* tap or click outside any pop-up to close it */
@@ -999,7 +1028,12 @@ $('cCom').onclick=openCommittees;
 $('cfH').onclick=()=>{cfg.comSide='House';store.set('cfg',cfg);openCommittees()};$('cfS').onclick=()=>{cfg.comSide='Senate';store.set('cfg',cfg);openCommittees()};$('cclose').onclick=()=>$('cdlg').close();
 $('clist').addEventListener('click',e=>{
   const pin=e.target.closest('[data-pin]');
-  if(pin){const hd=pin.dataset.pin,pins=new Set(cfg.pins||[]);const s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd);cfg.pinNames=Object.assign(cfg.pinNames||{},s?{[hd]:s.name}:{});pins.has(hd)?pins.delete(hd):pins.add(hd);cfg.pins=[...pins];store.set('cfg',cfg);openCommittees();return}
+  if(pin){const hd=pin.dataset.pin,pins=new Set(cfg.pins||[]);const s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd)||(pastCache&&pastCache.list||[]).find(x=>x.handle===hd);cfg.pinNames=Object.assign(cfg.pinNames||{},s?{[hd]:s.name}:{});pins.has(hd)?pins.delete(hd):pins.add(hd);cfg.pins=[...pins];store.set('cfg',cfg);openCommittees();return}
+  const pp=e.target.closest('[data-past]');
+  if(pp){const s=(pastCache&&pastCache.list||[]).find(x=>x.prog===pp.dataset.past);if(!s)return;
+    $('cdlg').close();setChamber('committee',{handle:s.handle,name:s.name,chamber:s.chamber,src:''});
+    $('replayTxt').textContent='Loading the '+s.ds+' hearing…';$('replayBar').hidden=false;
+    replayProgram(s.prog,s.ds,t=>{$('replayTxt').textContent=t;$('replayBar').hidden=false});return}
   const pk=e.target.closest('[data-h]');if(!pk)return;
   const hd=pk.dataset.h,s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd&&(!pk.dataset.s||x.start===pk.dataset.s))||{handle:hd,name:(cfg.pinNames||{})[hd]||hd,chamber:hd.startsWith('ohio-house-')?'House':'Senate'};
   $('cdlg').close();setChamber('committee',{handle:s.handle,name:s.name,chamber:s.chamber,src:s.src||''});
