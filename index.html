@@ -876,6 +876,7 @@ function renderDash(){
     const badge=ov?'<span class="badge off">Official</span>':(replay&&replay.markers?'':'<span class="badge">From floor audio</span>');
     const body=!e.roll?'<div class="roll"><p class="pending">Amendment roll calls aren\'t posted by name on the legislature\'s site.</p></div>'
       :ov?`<div class="roll">${rollHTML(ov)}</div>`
+      :isCom()?`<div class="roll"><p class="pending">Result from the hearing audio. The legislature often doesn't post committee roll calls by name; if it does, names will fill in here.</p></div>`
       :`<div class="roll"><p class="pending">Names appear once the legislature posts the official roll call. This site checks for it every few minutes during session.</p></div>`;
     return `<details class="vc" data-id="${esc(id)}"${openCards.has(id)?' open':''}><summary><span class="vt">${e.at?esc(fmt(e.at)):'—'}</span><span><span class="vb">${billLink(e.b.code)}</span><br><span class="va">${esc(e.action)}</span>${badge}${mine}</span><span class="vr"><span class="tally">${esc(tally)}</span><br><span class="res ${e.cls}">${esc(e.result)}</span></span></summary>${body}</details>`;
   }).join('');
