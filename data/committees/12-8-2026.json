@@ -1,7 +1,7 @@
 {
  "date": "12-8-2026",
  "ga": "136",
- "updated": "2026-12-14T16:37:07.391Z",
+ "updated": "2026-12-14T17:27:53.809Z",
  "committees": {
   "ohio-house-judiciary-committee": {
    "handle": "ohio-house-judiciary-committee",
@@ -32,7 +32,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Jim Thomas",
+     "district": 49,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Sean M. Hutson",
+     "district": 66,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Eric Synenberg",
+     "district": 21,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Jamie Callender",
+     "district": 57,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Adam Mathews",
+     "district": 56,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Scott Oelslager",
+     "district": 48,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Beryl Brown Piccolantonio",
+     "district": 4,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Phil Plummer",
+     "district": 39,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Stewart",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Desiree Tims",
+     "district": 38,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Josh Williams",
+     "district": 44,
+     "party": "R",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-education-committee": {
@@ -59,7 +138,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Sarah Fowler Arthur",
+     "district": 99,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Sean P. Brennan",
+     "district": 14,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Adam C. Bird",
+     "district": 63,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Levi Dean",
+     "district": 71,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gayle Manning",
+     "district": 52,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Joseph A. Miller, III",
+     "district": 53,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Beryl Brown Piccolantonio",
+     "district": 4,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Kevin Ritter",
+     "district": 94,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phillip M. Robinson, Jr.",
+     "district": 19,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jim Thomas",
+     "district": 49,
+     "party": "R",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-transportation-committee": {
@@ -84,7 +242,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Bernard Willis",
+     "district": 74,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Jack K. Daniels",
+     "district": 32,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Michele Grim",
+     "district": 43,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Roy Klopfenstein",
+     "district": 82,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Lorenz",
+     "district": 60,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Justin Pizzulli",
+     "district": 90,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Monica Robb Blasdel",
+     "district": 79,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Elgin Rogers, Jr.",
+     "district": 42,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Daniel P. Troy",
+     "district": 23,
+     "party": "D",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-general-government-committee": {
@@ -113,7 +350,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Jeff LaRe",
+     "district": 73,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Caleb Stidham",
+     "district": 89,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Juanita O. Brent",
+     "district": 18,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Adam C. Bird",
+     "district": 63,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Marilyn John",
+     "district": 76,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gayle Manning",
+     "district": 52,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Scott Oelslager",
+     "district": 48,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phil Plummer",
+     "district": 39,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "C. Allison Russo",
+     "district": 7,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Eric Synenberg",
+     "district": 21,
+     "party": "D",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-insurance-committee": {
@@ -136,7 +452,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Brian Lampton",
+     "district": 70,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Meredith Craig",
+     "district": 77,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Derrick Hall",
+     "district": 34,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Tim Barhorst",
+     "district": 85,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Christine Cockley",
+     "district": 6,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jack K. Daniels",
+     "district": 32,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kellie Deeter",
+     "district": 54,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Dontavius L. Jarrells",
+     "district": 1,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Marilyn John",
+     "district": 76,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Angela N. King",
+     "district": 84,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Lorenz",
+     "district": 60,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bob Peterson",
+     "district": 91,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bride Rose Sweeney",
+     "district": 16,
+     "party": "D",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-technology-and-innovation-committee": {
@@ -159,7 +554,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Thaddeus J. Claggett",
+     "district": 68,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Heidi Workman",
+     "district": 72,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Christine Cockley",
+     "district": 6,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Steve Demetriou",
+     "district": 35,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ron Ferguson",
+     "district": 96,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Thomas Hall",
+     "district": 46,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Adam Holmes",
+     "district": 97,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ty D. Mathews",
+     "district": 83,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Erika White",
+     "district": 41,
+     "party": "D",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-health-committee": {
@@ -189,7 +663,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Jean Schmidt",
+     "district": 62,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Kellie Deeter",
+     "district": 54,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Anita Somani",
+     "district": 8,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Rachel B. Baker",
+     "district": 27,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Tim Barhorst",
+     "district": 85,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Karen Brownlee",
+     "district": 28,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Meredith Craig",
+     "district": 77,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Michele Grim",
+     "district": 43,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jennifer Gross",
+     "district": 45,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Angela N. King",
+     "district": 84,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Stewart",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Andrea White",
+     "district": 36,
+     "party": "R",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-children-and-human-services-committee": {
@@ -213,7 +766,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Andrea White",
+     "district": 36,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Jodi Salvo",
+     "district": 51,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Crystal Lett",
+     "district": 11,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Darnell T. Brewer",
+     "district": 22,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Karen Brownlee",
+     "district": 28,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kellie Deeter",
+     "district": 54,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Sarah Fowler Arthur",
+     "district": 99,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Sean M. Hutson",
+     "district": 66,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Tracy M. Richardson",
+     "district": 86,
+     "party": "R",
+     "role": null
+    }
+   ],
    "votes": {}
   },
   "ohio-house-ways-and-means-committee": {
@@ -236,7 +868,86 @@
      ]
     }
    ],
-   "members": [],
+   "members": [
+    {
+     "name": "Bill Roemer",
+     "district": 31,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "David Thomas",
+     "district": 65,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Daniel P. Troy",
+     "district": 23,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jack K. Daniels",
+     "district": 32,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Steve Demetriou",
+     "district": 35,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Chris Glassburn",
+     "district": 15,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Beth Lear",
+     "district": 61,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Tracy M. Richardson",
+     "district": 86,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Elgin Rogers, Jr.",
+     "district": 42,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Nick Santucci",
+     "district": 64,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Mark Sigrist",
+     "district": 10,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jim Thomas",
+     "district": 49,
+     "party": "R",
+     "role": null
+    }
+   ],
    "votes": {}
   }
  }
