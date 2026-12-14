@@ -500,8 +500,13 @@ function spkLabel(pp){if(!pp)return null;const last=(pp.lastName||'').trim()||St
   const t=pp.isCurrentSenateMember?'Sen. ':pp.isCurrentHouseMember?'Rep. ':'';return {short:t?t+last:(pp.displayName||last),full:(t?(t==='Sen. '?'Senator ':'Representative '):'')+(pp.displayName||last)}}
 function speakerSegs(flat){
   const segs=[];
-  for(const x of flat.filter(x=>x.person&&typeof x.time==='number').sort((a,b)=>a.time-b.time)){const l=spkLabel(x.person);if(!l)continue;
-    if(segs.length&&segs[segs.length-1].short===l.short)continue;segs.push(Object.assign({t:x.time,id:x.id},l))}
+  // a member's turn runs until the next speaker marker or the next agenda marker (the chair moving on)
+  for(const x of flat.filter(x=>typeof x.time==='number'&&(x.person||x.markerType||x.legislationNumber)).sort((a,b)=>a.time-b.time)){
+    const l=x.person?spkLabel(x.person):{short:null,full:null};if(!l)continue;
+    const last=segs[segs.length-1];
+    if(last&&last.short===l.short)continue;
+    if(!last&&!l.short)continue;
+    segs.push(Object.assign({t:x.time,id:x.id},l))}
   return segs;
 }
 function segAt(segs,sec){let s=null;for(const x of segs){if(x.t<=sec+0.5)s=x;else break}return s}
@@ -530,7 +535,7 @@ function draw(stick){
 function add(text,at,sys){
   const stick=nearBottom();
   const en={text,at:at||Date.now(),sys:!!sys};
-  if(!sys&&!replay&&liveSpk&&liveSpk.base&&liveSpk.segs.length){const s=segAt(liveSpk.segs,(en.at-5000-liveSpk.base)/1000);if(s){en.spk=s.short;en.spkFull=s.full}}
+  if(!sys&&!replay&&liveSpk&&liveSpk.base&&liveSpk.segs.length){const s=segAt(liveSpk.segs,(en.at-5000-liveSpk.base)/1000);if(s&&s.short){en.spk=s.short;en.spkFull=s.full}}
   entries.push(en);
   if(!replay)store.set(logKey(),entries);
   draw(stick);
@@ -777,12 +782,12 @@ async function pollSpeakers(my){
     if(!L.base&&L.seen.size&&fresh.length){const x=fresh.reduce((a,b)=>a.time>b.time?a:b);L.base=Date.now()-30000-x.time*1000;L.baseFrom='observed'}
     persons.forEach(x=>L.seen.add(x.id));
     if(!L.base&&L.sched){L.base=L.sched.getTime();L.baseFrom='schedule'}
-    L.segs=speakerSegs(flat);
+    L.segs=speakerSegs(flat);L.persons=persons.length;
     console.log('[speakers]',{program:L.pid,markers:flat.length,speakers:persons.length,base:L.base&&new Date(L.base).toLocaleTimeString(),from:L.baseFrom});
-    if(!L.segs.length||!L.base)return;
+    if(!L.persons||!L.base)return;
     let changed=false;
     for(const e of entries){if(e.sys||e.at<L.base)continue;const s=segAt(L.segs,(e.at-5000-L.base)/1000);
-      if(s&&e.spk!==s.short){e.spk=s.short;e.spkFull=s.full;changed=true}}
+      const ns=s&&s.short||undefined;if(e.spk!==ns){e.spk=ns;e.spkFull=s&&s.full||undefined;changed=true}}
     if(changed){store.set(logKey(),entries);draw(nearBottom());renderDash()}
   }catch(e){console.log('[speakers] check failed',e.message)}
 }
@@ -1053,7 +1058,7 @@ async function replayProgram(handle,ds,say,opts){
     let segs=[];try{segs=speakerSegs(flatMarkers(await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id)))}catch{}
     replay.speakers=segs.length;
     let grp=[],gs=null;
-    const flush=()=>{if(!grp.length)return;entries.push(Object.assign({text:grp.map(r=>r.text).join(' '),at:d.getTime()+Math.round(grp[0].startTime*1000),sys:false},gs?{spk:gs.short,spkFull:gs.full}:{}));grp=[]};
+    const flush=()=>{if(!grp.length)return;entries.push(Object.assign({text:grp.map(r=>r.text).join(' '),at:d.getTime()+Math.round(grp[0].startTime*1000),sys:false},gs&&gs.short?{spk:gs.short,spkFull:gs.full}:{}));grp=[]};
     for(const r of R){const s=segAt(segs,r.startTime);if(grp.length&&(grp.length>=6||s!==gs))flush();if(!grp.length)gs=s;grp.push(r)}
     flush();
     renderDFeed.done=false;
