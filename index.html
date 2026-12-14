@@ -76,6 +76,21 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 .cseg button{flex:1;border-radius:0;background:var(--bg);color:var(--mute);min-height:44px;font-weight:800}
 .cseg button[aria-pressed=true].h{background:#123f73;color:#fff}.cseg button[aria-pressed=true].s{background:#7a0019;color:#fff}
 .crow.House{border-left:5px solid #123f73}.crow.Senate{border-left:5px solid #7a0019}
+.tplay{background:none;border:0;padding:0;min-height:0;color:var(--red);font:inherit;font-size:13px;font-variant-numeric:tabular-nums;text-decoration:underline;cursor:pointer;white-space:nowrap}
+#vdlg video{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}
+.cback{background:none;color:var(--red);padding:6px 0;min-height:0;font-weight:800}
+#search{padding:0 max(4vw,14px) 40px}
+.sform{display:grid;gap:10px;margin-top:14px}
+.sform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sform label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.sform input,.sform select{width:100%}
+#sprog{font-size:14px;color:var(--mute);margin:12px 0 4px}
+.hit{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--paper)}
+.hit .ht{font-weight:800;font-size:15px}.hit .hd{font-size:13px;color:var(--mute)}
+.hit .hx{margin:8px 0;font-size:15px;line-height:1.5}
+.hit mark{background:#ffe28a;color:#000;border-radius:3px;padding:0 2px}
+.hit .hb{display:flex;gap:8px;flex-wrap:wrap}
+.src{font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:14px}
 .live{display:inline-block;background:#c8102e;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .hrow{display:flex;align-items:center;gap:12px;margin-top:8px}
 .hrow #status{margin-top:0;flex:1}
@@ -162,6 +177,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 <nav class="tabs" role="tablist">
   <button role="tab" id="tDash" aria-selected="true">Dashboard</button>
   <button role="tab" id="tFeed" aria-selected="false">Transcript</button>
+  <button role="tab" id="tSearch" aria-selected="false">Search hearings</button>
 </nav>
 <div id="replayBar" hidden><span id="replayTxt"></span> <button class="ghost" id="replayExit">Exit replay</button></div>
 <section id="dash">
@@ -174,7 +190,26 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
   <div id="nowsec" class="nowsec" hidden><div class="nk">Now</div><div class="nt" id="nst"></div><div class="nd" id="nsd"></div></div>
   <div class="dhead"><h2>Live transcript</h2><button class="ghost" id="toFeed">Full transcript</button></div>
   <div id="dfeed" class="dfeed" aria-live="polite"><p class="empty">The transcript will scroll here once listening starts.</p></div>
-  <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Members' names fill in once the legislature posts the official roll call, marked <b>Official</b>. Unofficial; check the Journal before relying on it.</p>
+  <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Members' names fill in once the legislature posts the official roll call, marked <b>Official</b>.</p>
+  <p class="src"><b>Unofficial.</b> Transcripts are the Ohio Channel's automated closed captions and may contain errors. Video, captions and schedules come from <a href="https://ohiochannel.org" target="_blank" rel="noopener">The Ohio Channel</a> (Ohio Government Telecommunications). Not an official record; rely on the Journal and the legislature's posted votes.</p>
+</section>
+<section id="search" hidden>
+  <form class="sform" id="sfm">
+    <label>Search for<input id="sterm" type="search" placeholder="House Bill 96, data centers, Senator Smith" autocomplete="off"><span class="hint">Separate several terms with commas. Bill numbers match "HB 96", "House Bill 96" and "H.B. 96".</span></label>
+    <div class="two">
+      <label>Where<select id="swhere"><option value="hc">House committees</option><option value="sc">Senate committees</option><option value="hf">House floor</option><option value="sf">Senate floor</option><option value="all">Everything</option></select></label>
+      <label>Committee<select id="scom"><option value="">All</option></select></label>
+    </div>
+    <div class="two">
+      <label>From<input id="sfrom" type="date"></label>
+      <label>To<input id="sto" type="date"></label>
+    </div>
+    <button class="primary" id="sgo" type="submit">Search</button>
+  </form>
+  <div id="sprog"></div>
+  <div id="shits"></div>
+  <button class="ghost" id="smore" hidden style="width:100%">Search more hearings</button>
+  <p class="src"><b>Unofficial.</b> Transcripts are the Ohio Channel's automated closed captions and may contain errors. Video, captions and schedules come from <a href="https://ohiochannel.org" target="_blank" rel="noopener">The Ohio Channel</a> (Ohio Government Telecommunications). Not an official record; rely on the Journal and the legislature's posted votes.</p>
 </section>
 <div class="bar" id="fbar" hidden>
   <input id="q" type="search" placeholder="Search the transcript" aria-label="Search transcript">
@@ -220,6 +255,15 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
   </form>
 </dialog>
 
+<dialog id="vdlg">
+  <div class="dlg">
+    <h2 id="vtitle">Video</h2>
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <p class="hint" id="vnote"></p>
+    <p class="src">Video: <a href="https://ohiochannel.org" target="_blank" rel="noopener">The Ohio Channel</a>. Unofficial transcript; captions may contain errors.</p>
+    <div class="row"><button class="ghost" id="vclose">Close</button></div>
+  </div>
+</dialog>
 <dialog id="cdlg">
   <div class="dlg">
     <h2>Committee hearings</h2>
@@ -449,10 +493,25 @@ function updateNow(){
 }
 const fmt=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function nearBottom(){return innerHeight+scrollY>=document.body.scrollHeight-160}
+const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function tcell(e){
+  if(replay&&replay.video&&!e.sys){const off=(e.at-replay.base)/1000;return `<button class="tplay" data-off="${off}" title="Watch from here">▶ ${esc(hms(off))}</button>`}
+  return esc(fmt(e.at));
+}
+function playVideo(url,off,title){
+  const v=$('vid');$('vtitle').textContent=title||'Video';$('vnote').textContent='Starts at '+hms(off)+' into the recording.';
+  if(v.dataset.src!==url){v.src=url;v.dataset.src=url}
+  const go=()=>{try{v.currentTime=Math.max(0,off-3)}catch{}v.play().catch(()=>{})};
+  if(v.readyState>=1)go();else v.addEventListener('loadedmetadata',go,{once:true});
+  if(!$('vdlg').open)$('vdlg').showModal();
+}
+$('vclose').onclick=()=>$('vdlg').close();
+$('vdlg').addEventListener('close',()=>$('vid').pause());
+document.addEventListener('click',e=>{const b=e.target.closest('.tplay');if(!b||!replay||!replay.video)return;playVideo(replay.video,+b.dataset.off,replay.title)});
 function draw(stick){
   const q=$('q').value.trim();
   const list=q?entries.filter(e=>e.text.toLowerCase().includes(q.toLowerCase())):entries;
-  $('feed').innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${esc(fmt(e.at))}</div><div class="x">${e.sys?esc(e.text):render(e.text,q)}</div></div>`).join(''):`<p class="empty">${q?'No matches.':'Tap Start when the '+CH().name+' is in session. New text appears every 15 seconds or so.'}</p>`;
+  $('feed').innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):render(e.text,q)}</div></div>`).join(''):`<p class="empty">${q?'No matches.':'Tap Start when the '+CH().name+' is in session. New text appears every 15 seconds or so.'}</p>`;
   if(stick&&!q)scrollTo(0,document.body.scrollHeight);
 }
 function add(text,at,sys){
@@ -769,7 +828,7 @@ function renderDFeed(){
   const box=$('dfeed');
   const stick=box.scrollTop+box.clientHeight>=box.scrollHeight-60;
   const list=entries.slice(-80);
-  box.innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${esc(fmt(e.at))}</div><div class="x">${e.sys?esc(e.text):render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
+  box.innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
   if(stick||!renderDFeed.done){box.scrollTop=box.scrollHeight;renderDFeed.done=true}
 }
 /* what part of the order of business they're on, and who has the floor */
@@ -898,8 +957,12 @@ $('toFeed').onclick=()=>tab('feed');
 $('votes').addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS')return;const id=d.dataset.id;d.open?openCards.add(id):openCards.delete(id)},true);
 setInterval(()=>{if(!$('dash').hidden)renderDash()},60000);
 /* tabs */
-function tab(which){const dash=which==='dash';$('dash').hidden=!dash;$('feed').hidden=dash;$('fbar').hidden=dash;$('tDash').setAttribute('aria-selected',dash);$('tFeed').setAttribute('aria-selected',!dash);if(dash)renderDash();else draw(true)}
-$('tDash').onclick=()=>tab('dash');$('tFeed').onclick=()=>tab('feed');
+function tab(which){
+  $('dash').hidden=which!=='dash';$('feed').hidden=which!=='feed';$('fbar').hidden=which!=='feed';$('search').hidden=which!=='search';
+  $('tDash').setAttribute('aria-selected',which==='dash');$('tFeed').setAttribute('aria-selected',which==='feed');$('tSearch').setAttribute('aria-selected',which==='search');
+  if(which==='dash')renderDash();else if(which==='feed')draw(true);else initSearch();
+}
+$('tDash').onclick=()=>tab('dash');$('tFeed').onclick=()=>tab('feed');$('tSearch').onclick=()=>tab('search');
 /* replay */
 $('rgo').onclick=async()=>{
   const raw=$('rdate').value.trim().match(/^(\d{1,2})\s*[-\/.]\s*(\d{1,2})(?:\s*[-\/.]\s*(\d{2}|\d{4}))?$/);
@@ -913,29 +976,31 @@ $('rgo').onclick=async()=>{
   const r=await replayProgram(CH().prog+ds,ds,t=>msg.textContent=t);if(r)$('dlg').close();
 };
 /* load an archived Ohio Channel program (floor session or committee hearing) as a replay */
-async function replayProgram(handle,ds,say){
+async function replayProgram(handle,ds,say,opts){
   const m=ds.split('-');
   try{
     let p;try{p=await relayJSON('/oc/programming/programs/handle/'+handle)}catch{say('No '+CH().name+' session found on '+ds+'.');return false}
     const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+p.id);
     if(running)stop();
     const d=new Date(+m[2],+m[0]-1,+m[1],isCom()?9:13,30);
+    const vurl=p.videoUrl720p||p.videoUrl480p||p.videoUrl360p||p.videoUrl1080p||p.audioUrl;
+    const extra={base:d.getTime(),video:vurl?OC+vurl:null,title:p.fullName||handle,prog:handle};
     if(!c.records||!c.records.length){
       const mk=await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id);
       const flat=[];const walk=a=>{for(const x of a||[]){flat.push(x);walk(x.children)}};walk(mk.records||mk);
       const seen=new Set(),markers=[];
       for(const x of flat){const t=MTYPE[x.legislationType];if(!t||!x.legislationNumber)continue;const code=t+x.legislationNumber;if(seen.has(code))continue;seen.add(code);markers.push({code,at:d.getTime()+Math.round((x.time||0)*1000),action:(x.markerType&&x.markerType.name)||String(x.name||'').split(' - ')[0].trim()||'Floor action'})}
       if(!markers.length){say('The Ohio Channel has the '+ds+' '+(isCom()?'hearing':'session')+' but no captions or bill markers for it yet.');return false}
-      replay={d,label:ds,markers};entries=[];
+      replay=Object.assign({d,label:ds,markers},extra);entries=[];
       $('replayTxt').textContent='Showing the '+ds+' '+(isCom()?'hearing':'session')+' from the official record (no captions were published)';$('replayBar').hidden=false;
       updateNow();tab('dash');return true;
     }
-    replay={d,label:ds};entries=[];
-    const R=c.records;for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
+    replay=Object.assign({d,label:ds},extra);entries=[];
+    const R=c.records.slice().sort((a,b)=>a.startTime-b.startTime);for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
     renderDFeed.done=false;
     const part=(handle.match(/-part-(\d+)$/)||[])[1];
     $('replayTxt').textContent='Replaying the '+ds+' '+(isCom()?shortCom(CH().name)+' hearing'+(part?' (part '+part+')':''):'session')+' (times approximate)';$('replayBar').hidden=false;
-    updateNow();tab('dash');return true;
+    updateNow();tab(opts&&opts.tab||'dash');return true;
   }catch(e){say('Could not load '+ds+': '+e.message);return false}
 }
 $('replayExit').onclick=()=>{replay=null;entries=store.get(logKey(),[]);$('replayBar').hidden=true;updateNow();renderDash();draw(true)};
@@ -975,6 +1040,29 @@ async function loadSchedule(){
   const list=[...seen.values()].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   schedCache={t:Date.now(),list};return list;
 }
+const OC='https://ohiochannel.org';
+const FLOOR_SERIES={House:26,Senate:25};
+const progIndex=new Map();   // fullNameHandle -> {handle,name,chamber,prog,ds,label}
+function progInfo(f){const m=String(f||'').match(/-(\d{1,2}-\d{1,2}-\d{4})(?:-(.+))?$/);if(!m)return null;const x=m[2]||'';const pm=x.match(/^part-(\d+)$/);return {ds:m[1],label:pm?'part '+pm[1]:x?x.replace(/-/g,' '):''}}
+let seriesCache=null;
+async function loadSeries(){
+  if(seriesCache)return seriesCache;
+  const j=await relayJSON('/oc/programming/series');const ga=+(cfg.ga||136);
+  seriesCache=(Array.isArray(j)?j:j.records||[]).filter(s=>s.isPublished!==false&&s.isInVideoLibrary!==false&&/^(HOUSE|SENATE)$/.test(s.chamber||'')&&/^ohio-(house|senate)-.*committee/.test(s.handle||'')&&!/-\d+(st|nd|rd|th)-ga$/.test(s.handle)
+    &&(s.generalAssemblies||s.assemblies||[]).map(a=>+(a.number||a)).some(n=>n===ga||n===ga+1))
+    .map(s=>({id:s.id,handle:s.handle,name:s.name,chamber:s.chamber==='HOUSE'?'House':'Senate'})).sort((a,b)=>shortCom(a.name).localeCompare(shortCom(b.name)));
+  return seriesCache;
+}
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+async function listPrograms({series,from,to,start=1,size=25}){
+  const q=new URLSearchParams({start,pageSize:size,sort:'releaseDate',direction:'desc',isInVideoLibrary:'true'});
+  if(series&&series.length)q.set('series',series.join(','));
+  if(from)q.set('releaseDateStart',from+' 00:00:00');if(to)q.set('releaseDateEnd',to+' 23:59:59');
+  const j=await relayJSON('/oc/programming/programs?'+q);return {records:j.records||[],total:+j.recordCount||0};
+}
+function indexProgram(p,meta){const pi=progInfo(p.fullNameHandle);if(!pi)return null;const ser=p.series||{};
+  const o=Object.assign({handle:ser.handle,name:ser.name||p.fullName,chamber:/^ohio-house/.test(ser.handle||'')?'House':'Senate',prog:p.fullNameHandle,ds:pi.ds,label:pi.label,floor:ser.id===25||ser.id===26},meta||{});
+  progIndex.set(o.prog,o);return o}
 let pastCache=null;
 async function loadPast(){
   if(pastCache&&Date.now()-pastCache.t<10*60000)return pastCache.list;
@@ -982,10 +1070,9 @@ async function loadPast(){
   try{const j=await relayJSON('/oc/programming/programs/lastTwoWeeksRecentPrograms');
     for(const p of (Array.isArray(j)?j:j.records||[])){const ser=p.series||{},f=p.fullNameHandle||'';
       if(!/^ohio-(house|senate)-/.test(ser.handle||'')||!/committee/.test(ser.handle))continue;
-      const dm=f.match(/-(\d{1,2}-\d{1,2}-\d{4})(?:-part-(\d+))?$/);if(!dm)continue;
-      list.push({handle:ser.handle,name:ser.name||p.fullName,chamber:/^ohio-house-/.test(ser.handle)?'House':'Senate',prog:f,ds:dm[1],part:dm[2]?+dm[2]:0})}}catch(e){}
+      const o=indexProgram(p);if(o)list.push(o)}}catch(e){}
   const key=x=>{const [m,d,y]=x.ds.split('-');return y+String(m).padStart(2,'0')+String(d).padStart(2,'0')};
-  list.sort((a,b)=>key(b).localeCompare(key(a))||shortCom(a.name).localeCompare(shortCom(b.name))||a.part-b.part);
+  list.sort((a,b)=>key(b).localeCompare(key(a))||shortCom(a.name).localeCompare(shortCom(b.name))||a.label.localeCompare(b.label));
   pastCache={t:Date.now(),list};return list;
 }
 const parseStart=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null};
@@ -1017,10 +1104,29 @@ async function openCommittees(){
     let lastDs='';
     for(const s of past){
       if(s.ds!==lastDs){lastDs=s.ds;const [mm,dd,yy]=s.ds.split('-');html+=`<h4 class="pday">${esc(new Date(+yy,+mm-1,+dd).toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'}))}</h4>`}
-      html+=`<div class="crow ${esc(s.chamber)}"><button class="pick" data-past="${esc(s.prog)}"><b>${esc(shortCom(s.name))}${s.part?' (part '+s.part+')':''}</b><span>Replay transcript</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`;
+      html+=`<div class="crow ${esc(s.chamber)}"><button class="pick" data-past="${esc(s.prog)}"><b>${esc(shortCom(s.name))}${s.label?' ('+esc(s.label)+')':''}</b><span>Replay transcript</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`;
     }
   }
+  try{const coms=(await loadSeries()).filter(s=>s.chamber===side);
+    if(coms.length)html+='<h3>All '+side+' committees</h3><p class="hint">Every hearing on record, any date.</p>'+coms.map(s=>`<div class="crow ${esc(s.chamber)}"><button class="pick" data-series="${s.id}"><b>${esc(shortCom(s.name))}</b><span>All hearings ›</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`).join('')}catch(e){}
   $('clist').innerHTML=html+'<p class="hint">Tap ★ to pin a committee to the top.</p>';
+}
+/* one committee's full hearing history */
+async function openSeries(id,start=1){
+  const s=(await loadSeries()).find(x=>x.id===+id);if(!s)return;const pins=new Set(cfg.pins||[]);
+  if(start===1)$('clist').innerHTML=`<button class="cback" id="cback">‹ Back</button><h3 style="margin-top:4px">${esc(s.name)}</h3><div id="shist"><p class="hint">Loading hearings…</p></div>`;
+  $('cback').onclick=openCommittees;
+  try{const {records,total}=await listPrograms({series:[s.id],start,size:20});
+    const box=$('shist');if(start===1)box.innerHTML='';box.querySelector('.hmore')?.remove();
+    let lastMonth=box.dataset.m||'';
+    for(const p of records){const o=indexProgram(p,{handle:s.handle,name:s.name,chamber:s.chamber});if(!o)continue;const [mm,dd,yy]=o.ds.split('-');const dt=new Date(+yy,+mm-1,+dd);
+      const mo=dt.toLocaleDateString([],{month:'long',year:'numeric'});if(mo!==lastMonth){lastMonth=mo;box.insertAdjacentHTML('beforeend',`<h4 class="pday">${esc(mo)}</h4>`)}
+      box.insertAdjacentHTML('beforeend',`<div class="crow ${esc(s.chamber)}"><button class="pick" data-past="${esc(o.prog)}"><b>${esc(dt.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))}${o.label?' ('+esc(o.label)+')':''}</b><span>Replay transcript</span></button><span></span></div>`)}
+    box.dataset.m=lastMonth;
+    const next=start+records.length;
+    if(!records.length&&start===1)box.innerHTML='<p class="hint">No hearings on record for this committee.</p>';
+    else if(next<=total)box.insertAdjacentHTML('beforeend',`<button class="ghost hmore" data-hmore="${s.id}" data-next="${next}" style="width:100%">Show older hearings (${total-next+1} more)</button>`);
+  }catch(e){$('shist').innerHTML='<p class="hint">Could not load hearings: '+esc(e.message)+'</p>'}
 }
 /* tap or click outside any pop-up to close it */
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
@@ -1028,15 +1134,135 @@ $('cCom').onclick=openCommittees;
 $('cfH').onclick=()=>{cfg.comSide='House';store.set('cfg',cfg);openCommittees()};$('cfS').onclick=()=>{cfg.comSide='Senate';store.set('cfg',cfg);openCommittees()};$('cclose').onclick=()=>$('cdlg').close();
 $('clist').addEventListener('click',e=>{
   const pin=e.target.closest('[data-pin]');
-  if(pin){const hd=pin.dataset.pin,pins=new Set(cfg.pins||[]);const s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd)||(pastCache&&pastCache.list||[]).find(x=>x.handle===hd);cfg.pinNames=Object.assign(cfg.pinNames||{},s?{[hd]:s.name}:{});pins.has(hd)?pins.delete(hd):pins.add(hd);cfg.pins=[...pins];store.set('cfg',cfg);openCommittees();return}
+  if(pin){const hd=pin.dataset.pin,pins=new Set(cfg.pins||[]);const s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd)||[...progIndex.values()].find(x=>x.handle===hd)||(seriesCache||[]).find(x=>x.handle===hd);cfg.pinNames=Object.assign(cfg.pinNames||{},s?{[hd]:s.name}:{});pins.has(hd)?pins.delete(hd):pins.add(hd);cfg.pins=[...pins];store.set('cfg',cfg);openCommittees();return}
+  const sr=e.target.closest('[data-series]');if(sr){openSeries(sr.dataset.series);return}
+  const hm=e.target.closest('[data-hmore]');if(hm){hm.disabled=true;hm.textContent='Loading…';openSeries(hm.dataset.hmore,+hm.dataset.next);return}
   const pp=e.target.closest('[data-past]');
-  if(pp){const s=(pastCache&&pastCache.list||[]).find(x=>x.prog===pp.dataset.past);if(!s)return;
+  if(pp){const s=progIndex.get(pp.dataset.past);if(!s)return;
     $('cdlg').close();setChamber('committee',{handle:s.handle,name:s.name,chamber:s.chamber,src:''});
     $('replayTxt').textContent='Loading the '+s.ds+' hearing…';$('replayBar').hidden=false;
     replayProgram(s.prog,s.ds,t=>{$('replayTxt').textContent=t;$('replayBar').hidden=false});return}
   const pk=e.target.closest('[data-h]');if(!pk)return;
   const hd=pk.dataset.h,s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd&&(!pk.dataset.s||x.start===pk.dataset.s))||{handle:hd,name:(cfg.pinNames||{})[hd]||hd,chamber:hd.startsWith('ohio-house-')?'House':'Senate'};
   $('cdlg').close();setChamber('committee',{handle:s.handle,name:s.name,chamber:s.chamber,src:s.src||''});
+});
+
+/* ---------- search across hearings ---------- */
+const BILLWORDS={h:'house',s:'senate'};
+function termPatterns(t){
+  // returns token sequences that count as a match for this term
+  const n=t.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();if(!n)return [];
+  const m=n.match(/^(?:(sub|substitute)\s+)?(?:(h|s)\s*(b|jr|j r|cr|c r|r)|(house|senate)\s+(bill|joint resolution|concurrent resolution|resolution))\s*(?:no |number )?(\d{1,4})$/);
+  if(m){const ch=m[4]||BILLWORDS[m[2]];const kind=(m[5]||{b:'bill',jr:'joint resolution','j r':'joint resolution',cr:'concurrent resolution','c r':'concurrent resolution',r:'resolution'}[m[3]]);const num=m[6];
+    const ab=ch[0]+({bill:'b','joint resolution':'jr','concurrent resolution':'cr',resolution:'r'}[kind]);
+    return [[ch,...kind.split(' '),num],[ch,...kind.split(' '),'number',num],[ab,num],[...ab.split(''),num],[ab+num]];}
+  return [n.split(' ')];
+}
+function termRegexes(terms){
+  const seqs=terms.flatMap(termPatterns);
+  return {norm:new RegExp(seqs.map(s=>'\\b'+s.map(reEsc).join(' ')+'\\b').join('|'),'g'),
+          orig:new RegExp(seqs.map(s=>'\\b'+s.map(reEsc).join('[\\W_]*')+'\\b').join('|'),'gi')};
+}
+const capCache=new Map();
+async function captionsFor(id){
+  if(capCache.has(id))return capCache.get(id);
+  const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+id);
+  const R=(c.records||[]).slice().sort((a,b)=>a.startTime-b.startTime);
+  if(capCache.size>80)capCache.delete(capCache.keys().next().value);
+  capCache.set(id,R);return R;
+}
+function findHits(R,rx){
+  let norm='';const at=[];
+  R.forEach((r,i)=>{at.push(norm.length);norm+=String(r.text||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '});
+  const cueOf=pos=>{let lo=0,hi=at.length-1;while(lo<hi){const mid=(lo+hi+1)>>1;if(at[mid]<=pos)lo=mid;else hi=mid-1}return lo};
+  const hits=[];rx.norm.lastIndex=0;let m;
+  while((m=rx.norm.exec(norm))){const i=cueOf(m.index);const t=R[i].startTime;if(!hits.length||t-hits[hits.length-1].t>60)hits.push({i,t});if(m[0].length===0)rx.norm.lastIndex++}
+  return hits;
+}
+function excerptHTML(R,i,rx){
+  const txt=R.slice(Math.max(0,i-3),i+5).map(r=>r.text).join(' ').replace(/\s+/g,' ');
+  rx.orig.lastIndex=0;let out='',last=0,m;
+  while((m=rx.orig.exec(txt))){out+=esc(txt.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length;if(!m[0].length)rx.orig.lastIndex++}
+  return '…'+out+esc(txt.slice(last))+'…';
+}
+let srch=null;
+async function initSearch(){
+  if(!$('sfrom').value){const t=new Date(),f=new Date(Date.now()-30*864e5);$('sto').value=ymd(t);$('sfrom').value=ymd(f)}
+  if(!$('swhere').dataset.set){$('swhere').dataset.set=1;$('swhere').value=cfg.chamber==='senate'||(isCom()&&cfg.cmeta.chamber==='Senate')?'sc':'hc';fillComSelect()}
+}
+async function fillComSelect(){
+  const w=$('swhere').value,sel=$('scom');
+  const side=w==='hc'?'House':w==='sc'?'Senate':null;
+  sel.disabled=!side;sel.innerHTML='<option value="">All</option>';
+  if(!side)return;
+  try{(await loadSeries()).filter(s=>s.chamber===side).forEach(s=>sel.insertAdjacentHTML('beforeend',`<option value="${s.id}">${esc(shortCom(s.name))}</option>`))}catch(e){}
+}
+$('swhere').onchange=fillComSelect;
+async function searchSeries(){
+  const w=$('swhere').value,one=$('scom').value;
+  if(one)return [+one];
+  const all=await loadSeries();
+  if(w==='hc')return all.filter(s=>s.chamber==='House').map(s=>s.id);
+  if(w==='sc')return all.filter(s=>s.chamber==='Senate').map(s=>s.id);
+  if(w==='hf')return [FLOOR_SERIES.House];
+  if(w==='sf')return [FLOOR_SERIES.Senate];
+  return [...all.map(s=>s.id),FLOOR_SERIES.House,FLOOR_SERIES.Senate];
+}
+$('sfm').onsubmit=async e=>{
+  e.preventDefault();
+  const terms=$('sterm').value.split(',').map(s=>s.trim()).filter(Boolean);
+  if(!terms.length){$('sprog').textContent='Type something to search for.';return}
+  if(!cfg.relay){$('sprog').textContent='Needs the relay address in Settings.';return}
+  srch={id:Date.now(),terms,rx:termRegexes(terms),from:$('sfrom').value,to:$('sto').value,series:null,next:1,total:0,checked:0,found:0,nocap:0,failed:0};
+  $('shits').innerHTML='';$('smore').hidden=true;$('sprog').textContent='Finding hearings…';
+  try{srch.series=await searchSeries()}catch(err){$('sprog').textContent='Could not load the committee list: '+err.message;return}
+  runSearch();
+};
+$('smore').onclick=()=>{$('smore').hidden=true;runSearch()};
+async function runSearch(){
+  const S=srch,BATCH=30;let progs=[];
+  try{
+    while(progs.length<BATCH){const {records,total}=await listPrograms({series:S.series,from:S.from,to:S.to,start:S.next,size:25});
+      if(S!==srch)return;S.total=total;if(!records.length)break;S.next+=records.length;
+      for(const p of records)if(!progs.some(x=>x.id===p.id))progs.push(p);
+      if(S.next>total)break}
+  }catch(err){$('sprog').textContent='Could not list hearings: '+err.message;return}
+  if(!progs.length&&!S.checked){$('sprog').textContent='No hearings in that date range.';return}
+  const say=()=>{$('sprog').textContent=`Checked ${S.checked} of ${S.total} recordings · ${S.found} with matches`+(S.nocap?` · ${S.nocap} without captions`:'')+(S.failed?` · ${S.failed} could not load`:'')};
+  say();
+  let k=0;
+  const worker=async()=>{while(k<progs.length){const p=progs[k++];if(S!==srch)return;
+    try{const R=await captionsFor(p.id);if(S!==srch)return;
+      if(!R.length)S.nocap++;
+      else{const hits=findHits(R,S.rx);if(hits.length){S.found++;showHits(p,R,hits,S)}}}
+    catch(err){S.failed++}
+    S.checked++;say()}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  if(S!==srch)return;
+  $('smore').hidden=!(S.next<=S.total);
+  if(!$('smore').hidden)$('smore').textContent=`Search ${Math.min(BATCH,S.total-S.next+1)} more recordings (${S.total-S.next+1} left)`;
+  if(S.next>S.total&&!S.found)$('shits').innerHTML='<p class="empty">No matches in those hearings.</p>';
+}
+function showHits(p,R,hits,S){
+  const o=indexProgram(p)||{prog:p.fullNameHandle,ds:'',label:'',name:p.fullName,chamber:'House'};
+  const ser=p.series||{};const floor=ser.id===25||ser.id===26;
+  const title=floor?(ser.id===26?'House':'Senate')+' floor session':shortCom(o.name)+' Committee ('+o.chamber+')';
+  const [mm,dd,yy]=(o.ds||'').split('-');const when=o.ds?new Date(+yy,+mm-1,+dd).toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'}):'';
+  const vurl=p.videoUrl720p||p.videoUrl480p||p.videoUrl360p||p.audioUrl;
+  const card=document.createElement('div');card.className='hit';card.dataset.d=(yy||'0')+String(mm).padStart(2,'0')+String(dd).padStart(2,'0');
+  card.innerHTML=`<div class="ht">${esc(title)}${o.label?' · '+esc(o.label):''}</div><div class="hd">${esc(when)} · ${hits.length} mention${hits.length>1?'s':''}</div>`+
+    hits.slice(0,5).map(x=>`<div class="hx">${excerptHTML(R,x.i,S.rx)}</div><div class="hb">${vurl?`<button class="ghost" data-vid="${esc(OC+vurl)}" data-off="${x.t}" data-title="${esc(p.fullName||title)}">▶ Watch at ${esc(hms(x.t))}</button>`:''}<button class="ghost" data-open="${esc(o.prog)}" data-floor="${floor?(ser.id===26?'house':'senate'):''}">Open transcript</button></div>`).join('')+
+    (hits.length>5?`<p class="hint">${hits.length-5} more mention${hits.length-5>1?'s':''} in this recording. Open the transcript to see them all.</p>`:'');
+  const box=$('shits');const after=[...box.children].find(c=>c.dataset.d<card.dataset.d);box.insertBefore(card,after||null);
+}
+$('shits').addEventListener('click',async e=>{
+  const v=e.target.closest('[data-vid]');if(v){playVideo(v.dataset.vid,+v.dataset.off,v.dataset.title);return}
+  const op=e.target.closest('[data-open]');if(!op)return;
+  const o=progIndex.get(op.dataset.open);if(!o)return;
+  if(op.dataset.floor)setChamber(op.dataset.floor);else setChamber('committee',{handle:o.handle,name:o.name,chamber:o.chamber,src:''});
+  $('replayTxt').textContent='Loading…';$('replayBar').hidden=false;
+  const ok=await replayProgram(o.prog,o.ds,t=>{$('replayTxt').textContent=t},{tab:'feed'});
+  if(ok&&srch){$('q').value=srch.terms[0];draw()}
 });
 applyChamber();
 draw(true);updateNow();tab('dash');
