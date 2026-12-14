@@ -110,6 +110,10 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 @media(max-width:560px){.roll{grid-template-columns:minmax(0,1fr)}.vc summary{grid-template-columns:52px 1fr auto}.banner .bb{font-size:22px}}
 .foot{margin-top:18px}
 #moreVotes{width:100%;margin-top:2px}
+.nowsec{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:10px 14px;margin:14px 0 4px;background:var(--paper)}
+.nowsec .nk{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
+.nowsec .nt{font-size:19px;font-weight:800;line-height:1.25;margin-top:2px}
+.nowsec .nd{font-size:14px;color:var(--mute);margin-top:3px}
 .dfeed{max-height:55vh;min-height:140px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:0 14px;overscroll-behavior:contain}
 .dfeed .e{grid-template-columns:56px minmax(0,1fr)}
 .dfeed .empty{padding:24px 0}
@@ -162,6 +166,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
   <div id="sqsum" hidden></div>
   <div id="votes"><p class="empty">Votes will appear here as they happen.</p></div>
   <button class="ghost" id="moreVotes" hidden></button>
+  <div id="nowsec" class="nowsec" hidden><div class="nk">Now</div><div class="nt" id="nst"></div><div class="nd" id="nsd"></div></div>
   <div class="dhead"><h2>Live transcript</h2><button class="ghost" id="toFeed">Full transcript</button></div>
   <div id="dfeed" class="dfeed" aria-live="polite"><p class="empty">The transcript will scroll here once listening starts.</p></div>
   <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Members' names fill in once the legislature posts the official roll call, marked <b>Official</b>. Unofficial; check the Journal before relying on it.</p>
@@ -761,9 +766,64 @@ function renderDFeed(){
   box.innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${esc(fmt(e.at))}</div><div class="x">${e.sys?esc(e.text):render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
   if(stick||!renderDFeed.done){box.scrollTop=box.scrollHeight;renderDFeed.done=true}
 }
+/* what part of the order of business they're on, and who has the floor */
+const STAGES=[
+ [/(invocation|opening prayer|let us pray|pledge of allegiance)/,'Opening prayer and pledge',1],
+ [/(establish a quorum|quorum (is )?present|a quorum being present)/,'Roll call for a quorum',1],
+ [/(approval of the journal|journal (is|be) approved|reading of the journal)/,'Approval of the Journal',1],
+ [/(approval of the minutes|minutes (are|be) approved)/,'Approval of the minutes',1],
+ [/reports? of (the )?conference committees?/,'Conference committee reports',1],
+ [/reports? of (the )?(standing|select|standing and select) committees?/,'Reports of committees',1],
+ [/(introduction (and first consideration )?of bills|bills? for first consideration|first consideration of bills)/,'Introduction of bills (first consideration)',1],
+ [/(bills? for second consideration|second consideration of bills)/,'Bills for second consideration',1],
+ [/(bills? for third consideration|third consideration of bills|for third consideration|third consideration)/,'Bills for third consideration',1],
+ [/(advise and consent|governor'?s appointments?|executive appointments?)/,"Governor's appointments",1],
+ [/(concur in the (house|senate) amendments|concurrence in (the )?(house|senate) amendments|motions? to concur)/,'Concurrence in amendments',1],
+ [/messages? from the (governor|house|senate|speaker|president)/,m=>'Messages from the '+m[1].replace(/^./,c=>c.toUpperCase()),1],
+ [/(offering of resolutions|motions and resolutions|resolutions for adoption)/,'Motions and resolutions',1],
+ [/sponsor testimony/,'Sponsor testimony',1],
+ [/proponent testimony|(first|next) proponent/,'Proponent testimony',1],
+ [/opponent testimony|(first|next) opponent/,'Opponent testimony',1],
+ [/interested[- ]party testimony|(first|next) interested party/,'Interested-party testimony',1],
+ [/miscellaneous business/,'Miscellaneous business',0],
+ [/^\W*(announcements|remarks)\b|time for (announcements|remarks)|any (announcements|remarks)/,'Announcements and remarks',0],
+ [/(stand(s)? in recess|we are in recess|recess (subject to|until))/,'In recess',0],
+ [/(stands? adjourned|meeting is adjourned|we are adjourned|session is adjourned)/,'Adjourned',0]];
+function stageOf(list){
+  let st=null,who=null;
+  const last=new Set((roster||[]).map(r=>r.name.split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?,?$/i.test(w)).pop().replace(/,$/,'').toLowerCase()));
+  for(const {s,at} of sentences(list)){
+    const L=s.toLowerCase(),n=s.split(/\s+/).length;
+    for(const [re,label,strong] of STAGES){const m=L.match(re);if(m&&n<=(strong?45:16)){st={label:typeof label==='function'?label(m):label,at};who=null;break}}
+    const w=s.match(/\b(?:recognizes?|recognize|recognized|floor to|thank you,?|turn to|chair calls(?: on)?)\s+(?:the\s+)?(senator|representative|rep\.|chairman|chairwoman|chair|vice chair|ranking member|leader|president|speaker)\s+([A-Za-z][A-Za-z'’-]+)/i);
+    if(w){const nm=w[2].toLowerCase();if(!last.size||last.has(nm))who={t:w[1].replace(/^rep\.$/i,'Representative'),n:w[2].charAt(0).toUpperCase()+w[2].slice(1).toLowerCase(),at}}
+  }
+  return {st,who};
+}
+function renderNow(cur,voting){
+  const box=$('nowsec');
+  if(!(running||replay)||(replay&&replay.markers)||!entries.some(e=>!e.sys)){box.hidden=true;return}
+  const {st,who}=stageOf(entries);
+  const real=cur&&cur.status==='taken up'&&(cur.ctx||cur.mentions>=2)&&!/^x\d+$/.test(cur.code);
+  let title=st?st.label:(isCom()?'Committee hearing':CH().name+' session');
+  if(voting&&(replay||Date.now()-voting.at<15*60000))title="Roll call vote";
+  else if(st&&/Adjourned|recess/i.test(st.label)){}
+  else if(real&&!st)title=isCom()?'Hearing':'Bill under consideration';
+  const bits=[];
+  if(real&&!(st&&/Adjourned|recess/i.test(st.label))){
+    let b=niceBill(cur.code);
+    const ag=isCom()&&day.data&&day.data.agenda;
+    if(ag&&ag.includes(cur.code))b+=' · agenda item '+(ag.indexOf(cur.code)+1)+' of '+ag.length;
+    bits.push(b);
+  }
+  if(who&&(!st||who.at>=st.at))bits.push('Speaking: '+(/^(senator|representative)$/i.test(who.t)?who.t.charAt(0).toUpperCase()+who.t.slice(1).toLowerCase():who.t.toLowerCase().replace(/^./,c=>c.toUpperCase()))+' '+who.n);
+  if(st)bits.push('since '+fmt(st.at));
+  $('nst').textContent=title;$('nsd').textContent=bits.join(' · ');box.hidden=false;
+}
 function renderDash(){
   renderDFeed();
   const {cur,bills,voting}=analyze(entries);
+  renderNow(cur,voting);
   const B=$('banner'),bk=$('bk'),bb=$('bb'),bs=$('bs');
   const lastAt=entries.length?entries[entries.length-1].at:0;
   const real=b=>b&&(b.ctx||b.mentions>=2);
