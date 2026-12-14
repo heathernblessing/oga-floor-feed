@@ -131,7 +131,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 @media(max-width:560px){.roll{grid-template-columns:minmax(0,1fr)}.vc summary{grid-template-columns:52px 1fr auto}.banner .bb{font-size:22px}}
 .foot{margin-top:18px}
 #moreVotes{width:100%;margin-top:2px}
-.nowsec{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:10px 14px;margin:14px 0 4px;background:var(--paper)}
+.nowsec{border:1px solid var(--line);border-left:5px solid var(--red);border-radius:12px;padding:10px 14px;margin:14px 0 10px;background:var(--paper)}
 .nowsec .nk{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 .nowsec .nt{font-size:19px;font-weight:800;line-height:1.25;margin-top:2px}
 .nowsec .nd{font-size:14px;color:var(--mute);margin-top:3px}
@@ -182,13 +182,13 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 </nav>
 <div id="replayBar" hidden><span id="replayTxt"></span> <button class="ghost" id="replayExit">Exit replay</button></div>
 <section id="dash">
+  <div id="nowsec" class="nowsec" hidden><div class="nk">Now</div><div class="nt" id="nst"></div><div class="nd" id="nsd"></div></div>
   <div id="banner" class="banner idle"><div class="bk" id="bk">Not in session</div><div class="bb" id="bb">Tap Start when the chamber convenes.</div><div class="bs" id="bs"></div></div>
   <div class="dhead"><h2>Votes</h2><button class="ghost" id="rep2">Report</button></div>
   <input id="sq" type="search" placeholder="Look up a member by name" aria-label="Look up a member" autocomplete="off">
   <div id="sqsum" hidden></div>
   <div id="votes"><p class="empty">Votes will appear here as they happen.</p></div>
   <button class="ghost" id="moreVotes" hidden></button>
-  <div id="nowsec" class="nowsec" hidden><div class="nk">Now</div><div class="nt" id="nst"></div><div class="nd" id="nsd"></div></div>
   <div class="dhead"><h2>Live transcript</h2><button class="ghost" id="toFeed">Full transcript</button></div>
   <div id="dfeed" class="dfeed" aria-live="polite"><p class="empty">The transcript will scroll here once listening starts.</p></div>
   <p class="hint foot">Results and counts come from the floor audio as the vote is announced. Members' names fill in once the legislature posts the official roll call, marked <b>Official</b>.</p>
