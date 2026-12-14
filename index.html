@@ -71,6 +71,10 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 .crow .pick{text-align:left;background:none;color:var(--ink);padding:10px 12px;min-height:52px}
 .crow .pick b{display:block;font-size:15px}.crow .pick span{font-size:13px;color:var(--mute);font-weight:400}
 .crow .pin{background:none;color:var(--mute);font-size:20px;padding:0 14px}.crow .pin[aria-pressed=true]{color:#d4a017}
+.cseg{display:flex;gap:0;margin:4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cseg button{flex:1;border-radius:0;background:var(--bg);color:var(--mute);min-height:44px;font-weight:800}
+.cseg button[aria-pressed=true].h{background:#123f73;color:#fff}.cseg button[aria-pressed=true].s{background:#7a0019;color:#fff}
+.crow.House{border-left:5px solid #123f73}.crow.Senate{border-left:5px solid #7a0019}
 .live{display:inline-block;background:#c8102e;color:#fff;border-radius:6px;font-size:11px;font-weight:800;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .hrow{display:flex;align-items:center;gap:12px;margin-top:8px}
 .hrow #status{margin-top:0;flex:1}
@@ -218,6 +222,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 <dialog id="cdlg">
   <div class="dlg">
     <h2>Committee hearings</h2>
+    <div class="cseg" role="group" aria-label="Chamber"><button class="h" id="cfH" aria-pressed="true">House</button><button class="s" id="cfS" aria-pressed="false">Senate</button></div>
     <div id="clist"><p class="hint">Loading the Ohio Channel schedule…</p></div>
     <div class="row"><button class="ghost" id="cclose">Close</button></div>
   </div>
@@ -966,24 +971,32 @@ async function loadSchedule(){
 const parseStart=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]):null};
 function whenLabel(s){const d=parseStart(s);if(!d)return '';const t=new Date();const same=d.toDateString()===t.toDateString();return (same?'Today':d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 async function openCommittees(){
-  $('cdlg').showModal();$('clist').innerHTML='<p class="hint">Loading the Ohio Channel schedule…</p>';
-  const list=await loadSchedule();const pins=new Set(cfg.pins||[]);
-  const row=s=>`<div class="crow"><button class="pick" data-h="${esc(s.handle)}" data-s="${esc(s.start||'')}"><b>${s.state==='LIVE'?'<span class="live">LIVE</span>':''}${esc(shortCom(s.name))}</b><span>${esc(s.chamber)} · ${esc(whenLabel(s.start))}</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`;
+  if(!$('cdlg').open)$('cdlg').showModal();$('clist').innerHTML='<p class="hint">Loading the Ohio Channel schedule…</p>';
+  const all=await loadSchedule();const pins=new Set(cfg.pins||[]);
+  const side=cfg.comSide||(isCom()&&cfg.cmeta.chamber)||'House';
+  const n=c=>new Set(all.filter(s=>s.chamber===c).map(s=>s.handle)).size;
+  $('cfH').textContent='House'+(all.length?' ('+n('House')+')':'');$('cfS').textContent='Senate'+(all.length?' ('+n('Senate')+')':'');
+  $('cfH').setAttribute('aria-pressed',side==='House');$('cfS').setAttribute('aria-pressed',side==='Senate');
+  const list=all.filter(s=>s.chamber===side);
+  const row=s=>`<div class="crow ${esc(s.chamber)}"><button class="pick" data-h="${esc(s.handle)}" data-s="${esc(s.start||'')}"><b>${s.state==='LIVE'?'<span class="live">LIVE</span>':''}${esc(shortCom(s.name))}</b><span>${esc(whenLabel(s.start))}</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="${pins.has(s.handle)}" aria-label="Pin ${esc(shortCom(s.name))}">★</button></div>`;
   const now=new Date(),todayStr=now.toDateString();
   const next=new Map();for(const s of list){if(!next.has(s.handle))next.set(s.handle,s)}
   const live=list.filter(s=>s.state==='LIVE');
   const today=list.filter(s=>s.state!=='LIVE'&&parseStart(s.start)&&parseStart(s.start).toDateString()===todayStr);
   const later=[...next.values()].filter(s=>s.state!=='LIVE'&&!(parseStart(s.start)&&parseStart(s.start).toDateString()===todayStr));
-  const mine=[...pins].map(hd=>next.get(hd)||{handle:hd,name:(cfg.pinNames||{})[hd]||hd,chamber:hd.startsWith('ohio-house-')?'House':'Senate',start:''});
+  const mine=[...pins].map(hd=>next.get(hd)||{handle:hd,name:(cfg.pinNames||{})[hd]||hd,chamber:hd.startsWith('ohio-house-')?'House':'Senate',start:''}).filter(s=>s.chamber===side);
   let html='';
-  if(mine.length)html+='<h3>My committees</h3>'+mine.map(s=>s.start?row(s):`<div class="crow"><button class="pick" data-h="${esc(s.handle)}"><b>${esc(shortCom(s.name))}</b><span>${esc(s.chamber)} · no hearing scheduled</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="true">★</button></div>`).join('');
+  if(mine.length)html+='<h3>My committees</h3>'+mine.map(s=>s.start?row(s):`<div class="crow ${esc(s.chamber)}"><button class="pick" data-h="${esc(s.handle)}"><b>${esc(shortCom(s.name))}</b><span>No hearing scheduled</span></button><button class="pin" data-pin="${esc(s.handle)}" aria-pressed="true">★</button></div>`).join('');
   if(live.length)html+='<h3>Live now</h3>'+live.map(row).join('');
   if(today.length)html+='<h3>Later today</h3>'+today.map(row).join('');
   if(later.length)html+='<h3>Coming up</h3>'+later.map(row).join('');
-  if(!list.length)html+='<p class="hint">No committee hearings are on the Ohio Channel schedule right now.</p>';
+  if(!list.length)html+='<p class="hint">No '+side+' committee hearings are on the Ohio Channel schedule right now.</p>';
   $('clist').innerHTML=html+'<p class="hint">Tap ★ to pin a committee to the top.</p>';
 }
-$('cCom').onclick=openCommittees;$('cclose').onclick=()=>$('cdlg').close();
+/* tap or click outside any pop-up to close it */
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
+$('cCom').onclick=openCommittees;
+$('cfH').onclick=()=>{cfg.comSide='House';store.set('cfg',cfg);openCommittees()};$('cfS').onclick=()=>{cfg.comSide='Senate';store.set('cfg',cfg);openCommittees()};$('cclose').onclick=()=>$('cdlg').close();
 $('clist').addEventListener('click',e=>{
   const pin=e.target.closest('[data-pin]');
   if(pin){const hd=pin.dataset.pin,pins=new Set(cfg.pins||[]);const s=(schedCache&&schedCache.list||[]).find(x=>x.handle===hd);cfg.pinNames=Object.assign(cfg.pinNames||{},s?{[hd]:s.name}:{});pins.has(hd)?pins.delete(hd):pins.add(hd);cfg.pins=[...pins];store.set('cfg',cfg);openCommittees();return}
