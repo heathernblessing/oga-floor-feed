@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OGA Floor Feed">
 <meta name="application-name" content="OGA Floor Feed">
-<meta name="theme-color" content="#7a0019">
+<meta name="theme-color" content="#1d5e3a">
 <title>Ohio General Assembly Floor Feed</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
@@ -16,7 +16,7 @@
    PICTURE: the live transcript itself, top of the screen
    COLOUR and TYPE: Statehouse carpet red bar, paper white, ink; Public Sans UI, Source Serif transcript
    LAYOUT: sticky red status bar, search row, feed, settings drawer */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121214);--paper:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#17171a,#ecebe6);--mute:light-dark(#66656b,#a2a1a8);--line:light-dark(#e6e3dc,#2c2c33);--red:#7a0019;--hit:light-dark(#ffe9a8,#5a4500);--link:light-dark(#0b4f8a,#8cc4ff)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#121214);--paper:light-dark(#ffffff,#1b1b1f);--ink:light-dark(#17171a,#ecebe6);--mute:light-dark(#66656b,#a2a1a8);--line:light-dark(#e6e3dc,#2c2c33);--red:#1d5e3a;--hit:light-dark(#ffe9a8,#5a4500);--link:light-dark(#0b4f8a,#8cc4ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -25,7 +25,7 @@
 .gbox h2{margin:0 0 6px;font-size:21px;line-height:1.2}
 .gbox label{font-weight:600;font-size:14px}
 html.locked body{overflow:hidden}
-:root.house{--red:#123f73}
+:root.house{--red:#8a1020}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
 header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 10px}
 .top{display:flex;align-items:center;gap:10px}
@@ -74,8 +74,9 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 .crow .pin{background:none;color:var(--mute);font-size:20px;padding:0 14px}.crow .pin[aria-pressed=true]{color:#d4a017}
 .cseg{display:flex;gap:0;margin:4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .cseg button{flex:1;border-radius:0;background:var(--bg);color:var(--mute);min-height:44px;font-weight:800}
-.cseg button[aria-pressed=true].h{background:#123f73;color:#fff}.cseg button[aria-pressed=true].s{background:#7a0019;color:#fff}
-.crow.House{border-left:5px solid #123f73}.crow.Senate{border-left:5px solid #7a0019}
+.cseg button[aria-pressed=true].h{background:#8a1020;color:#fff}.cseg button[aria-pressed=true].s{background:#1d5e3a;color:#fff}
+.crow.House{border-left:5px solid #8a1020}.crow.Senate{border-left:5px solid #1d5e3a}
+.spk{font-weight:800}
 .tplay{background:none;border:0;padding:0;min-height:0;color:var(--ink);opacity:.8;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;text-decoration:underline;cursor:pointer;white-space:nowrap}
 #vdlg video{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}
 .cback{background:none;color:var(--ink);padding:6px 0;min-height:0;font-weight:800}
@@ -493,6 +494,18 @@ function updateNow(){
 }
 const fmt=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 function nearBottom(){return innerHeight+scrollY>=document.body.scrollHeight-160}
+/* ---------- who is speaking: Ohio Channel speaker markers ---------- */
+function flatMarkers(mk){const flat=[];const walk=a=>{for(const x of a||[]){flat.push(x);walk(x.children)}};walk(mk&&mk.records||mk);return flat}
+function spkLabel(pp){if(!pp)return null;const last=(pp.lastName||'').trim()||String(pp.displayName||'').split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?$/i.test(w)).pop()||'';
+  const t=pp.isCurrentSenateMember?'Sen. ':pp.isCurrentHouseMember?'Rep. ':'';return {short:t?t+last:(pp.displayName||last),full:(t?(t==='Sen. '?'Senator ':'Representative '):'')+(pp.displayName||last)}}
+function speakerSegs(flat){
+  const segs=[];
+  for(const x of flat.filter(x=>x.person&&typeof x.time==='number').sort((a,b)=>a.time-b.time)){const l=spkLabel(x.person);if(!l)continue;
+    if(segs.length&&segs[segs.length-1].short===l.short)continue;segs.push(Object.assign({t:x.time,id:x.id},l))}
+  return segs;
+}
+function segAt(segs,sec){let s=null;for(const x of segs){if(x.t<=sec+0.5)s=x;else break}return s}
+const spkHTML=(e,prev,force)=>e.spk&&(force||!prev||prev.spk!==e.spk)?`<b class="spk" title="${esc(e.spkFull||e.spk)}">${esc(e.spk)}:</b> `:'';
 const hms=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s/60)%60,x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
 function tcell(e){
   if(replay&&replay.video&&!e.sys){const off=(e.at-replay.base)/1000;return `<button class="tplay" data-off="${off}" title="Watch from here">▶ ${esc(hms(off))}</button>`}
@@ -511,12 +524,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('.tplay');if(!b||
 function draw(stick){
   const q=$('q').value.trim();
   const list=q?entries.filter(e=>e.text.toLowerCase().includes(q.toLowerCase())):entries;
-  $('feed').innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):render(e.text,q)}</div></div>`).join(''):`<p class="empty">${q?'No matches.':'Tap Start when the '+CH().name+' is in session. New text appears every 15 seconds or so.'}</p>`;
+  $('feed').innerHTML=list.length?list.map((e,i)=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):spkHTML(e,list[i-1],!!q||i===0)+render(e.text,q)}</div></div>`).join(''):`<p class="empty">${q?'No matches.':'Tap Start when the '+CH().name+' is in session. New text appears every 15 seconds or so.'}</p>`;
   if(stick&&!q)scrollTo(0,document.body.scrollHeight);
 }
 function add(text,at,sys){
   const stick=nearBottom();
-  entries.push({text,at:at||Date.now(),sys:!!sys});
+  const en={text,at:at||Date.now(),sys:!!sys};
+  if(!sys&&!replay&&liveSpk&&liveSpk.base&&liveSpk.segs.length){const s=segAt(liveSpk.segs,(en.at-5000-liveSpk.base)/1000);if(s){en.spk=s.short;en.spkFull=s.full}}
+  entries.push(en);
   if(!replay)store.set(logKey(),entries);
   draw(stick);
   if(!sys){updateNow();renderDash()}
@@ -735,8 +750,44 @@ async function start(){
   try{const v=await openStream();add(engine()==='captions'?'Started listening (Ohio Channel live captions)':'Started listening with Deepgram'+(v.audio?' (audio only)':''),Date.now(),true)}
   catch(e){streamState=e.message==='offline'?'offline':'trouble';status(e.message==='offline'?CH().name+' stream is off the air right now. Waiting for it…':'Could not reach the stream: '+e.message)}
   poll(stopFlag);
+  liveSpk=null;clearInterval(spkTimer);const my=stopFlag;
+  setTimeout(()=>pollSpeakers(my),15000);spkTimer=setInterval(()=>pollSpeakers(my),60000);
+}
+let liveSpk=null,spkTimer=null;
+function parseBase(v){
+  if(v==null||v==='')return null;
+  if(typeof v==='number')return v>1e12?v:v*1000;
+  const d=parseStart(v);return d?d.getTime():(Date.parse(v)||null);
+}
+async function pollSpeakers(my){
+  if(my!==stopFlag||!running||!cfg.relay)return;
+  try{
+    if(!liveSpk||!liveSpk.pid){
+      const j=await relayJSON('/oc/streaming/streams/todays-scheduled-streams');
+      const s=(Array.isArray(j)?j:j.records||[]).filter(s=>s.channel&&s.channel.handle===CH().channel&&s.program&&s.program.id).sort((a,b)=>(b.effectiveState==='LIVE')-(a.effectiveState==='LIVE'))[0];
+      if(!s)return;
+      liveSpk={pid:s.program.id,sched:parseStart(s.startTime),segs:[],seen:new Set(),base:null,baseFrom:''};
+    }
+    const L=liveSpk;
+    if(!L.base||L.baseFrom!=='program'){try{const pr=await relayJSON('/oc/programming/programs/'+L.pid);const b=parseBase(pr.markersBaseTime);if(b){L.base=b;L.baseFrom='program'}}catch{}}
+    const flat=flatMarkers(await relayJSON('/oc/programming/markers/findByProgramId?programId='+L.pid));
+    const persons=flat.filter(x=>x.person&&typeof x.time==='number');
+    const fresh=persons.filter(x=>!L.seen.has(x.id));
+    // a marker that appeared since the last check was entered within the last minute: use it to place marker times on the clock
+    if(!L.base&&L.seen.size&&fresh.length){const x=fresh.reduce((a,b)=>a.time>b.time?a:b);L.base=Date.now()-30000-x.time*1000;L.baseFrom='observed'}
+    persons.forEach(x=>L.seen.add(x.id));
+    if(!L.base&&L.sched){L.base=L.sched.getTime();L.baseFrom='schedule'}
+    L.segs=speakerSegs(flat);
+    console.log('[speakers]',{program:L.pid,markers:flat.length,speakers:persons.length,base:L.base&&new Date(L.base).toLocaleTimeString(),from:L.baseFrom});
+    if(!L.segs.length||!L.base)return;
+    let changed=false;
+    for(const e of entries){if(e.sys||e.at<L.base)continue;const s=segAt(L.segs,(e.at-5000-L.base)/1000);
+      if(s&&e.spk!==s.short){e.spk=s.short;e.spkFull=s.full;changed=true}}
+    if(changed){store.set(logKey(),entries);draw(nearBottom());renderDash()}
+  }catch(e){console.log('[speakers] check failed',e.message)}
 }
 function stop(){
+  clearInterval(spkTimer);spkTimer=null;
   if(capDec)capFlush(true);
   running=false;stopFlag++;clearTimeout(pollTimer);
   $('go').textContent='Start';$('go').classList.remove('stop');$('dot').classList.remove('on');
@@ -747,7 +798,7 @@ function openSettings(){$('eng').value=cfg.engine||'captions';$('relay').value=c
 $('gear').onclick=openSettings;
 $('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg=Object.assign(cfg,{engine:$('eng').value,key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim(),relay:$('relay').value.trim().replace(/\/$/,'')});store.set('cfg',cfg);draw(false);renderDash()});
 $('q').addEventListener('input',()=>draw(false));
-const plain=()=>entries.map(e=>fmt(e.at)+'  '+(e.sys?'['+e.text+']':e.text)).join('\n\n');
+const plain=()=>entries.map((e,i)=>fmt(e.at)+'  '+(e.sys?'['+e.text+']':(e.spk&&(!i||entries[i-1].spk!==e.spk)?e.spk+': ':'')+e.text)).join('\n\n');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('copy').textContent='Copied'}catch{$('copy').textContent='Blocked'}setTimeout(()=>$('copy').textContent='Copy',1500)};
 $('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([CH().title+', unofficial transcript, '+today()+'\n\n'+plain()],{type:'text/plain'}));a.download='ohio-'+cfg.chamber+'-'+today()+'.txt';a.click()};
 $('live').onclick=()=>{scrollTo(0,document.body.scrollHeight);$('live').style.display='none'};
@@ -828,7 +879,7 @@ function renderDFeed(){
   const box=$('dfeed');
   const stick=box.scrollTop+box.clientHeight>=box.scrollHeight-60;
   const list=entries.slice(-80);
-  box.innerHTML=list.length?list.map(e=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
+  box.innerHTML=list.length?list.map((e,i)=>`<div class="e${e.sys?' sys':''}"><div class="t">${tcell(e)}</div><div class="x">${e.sys?esc(e.text):spkHTML(e,list[i-1],i===0)+render(e.text,'')}</div></div>`).join(''):'<p class="empty">The transcript will scroll here once listening starts.</p>';
   if(stick||!renderDFeed.done){box.scrollTop=box.scrollHeight;renderDFeed.done=true}
 }
 /* what part of the order of business they're on, and who has the floor */
@@ -891,7 +942,9 @@ function renderNow(cur,voting){
     if(ag&&ag.includes(cur.code))b+=' · agenda item '+(ag.indexOf(cur.code)+1)+' of '+ag.length;
     bits.push(b);
   }
-  if(who&&(!st||who.at>=st.at))bits.push('Speaking: '+(/^(senator|representative)$/i.test(who.t)?who.t.charAt(0).toUpperCase()+who.t.slice(1).toLowerCase():who.t.toLowerCase().replace(/^./,c=>c.toUpperCase()))+' '+who.n);
+  const ms=[...entries].reverse().find(e=>!e.sys);
+  if(ms&&ms.spk)bits.push('Speaking: '+(ms.spkFull||ms.spk));
+  else if(who&&(!st||who.at>=st.at))bits.push('Speaking: '+(/^(senator|representative)$/i.test(who.t)?who.t.charAt(0).toUpperCase()+who.t.slice(1).toLowerCase():who.t.toLowerCase().replace(/^./,c=>c.toUpperCase()))+' '+who.n);
   if(st)bits.push('since '+fmt(st.at));
   $('nst').textContent=title;$('nsd').textContent=bits.join(' · ');box.hidden=false;
 }
@@ -996,7 +1049,13 @@ async function replayProgram(handle,ds,say,opts){
       updateNow();tab('dash');return true;
     }
     replay=Object.assign({d,label:ds},extra);entries=[];
-    const R=c.records.slice().sort((a,b)=>a.startTime-b.startTime);for(let i=0;i<R.length;i+=6)entries.push({text:R.slice(i,i+6).map(r=>r.text).join(' '),at:d.getTime()+Math.round(R[i].startTime*1000),sys:false});
+    const R=c.records.slice().sort((a,b)=>a.startTime-b.startTime);
+    let segs=[];try{segs=speakerSegs(flatMarkers(await relayJSON('/oc/programming/markers/findByProgramId?programId='+p.id)))}catch{}
+    replay.speakers=segs.length;
+    let grp=[],gs=null;
+    const flush=()=>{if(!grp.length)return;entries.push(Object.assign({text:grp.map(r=>r.text).join(' '),at:d.getTime()+Math.round(grp[0].startTime*1000),sys:false},gs?{spk:gs.short,spkFull:gs.full}:{}));grp=[]};
+    for(const r of R){const s=segAt(segs,r.startTime);if(grp.length&&(grp.length>=6||s!==gs))flush();if(!grp.length)gs=s;grp.push(r)}
+    flush();
     renderDFeed.done=false;
     const part=(handle.match(/-part-(\d+)$/)||[])[1];
     $('replayTxt').textContent='Replaying the '+ds+' '+(isCom()?shortCom(CH().name)+' hearing'+(part?' (part '+part+')':''):'session')+' (times approximate)';$('replayBar').hidden=false;
@@ -1011,7 +1070,7 @@ $('rcopy').onclick=async()=>{const txt=CH().title+' session report, '+today()+' 
 function applyChamber(){
   const c=CH(),house=c.color==='house';
   document.documentElement.classList.toggle('house',house);
-  try{document.querySelector('meta[name=theme-color]').setAttribute('content',house?'#123f73':'#7a0019')}catch{}
+  try{document.querySelector('meta[name=theme-color]').setAttribute('content',house?'#8a1020':'#1d5e3a')}catch{}
   try{const u=new URL(location.href);u.searchParams.delete('chamber');u.searchParams.delete('committee');if(isCom())u.searchParams.set('committee',cfg.cmeta.handle);else u.searchParams.set('chamber',cfg.chamber);history.replaceState(null,'',u)}catch{}
   $('ttl').textContent=isCom()?c.name:c.name+' floor';document.title='Ohio General Assembly Floor Feed · '+(isCom()?c.short:c.name);
   $('cSen').setAttribute('aria-pressed',cfg.chamber==='senate');$('cHou').setAttribute('aria-pressed',cfg.chamber==='house');$('cCom').setAttribute('aria-pressed',!!isCom());
