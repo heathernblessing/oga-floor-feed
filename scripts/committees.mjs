@@ -54,10 +54,12 @@ function parseVotes(html) {
 function parseMembers(html) {
   const L = lines(html), out = [];
   for (let i = 1; i < L.length; i++) {
-    const m = L[i].match(/^District\s+(\d{1,2})\s*\|?\s*([A-Z])$/);
+    const m = L[i].match(/^District\s+(\d{1,2})(?:\s*\|?\s*([A-Z]))?$/);
     if (!m) continue;
-    const role = (L[i + 1] || '').match(/^(Chair|Vice Chair|Ranking Member)$/);
-    out.push({ name: L[i - 1], district: +m[1], party: m[2], role: role ? role[1] : null });
+    let party = m[2] || null, j = i + 1;
+    if (!party && /^[A-Z]$/.test(L[j] || '')) { party = L[j]; j++; }   // House pages put the party on its own line
+    const role = (L[j] || '').match(/^(Chair|Vice Chair|Ranking Member)$/);
+    out.push({ name: L[i - 1], district: +m[1], party, role: role ? role[1] : null });
   }
   return out;
 }
@@ -144,6 +146,7 @@ for (const h of hearings) {
   if (!inWindow) { out.committees[h.handle] = c; continue; }
   for (const bill of agenda) {
     if (c.votes[bill]?.length) continue;
+    await new Promise(r => setTimeout(r, 700));
     try {
       const votes = parseVotes(await get(`${LEG}/legislation/${GA}/${bill}/votes`))
         .filter(v => v.date === date && v.chamber === c.chamber && /favorable|unfavorable|committee|report|recommend/i.test(v.result));
