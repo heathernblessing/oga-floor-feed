@@ -1,0 +1,243 @@
+{
+ "date": "12-8-2026",
+ "ga": "136",
+ "updated": "2026-12-14T16:37:07.391Z",
+ "committees": {
+  "ohio-house-judiciary-committee": {
+   "handle": "ohio-house-judiciary-committee",
+   "name": "Ohio House Judiciary Committee",
+   "chamber": "House",
+   "programIds": [
+    213170
+   ],
+   "starts": [],
+   "slug": "judiciary",
+   "meetings": [
+    {
+     "time": "9:15 AM",
+     "agenda": [
+      "hb211",
+      "sb55",
+      "hb571",
+      "hb194",
+      "hb659",
+      "hb837",
+      "hb914",
+      "hb370",
+      "hjr4",
+      "hb728",
+      "sb422",
+      "sb146",
+      "sb421"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-education-committee": {
+   "handle": "ohio-house-education-committee",
+   "name": "Ohio House Education Committee",
+   "chamber": "House",
+   "programIds": [
+    213168,
+    213204
+   ],
+   "starts": [],
+   "slug": "education",
+   "meetings": [
+    {
+     "time": "9:00 AM",
+     "agenda": [
+      "sb290",
+      "sb311",
+      "hb369",
+      "hb684",
+      "hb623",
+      "hb1012",
+      "sb113"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-transportation-committee": {
+   "handle": "ohio-house-transportation-committee",
+   "name": "Ohio House Transportation Committee",
+   "chamber": "House",
+   "programIds": [
+    213191
+   ],
+   "starts": [],
+   "slug": "transportation",
+   "meetings": [
+    {
+     "time": "10:30 AM",
+     "agenda": [
+      "sb281",
+      "hb753",
+      "sb419",
+      "sb119",
+      "hb864",
+      "sb85"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-general-government-committee": {
+   "handle": "ohio-house-general-government-committee",
+   "name": "Ohio House General Government Committee",
+   "chamber": "House",
+   "programIds": [
+    213172
+   ],
+   "starts": [],
+   "slug": "general-government",
+   "meetings": [
+    {
+     "time": "10:30 AM",
+     "agenda": [
+      "hcr45",
+      "hb752",
+      "hb362",
+      "hb400",
+      "hb470",
+      "hb743",
+      "hb761",
+      "hr211",
+      "hb871",
+      "hb1000"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-insurance-committee": {
+   "handle": "ohio-house-insurance-committee",
+   "name": "Ohio House Insurance Committee",
+   "chamber": "House",
+   "programIds": [
+    213169
+   ],
+   "starts": [],
+   "slug": "insurance",
+   "meetings": [
+    {
+     "time": "9:15 AM",
+     "agenda": [
+      "hb192",
+      "sb160",
+      "hb891",
+      "hb904"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-technology-and-innovation-committee": {
+   "handle": "ohio-house-technology-and-innovation-committee",
+   "name": "Ohio House Technology and Innovation Committee",
+   "chamber": "House",
+   "programIds": [
+    213148
+   ],
+   "starts": [],
+   "slug": "technology-and-innovation",
+   "meetings": [
+    {
+     "time": "9:30 AM",
+     "agenda": [
+      "hcr31",
+      "hb524",
+      "hb480",
+      "hb392"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-health-committee": {
+   "handle": "ohio-house-health-committee",
+   "name": "Ohio House Health Committee",
+   "chamber": "House",
+   "programIds": [
+    213175
+   ],
+   "starts": [],
+   "slug": "health",
+   "meetings": [
+    {
+     "time": "10:00 AM",
+     "agenda": [
+      "sb149",
+      "sb230",
+      "sb249",
+      "hcr50",
+      "hb1038",
+      "hb300",
+      "hb521",
+      "hb783",
+      "hb835",
+      "hb841",
+      "hb856"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-children-and-human-services-committee": {
+   "handle": "ohio-house-children-and-human-services-committee",
+   "name": "Ohio House Children and Human Services Committee",
+   "chamber": "House",
+   "programIds": [
+    213171
+   ],
+   "starts": [],
+   "slug": "children-and-human-services",
+   "meetings": [
+    {
+     "time": "9:30 AM",
+     "agenda": [
+      "hb1043",
+      "hb537",
+      "hb781",
+      "hb782",
+      "hb885"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  },
+  "ohio-house-ways-and-means-committee": {
+   "handle": "ohio-house-ways-and-means-committee",
+   "name": "Ohio House Ways And Means Committee",
+   "chamber": "House",
+   "programIds": [
+    213173
+   ],
+   "starts": [],
+   "slug": "ways-and-means",
+   "meetings": [
+    {
+     "time": "10:30 AM",
+     "agenda": [
+      "hb642",
+      "hb1001",
+      "hb1022",
+      "hb1026"
+     ]
+    }
+   ],
+   "members": [],
+   "votes": {}
+  }
+ }
+}
