@@ -1,10 +1,10 @@
 name: Roll calls
-# Saves official Ohio Senate and House floor roll calls to data/ for the Floor Feed page.
+# Saves official Ohio Senate and House floor and committee roll calls to data/ for the Floor Feed page.
 on:
   schedule:
-    # Every 5 minutes during likely session hours, Tue-Thu (times are UTC)
-    - cron: '*/5 17-23 * * 2-4'
-    - cron: '*/5 0-3 * * 3-5'
+    # Every 5 minutes on weekdays from 8 AM to 11 PM Ohio time (times are UTC)
+    - cron: '*/5 13-23 * * 1-5'
+    - cron: '*/5 0-3 * * 2-6'
   workflow_dispatch:
     inputs:
       date:
@@ -26,17 +26,18 @@ jobs:
           node-version: 20
       - name: Add the certificate the legislature's site leaves out
         run: |
-          host=www.legislature.ohio.gov
-          echo | openssl s_client -connect $host:443 -servername $host 2>/dev/null | openssl x509 > leaf.pem
           : > extra.pem
-          cert=leaf.pem
-          for i in 1 2 3; do
-            url=$(openssl x509 -in $cert -noout -text | grep -A1 'CA Issuers' | grep -o 'http[^ ]*' | head -1)
-            [ -z "$url" ] && break
-            curl -fsSL "$url" -o next.der || break
-            openssl x509 -inform DER -in next.der -out next$i.pem 2>/dev/null || openssl x509 -in next.der -out next$i.pem || break
-            cat next$i.pem >> extra.pem
-            cert=next$i.pem
+          for host in www.legislature.ohio.gov ohiohouse.gov ohiosenate.gov; do
+            echo | openssl s_client -connect $host:443 -servername $host 2>/dev/null | openssl x509 > leaf.pem || continue
+            cert=leaf.pem
+            for i in 1 2 3; do
+              url=$(openssl x509 -in $cert -noout -text | grep -A1 'CA Issuers' | grep -o 'http[^ ]*' | head -1)
+              [ -z "$url" ] && break
+              curl -fsSL "$url" -o next.der || break
+              openssl x509 -inform DER -in next.der -out next.pem 2>/dev/null || openssl x509 -in next.der -out next.pem || break
+              cat next.pem >> extra.pem
+              cert=next.pem
+            done
           done
           echo "Added $(grep -c 'BEGIN CERT' extra.pem) certificate(s)"
           echo "NODE_EXTRA_CA_CERTS=$PWD/extra.pem" >> "$GITHUB_ENV"
@@ -52,6 +53,11 @@ jobs:
           SESSION_DATE: ${{ github.event.inputs.date }}
           CHAMBER: house
         run: node scripts/rollcalls.mjs
+      - name: Collect committee hearings
+        continue-on-error: true
+        env:
+          SESSION_DATE: ${{ github.event.inputs.date }}
+        run: node scripts/committees.mjs
       - name: Save changes
         run: |
           git config user.name "senate-feed-bot"
