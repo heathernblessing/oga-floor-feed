@@ -40,7 +40,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 #go{background:#fff;color:var(--red)}#go.stop{background:#00000033;color:#fff;border:1px solid #ffffff88}
 .icon{background:#00000026;color:#fff;padding:0 12px}
 .bar{display:flex;gap:8px;padding:10px max(4vw,14px);background:var(--bg);position:sticky;top:var(--hh,84px);z-index:4;border-bottom:1px solid var(--line)}
-input,textarea{font:16px "Public Sans",system-ui,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+input,textarea,select{font:16px "Public Sans",system-ui,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
 .ghost{background:var(--paper);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
 #feed{max-width:760px;margin:0 auto;padding:8px max(4vw,14px) 120px}
 .e{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -173,9 +173,12 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 <dialog id="dlg">
   <form class="dlg" method="dialog" id="sform">
     <h2>Settings</h2>
+    <label>Live text from
+      <select id="eng"><option value="captions">Ohio Channel captions (free, no key)</option><option value="deepgram">Deepgram transcription (needs a key)</option></select>
+      <span class="hint">Captions come from the stream itself. Uses about 100 MB of data per hour of session.</span></label>
     <label>Deepgram API key
       <input id="k" type="password" autocomplete="off" spellcheck="false">
-      <span class="hint" id="khint">Optional. Without a key, the app reads the Ohio Channel's captions. With one, it transcribes the audio itself. Stays on this device. Get one free at deepgram.com (Console → API Keys).</span></label>
+      <span class="hint" id="khint">Only needed if you pick Deepgram above. Stays on this device. Get one free at deepgram.com (Console → API Keys).</span></label>
     <label>Alert me when I hear
       <textarea id="w" rows="2" placeholder="Senate Bill 1, House Bill 96, ethics"></textarea>
       <span class="hint">Comma separated. Matches are highlighted and pop a banner.</span></label>
@@ -303,6 +306,7 @@ function sentences(list){
     if(!buf)at=e.at;buf+=(buf?' ':'')+e.text.replace(/(\d)%/g,'$1, Representative');
     const parts=buf.split(/(?<=[.?!])\s+/);
     buf=/[.?!]["')]?$/.test(parts[parts.length-1])?'':parts.pop();
+    while(buf.length>260){const cut=buf.lastIndexOf(' ',220);if(cut<60)break;parts.push(buf.slice(0,cut));buf=buf.slice(cut+1)}
     for(const s of parts)out.push({s,at});
     at=e.at;
   }
@@ -442,12 +446,14 @@ async function resolveMaster(){
   try{const r=await fetch('https://ohiochannel.org/api/public/streaming/channels/handle/'+CH().channel,{cache:'no-store'});if(r.ok){const j=await r.json();if(j.sourceUrl)return j.sourceUrl}}catch{}
   return CH().src;
 }
+const engine=()=>cfg.key&&cfg.engine==='deepgram'?'deepgram':'captions';
 function pickVariant(master,base){
-  const L=master.split(/\r?\n/);let best=null;
+  const L=master.split(/\r?\n/);let best=null;const wantVideo=engine()==='captions';
   for(let i=0;i<L.length;i++){
     if(!L[i].startsWith('#EXT-X-STREAM-INF'))continue;
     const url=new URL(L[i+1].trim(),base).href,bw=+(L[i].match(/BANDWIDTH=(\d+)/)||[0,1e12])[1];
     const audio=/audio_only/i.test(L[i])||(/CODECS="mp4a[^"]*"$/.test(L[i].trim())||/CODECS="mp4a[^",]*"/.test(L[i]));
+    if(wantVideo&&audio)continue; // captions ride in the video track
     const score=audio?-1:bw;
     if(!best||score<best.score)best={url,score,audio};
   }
@@ -482,15 +488,41 @@ async function poll(my){
     if(lastSeq<0)fresh=fresh.slice(-2);
     if(fresh.length){lastSeq=fresh[fresh.length-1].seq;queue.push(...fresh)}
     pump(my);
-    streamState='live';status(busy?'Transcribing…':'Listening · next update in a few seconds');
+    streamState='live';status(engine()==='captions'?'Reading the Ohio Channel\'s live captions':(busy?'Transcribing…':'Listening · next update in a few seconds'));
   }catch(e){
     streamState=e.message==='offline'?'offline':'trouble';status(e.message==='offline'?'Stream is off the air. Checking again…':'Connection hiccup, retrying…');
     try{await openStream()}catch{}
   }
   if(my===stopFlag)pollTimer=setTimeout(()=>poll(my),3000);
 }
+/* ---- live captions: stitch the rolling caption window into running text ---- */
+let capDec=null,capTail=[],capPending=[],capFlushAt=0;
+const CONTRACT=/\b(don|can|won|isn|aren|wasn|weren|doesn|didn|hasn|haven|hadn|couldn|wouldn|shouldn|it|that|there|what|he|she|let|we|they|you|i|who|here|where)\s(t|s|re|ll|ve|d|m)\b/gi;
+function capReset(){capTail=[];capPending=[];capFlushAt=Date.now();capDec=makeCaptionDecoder(capMerge)}
+function capMerge(text){
+  const w=text.split(/\s+/).filter(Boolean);if(!w.length)return;
+  const lw=w.map(x=>x.toLowerCase()),tl=capTail.map(x=>x.toLowerCase());
+  let k=0;for(let n=Math.min(lw.length,tl.length);n>0;n--){let ok=true;for(let j=0;j<n;j++){if(tl[tl.length-n+j]!==lw[j]){ok=false;break}}if(ok){k=n;break}}
+  if(!k&&(' '+tl.join(' ')+' ').includes(' '+lw.join(' ')+' '))return;
+  const add2=w.slice(k);capTail=capTail.concat(add2).slice(-80);capPending=capPending.concat(add2);
+}
+function capFlush(force){
+  if(!capPending.length)return;
+  if(!force&&capPending.length<30&&Date.now()-capFlushAt<12000)return;
+  const t=capPending.join(' ').replace(CONTRACT,"$1'$2");capPending=[];capFlushAt=Date.now();
+  add(t.charAt(0).toUpperCase()+t.slice(1),Date.now());
+}
 async function pump(my){
   if(busy||my!==stopFlag)return;
+  if(engine()==='captions'){
+    if(!queue.length){capFlush(false);return}
+    busy=true;const batch=queue.splice(0,queue.length);
+    for(const s of batch){
+      if(my!==stopFlag)break;
+      try{const r=await fetch(s.url);if(!r.ok)throw new Error('segment '+r.status);capDec(tsCaptionPairs(new Uint8Array(await r.arrayBuffer())))}catch(e){}
+    }
+    busy=false;if(my===stopFlag)capFlush(false);return;
+  }
   const total=queue.reduce((a,s)=>a+s.dur,0);
   if(total<CHUNK_SECS)return;
   busy=true;
@@ -507,6 +539,66 @@ async function pump(my){
   busy=false;
   if(my===stopFlag)pump(my);
 }
+/* ---- Closed captions (CEA-608) carried inside the video stream ---- */
+// Pull caption byte pairs out of an MPEG-TS segment, in display (PTS) order.
+function tsCaptionPairs(b){
+  let pmt=-1,vpid=-1;const frames=[];let cur=null;
+  const flush=()=>{if(cur&&cur.parts.length){const d=concatU8(cur.parts);const pairs=[];for(let k=0;k<d.length-10;k++){if(d[k]===0x47&&d[k+1]===0x41&&d[k+2]===0x39&&d[k+3]===0x34&&d[k+4]===0x03){const cnt=d[k+5]&0x1f;let p=k+7;for(let j=0;j<cnt&&p+2<d.length;j++,p+=3){const hdr=d[p];if((hdr&4)&&(hdr&3)===0)pairs.push([d[p+1]&0x7f,d[p+2]&0x7f])}k=p-1}}if(pairs.length)frames.push({pts:cur.pts,pairs})}cur=null};
+  for(let i=0;i+188<=b.length;i+=188){
+    if(b[i]!==0x47){const n=b.indexOf(0x47,i+1);if(n<0)break;i=n-188;continue}
+    const pusi=b[i+1]&0x40,pid=((b[i+1]&0x1f)<<8)|b[i+2],afc=(b[i+3]>>4)&3;
+    if(!(afc&1))continue;let p=i+4;if(afc&2)p+=1+b[p];if(p>=i+188)continue;
+    if(pid===0&&pmt<0){if(pusi)p+=1+b[p];pmt=((b[p+10]&0x1f)<<8)|b[p+11];continue}
+    if(pid===pmt&&vpid<0){if(pusi)p+=1+b[p];const secLen=((b[p+1]&0x0f)<<8)|b[p+2],end=p+3+secLen-4;let q=p+12+(((b[p+10]&0x0f)<<8)|b[p+11]);
+      while(q<end){const st=b[q],ep=((b[q+1]&0x1f)<<8)|b[q+2],il=((b[q+3]&0x0f)<<8)|b[q+4];if(st===0x1b||st===0x24){vpid=ep;break}q+=5+il}continue}
+    if(pid===vpid){
+      if(pusi&&b[p]===0&&b[p+1]===0&&b[p+2]===1){flush();let pts=0;if(b[p+7]&0x80){const x=p+9;pts=((b[x]&0x0e)*536870912)+(b[x+1]*4194304)+((b[x+2]&0xfe)*16384)+(b[x+3]*128)+(b[x+4]>>1)}cur={pts,parts:[]};p+=9+b[p+8]}
+      if(cur&&p<i+188)cur.parts.push(b.subarray(p,i+188));
+    }
+  }
+  flush();
+  frames.sort((a,b2)=>a.pts-b2.pts);
+  return frames.flatMap(f=>f.pairs);
+}
+function concatU8(arrs){let n=0;for(const a of arrs)n+=a.length;const o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o}
+// Minimal CEA-608 channel 1 decoder: roll-up, pop-on and paint-on captions → finished lines.
+function makeCaptionDecoder(onLine){
+  let mode='roll',line='',popRows=[],popLine='',last=null,lastOut='';
+  const out=s=>{s=s.replace(/\s+/g,' ').trim();if(s&&s!==lastOut){lastOut=s;onLine(s)}};
+  const put=ch=>{if(mode==='pop')popLine+=ch;else line+=ch};
+  const nl=()=>{if(mode==='pop'){if(popLine.trim())popRows.push(popLine);popLine=''}else{if(line.trim()&&mode!=='roll')out(line);if(mode!=='roll')line='';else line+=' '}};
+  return pairs=>{
+    for(const [c1,c2] of pairs){
+      if(c1===0&&c2===0)continue;
+      if(c1>=0x10&&c1<=0x1f){
+        const key=c1+','+c2;if(key===last){last=null;continue}last=key;
+        if(c1>=0x18)continue; // channel 2: ignore
+        if((c1===0x14||c1===0x15)&&c2>=0x20&&c2<=0x2f){
+          switch(c2){
+            case 0x20:mode='pop';break;                         // resume caption loading
+            case 0x25:case 0x26:case 0x27:if(mode!=='roll'){mode='roll';line=''}break; // roll-up
+            case 0x29:mode='paint';break;                       // resume direct captioning
+            case 0x21:if(mode==='pop')popLine=popLine.slice(0,-1);else line=line.slice(0,-1);break; // backspace
+            case 0x2d:if(mode==='roll'){out(line);line=''}else nl();break; // carriage return
+            case 0x2f:if(popLine.trim())popRows.push(popLine);if(popRows.length)out(popRows.join(' '));popRows=[];popLine='';break; // end of caption
+            case 0x2e:popRows=[];popLine='';break;              // erase non-displayed
+            case 0x2c:if(mode==='paint'&&line.trim()){out(line);line=''}break; // erase displayed
+          }
+          continue;
+        }
+        if(c1===0x11&&c2>=0x30&&c2<=0x3f){put(c2===0x37?'♪':' ');continue} // special characters
+        if((c1===0x12||c1===0x13)&&c2>=0x20&&c2<=0x3f){if(mode==='pop')popLine=popLine.slice(0,-1);else line=line.slice(0,-1);put(' ');continue} // extended chars
+        if(c1===0x17&&c2>=0x21&&c2<=0x23)continue;               // tab offsets
+        if(c2>=0x40&&c2<=0x7f){nl();continue}                     // row/indent (PAC)
+        continue;
+      }
+      last=null;
+      if(c1>=0x20)put(String.fromCharCode(c1));
+      if(c2>=0x20)put(String.fromCharCode(c2));
+    }
+  };
+}
+
 const concat=arrs=>{const n=arrs.reduce((a,b)=>a+b.length,0),o=new Uint8Array(n);let p=0;for(const a of arrs){o.set(a,p);p+=a.length}return o};
 
 /* ---- MPEG-TS -> ADTS AAC ---- */
@@ -540,57 +632,27 @@ async function transcribe(aac){
 }
 
 /* ---- controls ---- */
-/* ---- caption mode: read the Ohio Channel's own captions (no key needed) ---- */
-let capProg=null,capLast=-1,capSince=0;
-const ocDate=()=>{const d=new Date();return (d.getMonth()+1)+'-'+d.getDate()+'-'+d.getFullYear()};
-async function capPoll(my){
-  if(my!==stopFlag)return;
-  try{
-    if(!capProg){
-      try{capProg=await relayJSON('/oc/programming/programs/handle/'+CH().prog+ocDate()+'?t='+Date.now())}catch{capProg=null}
-      if(!capProg){streamState='offline';status('No '+CH().name+' session posted for today yet. Checking every 30 seconds…')}
-      else{capSince=Date.now();add('Found today\'s session on the Ohio Channel. Waiting for captions…',Date.now(),true)}
-    }
-    if(capProg){
-      const c=await relayJSON('/oc/programming/captions/findByProgramId?programId='+capProg.id+'&t='+Date.now());
-      const recs=(c.records||[]).filter(r=>r.id>capLast).sort((a,b)=>a.id-b.id);
-      if(recs.length){
-        capLast=recs[recs.length-1].id;streamState='live';
-        const chunk=8;for(let i=0;i<recs.length;i+=chunk)add(recs.slice(i,i+chunk).map(r=>r.text).join(' '),Date.now());
-        status('Reading the Ohio Channel\'s live captions');
-      }else if(streamState!=='live'){
-        streamState='offline';
-        status(Date.now()-capSince>5*60000?'No captions are coming through yet. A Deepgram key in Settings lets the app transcribe the audio instead.':'Session found. Waiting for captions…');
-      }
-    }
-  }catch(e){streamState='trouble';status('Connection hiccup, retrying…')}
-  if(my===stopFlag)pollTimer=setTimeout(()=>capPoll(my),capProg?10000:30000);
-}
 async function start(){
   streamState='';
   if(replay)$('replayExit').onclick();
-  if(!cfg.key){
-    running=true;stopFlag++;capProg=null;capLast=-1;
-    $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
-    add('Started listening (Ohio Channel captions)',Date.now(),true);status('Looking for today\'s session…');
-    capPoll(stopFlag);return;
-  }
+  capReset();
   running=true;stopFlag++;lastSeq=-1;queue=[];busy=false;
   $('go').textContent='Stop';$('go').classList.add('stop');$('dot').classList.add('on');
   status('Finding the stream…');
-  try{const v=await openStream();add('Started listening'+(v.audio?' (audio only)':' (video stream, uses more data)'),Date.now(),true)}
+  try{const v=await openStream();add(engine()==='captions'?'Started listening (Ohio Channel live captions)':'Started listening with Deepgram'+(v.audio?' (audio only)':''),Date.now(),true)}
   catch(e){streamState=e.message==='offline'?'offline':'trouble';status(e.message==='offline'?CH().name+' stream is off the air right now. Waiting for it…':'Could not reach the stream: '+e.message)}
   poll(stopFlag);
 }
 function stop(){
+  if(capDec)capFlush(true);
   running=false;stopFlag++;clearTimeout(pollTimer);
   $('go').textContent='Start';$('go').classList.remove('stop');$('dot').classList.remove('on');
   status('Not listening');
 }
 $('go').onclick=()=>running?(add('Stopped listening',Date.now(),true),stop()):start();
-function openSettings(){$('relay').value=cfg.relay||'';$('k').value=cfg.key;$('w').value=cfg.watch;$('v').value=cfg.vocab;$('ga').value=cfg.ga;$('src').value=cfg.src;$('dlg').showModal()}
+function openSettings(){$('eng').value=cfg.engine||'captions';$('relay').value=cfg.relay||'';$('k').value=cfg.key;$('w').value=cfg.watch;$('v').value=cfg.vocab;$('ga').value=cfg.ga;$('src').value=cfg.src;$('dlg').showModal()}
 $('gear').onclick=openSettings;
-$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg=Object.assign(cfg,{key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim(),relay:$('relay').value.trim().replace(/\/$/,'')});store.set('cfg',cfg);draw(false);renderDash()});
+$('dlg').addEventListener('close',()=>{if($('dlg').returnValue!=='ok')return;cfg=Object.assign(cfg,{engine:$('eng').value,key:$('k').value.trim(),watch:$('w').value,vocab:$('v').value,ga:$('ga').value.trim()||'136',src:$('src').value.trim(),relay:$('relay').value.trim().replace(/\/$/,'')});store.set('cfg',cfg);draw(false);renderDash()});
 $('q').addEventListener('input',()=>draw(false));
 const plain=()=>entries.map(e=>fmt(e.at)+'  '+(e.sys?'['+e.text+']':e.text)).join('\n\n');
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('copy').textContent='Copied'}catch{$('copy').textContent='Blocked'}setTimeout(()=>$('copy').textContent='Copy',1500)};
