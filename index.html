@@ -767,51 +767,61 @@ function renderDFeed(){
   if(stick||!renderDFeed.done){box.scrollTop=box.scrollHeight;renderDFeed.done=true}
 }
 /* what part of the order of business they're on, and who has the floor */
-const STAGES=[
- [/(invocation|opening prayer|let us pray|pledge of allegiance)/,'Opening prayer and pledge',1],
- [/(establish a quorum|quorum (is )?present|a quorum being present)/,'Roll call for a quorum',1],
- [/(approval of the journal|journal (is|be) approved|reading of the journal)/,'Approval of the Journal',1],
- [/(approval of the minutes|minutes (are|be) approved)/,'Approval of the minutes',1],
- [/reports? of (the )?conference committees?/,'Conference committee reports',1],
- [/reports? of (the )?(standing|select|standing and select) committees?/,'Reports of committees',1],
- [/(introduction (and first consideration )?of bills|bills? for first consideration|first consideration of bills)/,'Introduction of bills (first consideration)',1],
- [/(bills? for second consideration|second consideration of bills)/,'Bills for second consideration',1],
- [/(bills? for third consideration|third consideration of bills|for third consideration|third consideration)/,'Bills for third consideration',1],
- [/(advise and consent|governor'?s appointments?|executive appointments?)/,"Governor's appointments",1],
- [/(concur in the (house|senate) amendments|concurrence in (the )?(house|senate) amendments|motions? to concur)/,'Concurrence in amendments',1],
- [/messages? from the (governor|house|senate|speaker|president)/,m=>'Messages from the '+m[1].replace(/^./,c=>c.toUpperCase()),1],
- [/(offering of resolutions|motions and resolutions|resolutions for adoption)/,'Motions and resolutions',1],
- [/sponsor testimony/,'Sponsor testimony',1],
- [/proponent testimony|(first|next) proponent/,'Proponent testimony',1],
- [/opponent testimony|(first|next) opponent/,'Opponent testimony',1],
- [/interested[- ]party testimony|(first|next) interested party/,'Interested-party testimony',1],
- [/miscellaneous business/,'Miscellaneous business',0],
- [/^\W*(announcements|remarks)\b|time for (announcements|remarks)|any (announcements|remarks)/,'Announcements and remarks',0],
- [/(stand(s)? in recess|we are in recess|recess (subject to|until))/,'In recess',0],
- [/(stands? adjourned|meeting is adjourned|we are adjourned|session is adjourned)/,'Adjourned',0]];
+const ORD={first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10};
+const STAGES=[ // [pattern, label, strong (allows longer sentences), where: f=floor only, c=committee only, ''=both]
+ [/(invocation|opening prayer|let us pray|pledge of allegiance|open with prayer|rise for the prayer)/,'Opening prayer and pledge',1,'f'],
+ [/(establish a quorum|quorum (is )?present|a quorum being present)/,'Roll call for a quorum',1,''],
+ [/(approval of the journal|journal (is|be|will be) (approved|agreed)|reading of the journal|read the journal|journal of the previous)/,'Approval of the Journal',1,'f'],
+ [/(review the minutes|approval of the minutes|minutes (are|be) approved|objections? to the minutes)/,'Approval of the minutes',1,'c'],
+ [/reports? of (the )?conference committees?/,'Conference committee reports',1,'f'],
+ [/(reports? of (the )?committee on reference|reference and bills for second)/,'Reference and second consideration',1,'f'],
+ [/reports? of (the )?(standing|select|standing (and|in) select) committees?/,'Reports of committees',1,'f'],
+ [/(introduction (and first consideration )?of bills|bills? for first consideration|first consideration of bills)/,'Introduction of bills (first consideration)',1,'f'],
+ [/(bills? for second consideration|second consideration of bills)/,'Bills for second consideration',1,'f'],
+ [/(bills? for third consideration|third consideration of bills|for third consideration|bill,? third consideration)/,'Bills for third consideration',1,'f'],
+ [/(advise and consent|governor'?s appointments?|executive appointments?)/,"Governor's appointments",1,'f'],
+ [/(concur in the (house|senate) amendments|concurrence in (the )?(house|senate) amendments|motions? to concur)/,'Concurrence in amendments',1,'f'],
+ [/messages? from the (governor|house|senate|speaker|president)/,m=>'Messages from the '+m[1].replace(/^./,c=>c.toUpperCase()),1,'f'],
+ [/(offering of resolutions|motions and resolutions|resolutions for adoption)/,'Motions and resolutions',1,'f'],
+ [/(?:for its|its) (first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d{1,2}(?:st|nd|rd|th)) (and final )?hearing/,m=>{const n=ORD[m[1]]||parseInt(m[1]);return (m[1].charAt(0).toUpperCase()+m[1].slice(1))+(m[2]?' and final':'')+' hearing'+(n===1?' · sponsor testimony':'')},1,'c'],
+ [/sponsor testimony/,'Sponsor testimony',1,'c'],
+ [/proponent testimony|(first|next|any( other)?) proponents?/,'Proponent testimony',1,'c'],
+ [/opponent testimony|(first|next|any( other)?) opponents?/,'Opponent testimony',1,'c'],
+ [/interested[- ]party testimony|(first|next|any( other)?) interested part(y|ies)/,'Interested-party testimony',1,'c'],
+ [/(concludes the .{0,25}hearing|that concludes)/,'Between agenda items',0,'c'],
+ [/miscellaneous business/,'Miscellaneous business',0,'f'],
+ [/^\W*(announcements|remarks)\b|time for (announcements|remarks)|any (announcements|remarks)/,'Announcements and remarks',0,''],
+ [/(stand(s)? in recess|we are in recess|recess (subject to|until))/,'In recess',0,''],
+ [/(stands? adjourned|meeting is adjourned|we are adjourned|session is adjourned|committee is adjourned)/,'Adjourned',0,'']];
 function stageOf(list){
-  let st=null,who=null;
+  let st=null,who=null,hear=null;const com=CH().kind==='committee';
   const last=new Set((roster||[]).map(r=>r.name.split(/\s+/).filter(w=>!/^(jr|sr|ii|iii|iv)\.?,?$/i.test(w)).pop().replace(/,$/,'').toLowerCase()));
   for(const {s,at} of sentences(list)){
     const L=s.toLowerCase(),n=s.split(/\s+/).length;
-    for(const [re,label,strong] of STAGES){const m=L.match(re);if(m&&n<=(strong?45:16)){st={label:typeof label==='function'?label(m):label,at};who=null;break}}
-    const w=s.match(/\b(?:recognizes?|recognize|recognized|floor to|thank you,?|turn to|chair calls(?: on)?)\s+(?:the\s+)?(senator|representative|rep\.|chairman|chairwoman|chair|vice chair|ranking member|leader|president|speaker)\s+([A-Za-z][A-Za-z'’-]+)/i);
+    for(const [re,label,strong,where] of STAGES){
+      if(where&&(where==='c')!==com)continue;
+      const m=L.match(re);if(!m||n>(strong?45:16))continue;
+      const lab=typeof label==='function'?label(m):label;
+      if(/prayer/.test(lab)&&st&&!/prayer/.test(st.label))break;   // a mid-session mention of the pledge isn't the opening
+      st={label:lab,at};who=null;if(/hearing/.test(lab)&&!/Between/.test(lab))hear=lab.replace(/ · .*/,'').toLowerCase();else if(/Between|Adjourned/.test(lab))hear=null;break;
+    }
+    const w=s.match(/\b(?:recognizes?|recognize|recognized|floor to|turn to|chair calls(?: on)?)\s+(?:the\s+)?(senator|representative|rep\.|chairman|chairwoman|chair|vice chair|ranking member|leader|president|speaker)\s+([A-Za-z][A-Za-z'’-]+)/i);
     if(w){const nm=w[2].toLowerCase();if(!last.size||last.has(nm))who={t:w[1].replace(/^rep\.$/i,'Representative'),n:w[2].charAt(0).toUpperCase()+w[2].slice(1).toLowerCase(),at}}
   }
-  return {st,who};
+  return {st,who,hear};
 }
 function renderNow(cur,voting){
   const box=$('nowsec');
   if(!(running||replay)||(replay&&replay.markers)||!entries.some(e=>!e.sys)){box.hidden=true;return}
-  const {st,who}=stageOf(entries);
+  const {st,who,hear}=stageOf(entries);
   const real=cur&&cur.status==='taken up'&&(cur.ctx||cur.mentions>=2)&&!/^x\d+$/.test(cur.code);
   let title=st?st.label:(isCom()?'Committee hearing':CH().name+' session');
   if(voting&&(replay||Date.now()-voting.at<15*60000))title="Roll call vote";
   else if(st&&/Adjourned|recess/i.test(st.label)){}
   else if(real&&!st)title=isCom()?'Hearing':'Bill under consideration';
   const bits=[];
-  if(real&&!(st&&/Adjourned|recess/i.test(st.label))){
-    let b=niceBill(cur.code);
+  if(real&&!(st&&/Adjourned|recess|Between/i.test(st.label))){
+    let b=niceBill(cur.code);if(hear&&!(st&&/hearing/.test(st.label)))b+=' · '+hear;
     const ag=isCom()&&day.data&&day.data.agenda;
     if(ag&&ag.includes(cur.code))b+=' · agenda item '+(ag.indexOf(cur.code)+1)+' of '+ag.length;
     bits.push(b);
