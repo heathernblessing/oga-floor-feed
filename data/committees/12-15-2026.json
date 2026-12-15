@@ -1,0 +1,1346 @@
+{
+ "date": "12-15-2026",
+ "ga": "136",
+ "updated": "2026-12-15T14:49:11.173Z",
+ "committees": {
+  "ohio-senate-energy-committee": {
+   "handle": "ohio-senate-energy-committee",
+   "name": "Ohio Senate Energy Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213332,
+    213341
+   ],
+   "starts": [
+    "2026-12-15 10:00:00",
+    "2026-12-15 18:15:00"
+   ],
+   "slug": "energy",
+   "meetings": [
+    {
+     "time": "6:15 PM",
+     "agenda": [
+      "hb646"
+     ]
+    },
+    {
+     "time": "10:00 AM",
+     "agenda": [
+      "hb646"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Brian M. Chavez",
+     "district": 30,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Al Landis",
+     "district": 31,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Kent Smith",
+     "district": 21,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Jerry C. Cirino",
+     "district": 18,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "William P. DeMora",
+     "district": 25,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "George F. Lang",
+     "district": 4,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Susan Manchester",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bill Reineke",
+     "district": 26,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Tim Schaffer",
+     "district": 20,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jane M. Timken",
+     "district": 29,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Casey Weinstein",
+     "district": 28,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Shane Wilkin",
+     "district": 17,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-financial-institutions-insurance-and-technology-committee": {
+   "handle": "ohio-senate-financial-institutions-insurance-and-technology-committee",
+   "name": "Ohio Senate Financial Institutions, Insurance and Technology Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213340
+   ],
+   "starts": [
+    "2026-12-15 15:30:00"
+   ],
+   "slug": "financial-institutions-insurance-and-technology",
+   "meetings": [
+    {
+     "time": "3:30 PM",
+     "agenda": [
+      "hb21",
+      "hb332",
+      "hb757",
+      "hb220"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Steve Wilson",
+     "district": 7,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "George F. Lang",
+     "district": 4,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Hearcel F. Craig",
+     "district": 15,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Louis W. Blessing, III",
+     "district": 8,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian M. Chavez",
+     "district": 30,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "William P. DeMora",
+     "district": 25,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Beth Liston",
+     "district": 16,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Thomas F. Patton",
+     "district": 24,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-general-government-committee": {
+   "handle": "ohio-house-general-government-committee",
+   "name": "Ohio House General Government Committee",
+   "chamber": "House",
+   "programIds": [
+    213268
+   ],
+   "starts": [
+    "2026-12-15 10:30:00"
+   ],
+   "slug": "general-government",
+   "meetings": [
+    {
+     "time": "10:30 AM",
+     "agenda": [
+      "sb320",
+      "sb225",
+      "sb111",
+      "sb331",
+      "hjr5"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Jeff LaRe",
+     "district": 73,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Caleb Stidham",
+     "district": 89,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Juanita O. Brent",
+     "district": 18,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Adam C. Bird",
+     "district": 63,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Marilyn John",
+     "district": 76,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gayle Manning",
+     "district": 52,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Scott Oelslager",
+     "district": 48,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phil Plummer",
+     "district": 39,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "C. Allison Russo",
+     "district": 7,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Eric Synenberg",
+     "district": 21,
+     "party": "D",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-public-safety-committee": {
+   "handle": "ohio-house-public-safety-committee",
+   "name": "Ohio House Public Safety Committee",
+   "chamber": "House",
+   "programIds": [
+    213274
+   ],
+   "starts": [
+    "2026-12-15 09:30:00"
+   ],
+   "slug": "public-safety",
+   "meetings": [
+    {
+     "time": "9:30 AM",
+     "agenda": [
+      "hb849",
+      "sb321",
+      "sb357"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Cindy Abrams",
+     "district": 29,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Cecil Thomas",
+     "district": 25,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Juanita O. Brent",
+     "district": 18,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Darnell T. Brewer",
+     "district": 22,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Rodney Creech",
+     "district": 40,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Haraz N. Ghanbari",
+     "district": 75,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Thomas Hall",
+     "district": 46,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Latyna M. Humphrey",
+     "district": 2,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Matthew Kishman",
+     "district": 50,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jeff LaRe",
+     "district": 73,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phil Plummer",
+     "district": 39,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bernard Willis",
+     "district": 74,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-technology-and-innovation-committee": {
+   "handle": "ohio-house-technology-and-innovation-committee",
+   "name": "Ohio House Technology and Innovation Committee",
+   "chamber": "House",
+   "programIds": [
+    213275
+   ],
+   "starts": [
+    "2026-12-15 10:00:00"
+   ],
+   "slug": "technology-and-innovation",
+   "meetings": [
+    {
+     "time": "10:00 AM",
+     "agenda": [
+      "hb392",
+      "hb480",
+      "sb163"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Thaddeus J. Claggett",
+     "district": 68,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Heidi Workman",
+     "district": 72,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Christine Cockley",
+     "district": 6,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Steve Demetriou",
+     "district": 35,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ron Ferguson",
+     "district": 96,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Thomas Hall",
+     "district": 46,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Adam Holmes",
+     "district": 97,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ty D. Mathews",
+     "district": 83,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Erika White",
+     "district": 41,
+     "party": "D",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-transportation-committee": {
+   "handle": "ohio-house-transportation-committee",
+   "name": "Ohio House Transportation Committee",
+   "chamber": "House",
+   "programIds": [
+    213276
+   ],
+   "starts": [
+    "2026-12-15 15:30:00"
+   ],
+   "slug": "transportation",
+   "meetings": [
+    {
+     "time": "3:30 PM",
+     "agenda": [
+      "sb119",
+      "hb776",
+      "sb281",
+      "sb419",
+      "sb280",
+      "hb894"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Bernard Willis",
+     "district": 74,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Jack K. Daniels",
+     "district": 32,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Michele Grim",
+     "district": 43,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Roy Klopfenstein",
+     "district": 82,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Lorenz",
+     "district": 60,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Justin Pizzulli",
+     "district": 90,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Monica Robb Blasdel",
+     "district": 79,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Elgin Rogers, Jr.",
+     "district": 42,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Daniel P. Troy",
+     "district": 23,
+     "party": "D",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-children-and-human-services-committee": {
+   "handle": "ohio-house-children-and-human-services-committee",
+   "name": "Ohio House Children and Human Services Committee",
+   "chamber": "House",
+   "programIds": [
+    213333
+   ],
+   "starts": [
+    "2026-12-15 11:00:00"
+   ],
+   "slug": "children-and-human-services",
+   "meetings": [
+    {
+     "time": "11:00 AM",
+     "agenda": [
+      "hb1043"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Andrea White",
+     "district": 36,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Jodi Salvo",
+     "district": 51,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Crystal Lett",
+     "district": 11,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Darnell T. Brewer",
+     "district": 22,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Karen Brownlee",
+     "district": 28,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Ashley Bryant Bailey",
+     "district": 26,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kellie Deeter",
+     "district": 54,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Sarah Fowler Arthur",
+     "district": 99,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Sean M. Hutson",
+     "district": 66,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Tracy M. Richardson",
+     "district": 86,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-select-committee-on-gaming": {
+   "handle": "ohio-senate-select-committee-on-gaming",
+   "name": "Ohio Senate Select Committee on Gaming",
+   "chamber": "Senate",
+   "programIds": [
+    213288
+   ],
+   "starts": [
+    "2026-12-15 11:00:00"
+   ],
+   "slug": "select-committee-on-gaming",
+   "meetings": [
+    {
+     "time": "11:00 AM",
+     "agenda": [
+      "hb476"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Shane Wilkin",
+     "district": 17,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Mark Romanchuk",
+     "district": 22,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "William P. DeMora",
+     "district": 25,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Willis E. Blackshear, Jr.",
+     "district": 6,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Theresa Gavarone",
+     "district": 2,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bill Reineke",
+     "district": 26,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jane M. Timken",
+     "district": 29,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-health-committee": {
+   "handle": "ohio-house-health-committee",
+   "name": "Ohio House Health Committee",
+   "chamber": "House",
+   "programIds": [
+    213331
+   ],
+   "starts": [
+    "2026-12-15 10:30:00"
+   ],
+   "slug": "health",
+   "meetings": [
+    {
+     "time": "10:30 AM",
+     "agenda": [
+      "hb809",
+      "hb870",
+      "hb892"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Jean Schmidt",
+     "district": 62,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Kellie Deeter",
+     "district": 54,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Anita Somani",
+     "district": 8,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Rachel B. Baker",
+     "district": 27,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Tim Barhorst",
+     "district": 85,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Karen Brownlee",
+     "district": 28,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Meredith Craig",
+     "district": 77,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Michele Grim",
+     "district": 43,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jennifer Gross",
+     "district": 45,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Angela N. King",
+     "district": 84,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Melanie Miller",
+     "district": 67,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Stewart",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Andrea White",
+     "district": 36,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-general-government-committee": {
+   "handle": "ohio-senate-general-government-committee",
+   "name": "Ohio Senate General Government Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213334
+   ],
+   "starts": [
+    "2026-12-15 14:00:00"
+   ],
+   "slug": "general-government",
+   "meetings": [
+    {
+     "time": "2:00 PM",
+     "agenda": [
+      "sb379",
+      "sb82",
+      "sjr3",
+      "hb176",
+      "hb463"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Kristina D. Roegner",
+     "district": 27,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Theresa Gavarone",
+     "district": 2,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Willis E. Blackshear, Jr.",
+     "district": 6,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "William P. DeMora",
+     "district": 25,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Stephen A. Huffman",
+     "district": 5,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bill Reineke",
+     "district": 26,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jane M. Timken",
+     "district": 29,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-finance-committee": {
+   "handle": "ohio-senate-finance-committee",
+   "name": "Ohio Senate Finance Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213337
+   ],
+   "starts": [
+    "2026-12-15 14:00:00"
+   ],
+   "slug": "finance",
+   "meetings": [
+    {
+     "time": "2:00 PM",
+     "agenda": [
+      "hb188",
+      "hb284",
+      "hb645"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Jerry C. Cirino",
+     "district": 18,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Brian M. Chavez",
+     "district": 30,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Paula Hicks-Hudson",
+     "district": 11,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Louis W. Blessing, III",
+     "district": 8,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Andrew O. Brenner",
+     "district": 19,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Hearcel F. Craig",
+     "district": 15,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Catherine D. Ingram",
+     "district": 9,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "George F. Lang",
+     "district": 4,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Susan Manchester",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Sandra O'Brien",
+     "district": 32,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Thomas F. Patton",
+     "district": 24,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Mark Romanchuk",
+     "district": 22,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Shane Wilkin",
+     "district": 17,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-agriculture-and-natural-resources-committee": {
+   "handle": "ohio-senate-agriculture-and-natural-resources-committee",
+   "name": "Ohio Senate Agriculture and Natural Resources Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213349
+   ],
+   "starts": [
+    "2026-12-15 15:00:00"
+   ],
+   "slug": "agriculture-and-natural-resources",
+   "meetings": [
+    {
+     "time": "3:00 PM",
+     "agenda": [
+      "hcr40",
+      "hb733",
+      "hb603"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Tim Schaffer",
+     "district": 20,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Kyle Koehler",
+     "district": 10,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Paula Hicks-Hudson",
+     "district": 11,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Al Landis",
+     "district": 31,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Beth Liston",
+     "district": 16,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Susan Manchester",
+     "district": 12,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Michele Reynolds",
+     "district": 3,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Shane Wilkin",
+     "district": 17,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-armed-services-veterans-affairs-and-public-safety-committee": {
+   "handle": "ohio-senate-armed-services-veterans-affairs-and-public-safety-committee",
+   "name": "Ohio Senate Armed Services, Veterans Affairs and Public Safety Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213277
+   ],
+   "starts": [
+    "2026-12-15 15:45:00"
+   ],
+   "slug": "armed-services-veterans-affairs-and-public-safety",
+   "meetings": [
+    {
+     "time": "3:45 PM",
+     "agenda": [
+      "hb217",
+      "hb630"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Terry Johnson",
+     "district": 14,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Steve Wilson",
+     "district": 7,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Casey Weinstein",
+     "district": 28,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Hearcel F. Craig",
+     "district": 15,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Thomas F. Patton",
+     "district": 24,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Tim Schaffer",
+     "district": 20,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-senate-education-committee": {
+   "handle": "ohio-senate-education-committee",
+   "name": "Ohio Senate Education Committee",
+   "chamber": "Senate",
+   "programIds": [
+    213290
+   ],
+   "starts": [
+    "2026-12-15 15:00:00"
+   ],
+   "slug": "education",
+   "meetings": [
+    {
+     "time": "3:00 PM",
+     "agenda": [
+      "hb127"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Andrew O. Brenner",
+     "district": 19,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Louis W. Blessing, III",
+     "district": 8,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Catherine D. Ingram",
+     "district": 9,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Al Cutrona",
+     "district": 33,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Stephen A. Huffman",
+     "district": 5,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kyle Koehler",
+     "district": 10,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kent Smith",
+     "district": 21,
+     "party": "D",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-education-committee": {
+   "handle": "ohio-house-education-committee",
+   "name": "Ohio House Education Committee",
+   "chamber": "House",
+   "programIds": [
+    213339
+   ],
+   "starts": [
+    "2026-12-15 15:30:00"
+   ],
+   "slug": "education",
+   "meetings": [
+    {
+     "time": "3:30 PM",
+     "agenda": [
+      "sb113",
+      "hb643",
+      "hb874",
+      "hb875",
+      "hb880",
+      "hb884"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Sarah Fowler Arthur",
+     "district": 99,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Sean P. Brennan",
+     "district": 14,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Adam C. Bird",
+     "district": 63,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Levi Dean",
+     "district": 71,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gayle Manning",
+     "district": 52,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Joseph A. Miller, III",
+     "district": 53,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Beryl Brown Piccolantonio",
+     "district": 4,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Kevin Ritter",
+     "district": 94,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phillip M. Robinson, Jr.",
+     "district": 19,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jim Thomas",
+     "district": 49,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  }
+ }
+}
