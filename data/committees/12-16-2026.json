@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T20:04:10.312Z",
+ "updated": "2026-12-16T20:47:23.269Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -914,7 +914,7 @@
     213348
    ],
    "starts": [
-    "2026-12-16 11:00:00"
+    "2026-12-16 03:45:00"
    ],
    "slug": "health",
    "meetings": [
