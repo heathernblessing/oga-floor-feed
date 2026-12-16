@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T13:51:06.273Z",
+ "updated": "2026-12-16T14:39:44.629Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -1338,6 +1338,71 @@
    ],
    "votes": {}
   },
+  "ohio-senate-select-committee-on-gaming": {
+   "handle": "ohio-senate-select-committee-on-gaming",
+   "name": "Ohio Senate Select Committee on Gaming",
+   "chamber": "Senate",
+   "programIds": [
+    213469
+   ],
+   "starts": [
+    "2026-12-16 10:00:00"
+   ],
+   "slug": "select-committee-on-gaming",
+   "meetings": [
+    {
+     "time": "10:00 AM",
+     "agenda": [
+      "hb476"
+     ]
+    }
+   ],
+   "members": [
+    {
+     "name": "Shane Wilkin",
+     "district": 17,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Mark Romanchuk",
+     "district": 22,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "William P. DeMora",
+     "district": 25,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Willis E. Blackshear, Jr.",
+     "district": 6,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Theresa Gavarone",
+     "district": 2,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Bill Reineke",
+     "district": 26,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Jane M. Timken",
+     "district": 29,
+     "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
   "ohio-house-general-government-committee": {
    "handle": "ohio-house-general-government-committee",
    "name": "Ohio House General Government Committee",
@@ -1539,6 +1604,100 @@
      "name": "Erika White",
      "district": 41,
      "party": "D",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-education-committee": {
+   "handle": "ohio-house-education-committee",
+   "name": "Ohio House Education Committee",
+   "chamber": "House",
+   "programIds": [
+    213470
+   ],
+   "starts": [
+    "2026-12-16 09:15:00"
+   ],
+   "slug": "education",
+   "meetings": [],
+   "members": [
+    {
+     "name": "Sarah Fowler Arthur",
+     "district": 99,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Mike Odioso",
+     "district": 30,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Sean P. Brennan",
+     "district": 14,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Adam C. Bird",
+     "district": 63,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gary Click",
+     "district": 88,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Levi Dean",
+     "district": 71,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Gayle Manning",
+     "district": 52,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Joseph A. Miller, III",
+     "district": 53,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Beryl Brown Piccolantonio",
+     "district": 4,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Kevin Ritter",
+     "district": 94,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Phillip M. Robinson, Jr.",
+     "district": 19,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Jim Thomas",
+     "district": 49,
+     "party": "R",
      "role": null
     }
    ],
