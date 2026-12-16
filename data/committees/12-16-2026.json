@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T22:47:36.512Z",
+ "updated": "2026-12-16T23:17:57.608Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -111,7 +111,8 @@
    "name": "Ohio House Rules And Reference Committee",
    "chamber": "House",
    "programIds": [
-    213347
+    213347,
+    213506
    ],
    "starts": [
     "2026-12-16 10:30:00"
