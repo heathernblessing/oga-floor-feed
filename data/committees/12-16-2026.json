@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T16:08:48.124Z",
+ "updated": "2026-12-16T16:52:46.313Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -1448,7 +1448,7 @@
     213469
    ],
    "starts": [
-    "2026-12-16 10:00:00"
+    "2026-12-16 11:30:00"
    ],
    "slug": "select-committee-on-gaming",
    "meetings": [
