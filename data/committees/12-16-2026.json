@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T14:39:44.629Z",
+ "updated": "2026-12-16T15:25:53.394Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -914,7 +914,7 @@
     213348
    ],
    "starts": [
-    "2026-12-16 10:30:00"
+    "2026-12-16 11:00:00"
    ],
    "slug": "health",
    "meetings": [
@@ -1046,7 +1046,15 @@
     "2026-12-16 11:00:00"
    ],
    "slug": "finance",
-   "meetings": [],
+   "meetings": [
+    {
+     "time": "11:00 AM",
+     "agenda": [
+      "hb413",
+      "hb645"
+     ]
+    }
+   ],
    "members": [
     {
      "name": "Jerry C. Cirino",
@@ -1333,6 +1341,100 @@
      "name": "Tom Young",
      "district": 37,
      "party": "R",
+     "role": null
+    }
+   ],
+   "votes": {}
+  },
+  "ohio-house-transportation-committee": {
+   "handle": "ohio-house-transportation-committee",
+   "name": "Ohio House Transportation Committee",
+   "chamber": "House",
+   "programIds": [
+    213471
+   ],
+   "starts": [
+    "2026-12-16 12:00:00"
+   ],
+   "slug": "transportation",
+   "meetings": [],
+   "members": [
+    {
+     "name": "Bernard Willis",
+     "district": 74,
+     "party": "R",
+     "role": "Chair"
+    },
+    {
+     "name": "Jack K. Daniels",
+     "district": 32,
+     "party": "R",
+     "role": "Vice Chair"
+    },
+    {
+     "name": "Michele Grim",
+     "district": 43,
+     "party": "D",
+     "role": "Ranking Member"
+    },
+    {
+     "name": "Roy Klopfenstein",
+     "district": 82,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Brian Lorenz",
+     "district": 60,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Riordan T. McClain",
+     "district": 87,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Kevin D. Miller",
+     "district": 69,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Ismail Mohamed",
+     "district": 3,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Johnathan Newman",
+     "district": 80,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Justin Pizzulli",
+     "district": 90,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Monica Robb Blasdel",
+     "district": 79,
+     "party": "R",
+     "role": null
+    },
+    {
+     "name": "Elgin Rogers, Jr.",
+     "district": 42,
+     "party": "D",
+     "role": null
+    },
+    {
+     "name": "Daniel P. Troy",
+     "district": 23,
+     "party": "D",
      "role": null
     }
    ],
