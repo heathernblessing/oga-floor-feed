@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T16:52:46.313Z",
+ "updated": "2026-12-16T18:50:34.892Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -1977,7 +1977,8 @@
    "name": "Ohio House Judiciary Committee",
    "chamber": "House",
    "programIds": [
-    213342
+    213342,
+    213472
    ],
    "starts": [
     "2026-12-16 09:00:00"
