@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T22:10:37.663Z",
+ "updated": "2026-12-16T22:47:36.512Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -1145,7 +1145,8 @@
    "name": "Ohio House Finance Committee",
    "chamber": "House",
    "programIds": [
-    213369
+    213369,
+    213505
    ],
    "starts": [
     "2026-12-16 10:00:00"
