@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T18:50:34.892Z",
+ "updated": "2026-12-16T20:04:10.312Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -985,8 +985,10 @@
    "slug": "general-government",
    "meetings": [
     {
-     "time": "11:00 AM",
-     "agenda": []
+     "time": "3:15 PM",
+     "agenda": [
+      "hb463"
+     ]
     }
    ],
    "members": [
