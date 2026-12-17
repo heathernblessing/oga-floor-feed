@@ -1,7 +1,7 @@
 {
  "date": "12-16-2026",
  "ga": "136",
- "updated": "2026-12-16T23:17:57.608Z",
+ "updated": "2026-12-17T02:47:06.404Z",
  "committees": {
   "ohio-house-health-committee": {
    "handle": "ohio-house-health-committee",
@@ -837,6 +837,7 @@
    "chamber": "Senate",
    "programIds": [
     213345,
+    213504,
     213503
    ],
    "starts": [
