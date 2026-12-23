@@ -25,7 +25,7 @@
 .gbox h2{margin:0 0 6px;font-size:21px;line-height:1.2}
 .gbox label{font-weight:600;font-size:14px}
 html.locked body{overflow:hidden}
-:root.house{--red:#8a1020}
+:root.house{--red:#123f73}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
 header{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 10px}
 .top{display:flex;align-items:center;gap:10px}
@@ -74,8 +74,8 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 .crow .pin{background:none;color:var(--mute);font-size:20px;padding:0 14px}.crow .pin[aria-pressed=true]{color:#d4a017}
 .cseg{display:flex;gap:0;margin:4px 0 6px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .cseg button{flex:1;border-radius:0;background:var(--bg);color:var(--mute);min-height:44px;font-weight:800}
-.cseg button[aria-pressed=true].h{background:#8a1020;color:#fff}.cseg button[aria-pressed=true].s{background:#1d5e3a;color:#fff}
-.crow.House{border-left:5px solid #8a1020}.crow.Senate{border-left:5px solid #1d5e3a}
+.cseg button[aria-pressed=true].h{background:#123f73;color:#fff}.cseg button[aria-pressed=true].s{background:#1d5e3a;color:#fff}
+.crow.House{border-left:5px solid #123f73}.crow.Senate{border-left:5px solid #1d5e3a}
 .spk{font-weight:800}
 .tplay{background:none;border:0;padding:0;min-height:0;color:var(--ink);opacity:.8;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;text-decoration:underline;cursor:pointer;white-space:nowrap}
 #vdlg video{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}
@@ -98,6 +98,11 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 .chsw{display:flex;border:1px solid #ffffff80;border-radius:10px;overflow:hidden;flex:none}
 .chsw button{border-radius:0;border:0;min-height:36px;padding:0 14px;background:transparent;color:#fff;font-size:14px}
 .chsw button[aria-pressed=true]{background:#fff;color:var(--red)}
+#comBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px max(4vw,14px);background:var(--paper);border-bottom:1px solid var(--line);border-left:6px solid var(--red)}
+#comBar .ck{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+#comBar .cn{font-size:18px;font-weight:800;line-height:1.2}
+#comBar .cw{font-size:13px;color:var(--mute)}
+#csel{margin:-4px 0 8px;font-size:14px}
 #replayBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px max(4vw,14px);background:var(--hit);font-size:14px;font-weight:600}
 #dash{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 90px}
 .banner{border-radius:14px;padding:16px 18px;background:var(--paper);border:1px solid var(--line)}
@@ -180,6 +185,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
   <button role="tab" id="tFeed" aria-selected="false">Transcript</button>
   <button role="tab" id="tSearch" aria-selected="false">Search hearings</button>
 </nav>
+<div id="comBar" hidden><div><div class="ck">Committee selected</div><div class="cn" id="comName"></div><div class="cw" id="comWhen"></div></div><button class="ghost" id="comChange">Change</button></div>
 <div id="replayBar" hidden><span id="replayTxt"></span> <button class="ghost" id="replayExit">Exit replay</button></div>
 <section id="dash">
   <div id="nowsec" class="nowsec" hidden><div class="nk">Now</div><div class="nt" id="nst"></div><div class="nd" id="nsd"></div></div>
@@ -268,6 +274,7 @@ h1 .sub{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:3px}
 <dialog id="cdlg">
   <div class="dlg">
     <h2>Committee hearings</h2>
+    <p id="csel" hidden></p>
     <div class="cseg" role="group" aria-label="Chamber"><button class="h" id="cfH" aria-pressed="true">House</button><button class="s" id="cfS" aria-pressed="false">Senate</button></div>
     <div id="clist"><p class="hint">Loading the Ohio Channel schedule…</p></div>
     <div class="row"><button class="ghost" id="cclose">Close</button></div>
@@ -1075,9 +1082,11 @@ $('rcopy').onclick=async()=>{const txt=CH().title+' session report, '+today()+' 
 function applyChamber(){
   const c=CH(),house=c.color==='house';
   document.documentElement.classList.toggle('house',house);
-  try{document.querySelector('meta[name=theme-color]').setAttribute('content',house?'#8a1020':'#1d5e3a')}catch{}
+  try{document.querySelector('meta[name=theme-color]').setAttribute('content',house?'#123f73':'#1d5e3a')}catch{}
   try{const u=new URL(location.href);u.searchParams.delete('chamber');u.searchParams.delete('committee');if(isCom())u.searchParams.set('committee',cfg.cmeta.handle);else u.searchParams.set('chamber',cfg.chamber);history.replaceState(null,'',u)}catch{}
   $('ttl').textContent=isCom()?c.name:c.name+' floor';document.title='Ohio General Assembly Floor Feed · '+(isCom()?c.short:c.name);
+  $('comBar').hidden=!isCom();
+  if(isCom()){$('comName').textContent=(cfg.cmeta.chamber||'')+' '+shortCom(c.name)+' Committee';comWhen()}
   $('cSen').setAttribute('aria-pressed',cfg.chamber==='senate');$('cHou').setAttribute('aria-pressed',cfg.chamber==='house');$('cCom').setAttribute('aria-pressed',!!isCom());
 }
 function setChamber(c,meta){
@@ -1143,6 +1152,7 @@ const parseStart=s=>{const m=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})[ T](\d
 function whenLabel(s){const d=parseStart(s);if(!d)return '';const t=new Date();const same=d.toDateString()===t.toDateString();return (same?'Today':d.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric'}))+' · '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}
 async function openCommittees(){
   if(!$('cdlg').open)$('cdlg').showModal();$('clist').innerHTML='<p class="hint">Loading the Ohio Channel schedule…</p>';
+  $('csel').hidden=!isCom();if(isCom())$('csel').innerHTML='Selected: <b>'+esc((cfg.cmeta.chamber||'')+' '+shortCom(CH().name))+'</b>';
   const all=await loadSchedule();const pins=new Set(cfg.pins||[]);
   const side=cfg.comSide||(isCom()&&cfg.cmeta.chamber)||'House';
   const n=c=>new Set(all.filter(s=>s.chamber===c).map(s=>s.handle)).size;
@@ -1194,7 +1204,14 @@ async function openSeries(id,start=1){
 }
 /* tap or click outside any pop-up to close it */
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
-$('cCom').onclick=openCommittees;
+$('cCom').onclick=openCommittees;$('comChange').onclick=openCommittees;
+async function comWhen(){
+  const el=$('comWhen');el.textContent='';if(!isCom())return;const hd=cfg.cmeta.handle;
+  try{const list=await loadSchedule();if(!isCom()||cfg.cmeta.handle!==hd)return;
+    const live=list.find(s=>s.handle===hd&&s.state==='LIVE');const next=list.find(s=>s.handle===hd&&s.state!=='LIVE'&&parseStart(s.start)&&parseStart(s.start)>new Date(Date.now()-3*3600e3));
+    el.textContent=live?'Live now on the Ohio Channel':next?'Next hearing: '+whenLabel(next.start):'No hearing on the Ohio Channel schedule right now';
+  }catch{}
+}
 $('cfH').onclick=()=>{cfg.comSide='House';store.set('cfg',cfg);openCommittees()};$('cfS').onclick=()=>{cfg.comSide='Senate';store.set('cfg',cfg);openCommittees()};$('cclose').onclick=()=>$('cdlg').close();
 $('clist').addEventListener('click',e=>{
   const pin=e.target.closest('[data-pin]');
